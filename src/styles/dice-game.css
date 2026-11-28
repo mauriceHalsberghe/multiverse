@@ -312,6 +312,28 @@
         font-size: 2rem;
         width: 10rem;
     }
+
+    .dicegame__modal {
+        min-width: 90vw;
+        padding: 3rem 0;
+
+        h2 {
+            font-size: 3rem;
+            line-height: 2rem;
+        }
+        p {
+            font-size: 2rem;
+        }
+    }
+
+    .dicegame__modal-buttons {
+        gap: 0.5rem;
+    }
+
+    .dicegame__modal-button {
+        font-size: 1.5rem;
+        padding: 0.5rem 2rem;
+    }
 }
 
 @keyframes dicegame-fade-in {
