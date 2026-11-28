@@ -46,7 +46,11 @@ function ChanceCubeResult() {
             <div className="dicegame__modal" role="dialog" aria-modal="true">
 
                 <h2>You lost!</h2>
-                <p>Streak: {lostStreak}</p>
+
+                {
+                    lostStreak > 0 &&
+                    <p>Streak: {lostStreak}</p>
+                }
 
                 <div className="dicegame__modal-buttons">
                     <button className="button dicegame__modal-button" onClick={requestClose}>Exit</button>
