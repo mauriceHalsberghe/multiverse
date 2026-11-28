@@ -12,32 +12,22 @@ const faces: Face[] = [
     { value: 6, normal: new THREE.Vector3(0, 0, -1), color: 'blue' },
 ]
 
+const quaternion = new THREE.Quaternion()
+const normal = new THREE.Vector3()
 
-export function readFaceUp(scene: THREE.Group): FaceResult {
-    scene.updateMatrixWorld(true)
-
-    const up = new THREE.Vector3(0, 1, 0)
+export function readFaceUp(scene: THREE.Object3D): FaceResult {
+    scene.getWorldQuaternion(quaternion)
 
     let topFace = faces[0]
+    let topY = -Infinity
 
-    scene.traverse((object) => {
-        if (object instanceof THREE.Mesh) {
-            for (const face of faces) {
-                const normal = face.normal.clone()
-                    .transformDirection(object.matrixWorld)
-
-                const current = normal.dot(up)
-
-                const best = topFace.normal.clone()
-                    .transformDirection(object.matrixWorld)
-                    .dot(up)
-
-                if (current > best) {
-                    topFace = face
-                }
-            }
+    for (const face of faces) {
+        const y = normal.copy(face.normal).applyQuaternion(quaternion).y
+        if (y > topY) {
+            topY = y
+            topFace = face
         }
-    })
-    
+    }
+
     return { value: topFace.value, color: topFace.color }
 }

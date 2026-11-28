@@ -1,4 +1,5 @@
 import { useDiceStore } from "../store/useDiceStore"
+import { useIsMobile } from "../utils/useIsMobile"
 import ChanceCubeResult from "./ChanceCubeResult"
 
 function ChanceCubeUI() {
@@ -7,6 +8,8 @@ function ChanceCubeUI() {
     const history = useDiceStore((state) => state.history)
     const streak = useDiceStore((state) => state.streak)
     const bestStreak = useDiceStore((state) => state.bestStreak)
+
+    const isMobile = useIsMobile();
 
     const requestClose = useDiceStore((state) => state.requestClose)
     
@@ -22,12 +25,12 @@ function ChanceCubeUI() {
 
             <section className="dicegame__stats">
                 <div className="stat">
-                    <span className="stat__label">Current Streak</span>
+                    <span className="stat__label">Current {!isMobile && 'Streak'}</span>
                     <span className="stat__value">{streak}</span>
                 </div>
 
                 <div className="stat">
-                    <span className="stat__label">Best Streak</span>
+                    <span className="stat__label">Best {!isMobile && 'Streak'}</span>
                     <span className="stat__value">{bestStreak}</span>
                 </div>
             </section>
@@ -36,7 +39,6 @@ function ChanceCubeUI() {
                 {history.map((hist, i) =>                     
                     <span key={i} className={`history history--${hist}`} />
                 )}
-
             </section>
 
             <section className="dicegame__buttons">

@@ -5,6 +5,8 @@ import { useUIStore } from '../store/useUIStore'
 function JoyStick() {
     const isGraffitiNearby = useUIStore((state) => state.isGraffitiNearby)
     const requestGraffitiSpray = useUIStore((state) => state.requestGraffitiSpray)
+    const isWattoNearby = useUIStore((state) => state.isWattoNearby)
+    const requestWattoGamble = useUIStore((state) => state.requestWattoGamble)
 
     const handleMove = ({ x, y }: { x: number | null; y: number | null }) => {
         setJoystickInput(x, y)
@@ -23,6 +25,7 @@ function JoyStick() {
                     stop={handleStop}
                 />
             </div>
+
             {isGraffitiNearby && (
                 <button
                     className="graffiti-spray-button"
@@ -32,6 +35,17 @@ function JoyStick() {
                     Spray
                 </button>
             )}
+
+            {isWattoNearby && (
+                <button
+                    className="graffiti-spray-button"
+                    type="button"
+                    onClick={requestWattoGamble}
+                >
+                    Gamble
+                </button>
+            )}
+
         </div>
     )
 }

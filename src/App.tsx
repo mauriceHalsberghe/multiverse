@@ -47,7 +47,7 @@ function App() {
                 </Canvas>
             </KeyboardControls>
 
-            {isMobile && <JoyStick />}
+            {isMobile && gameMode == 'explore' && <JoyStick />}
 
             {showOrbitToggle && (
                 <button

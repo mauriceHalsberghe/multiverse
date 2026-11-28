@@ -1,11 +1,11 @@
-import { useEffect, useState } from "react"
+import { useEffect, } from "react"
 import { useAnimations, useGLTF } from "@react-three/drei"
 import { BallCollider, RigidBody } from "@react-three/rapier"
 import * as THREE from "three"
 import PoiLabel from "../PoiLabel"
 import { useGameStore } from "../../../store/useGameStore"
-import { useTransitionStore } from "../../../store/useTransitionStore"
 import { isPlayer } from "../../../utils/isPlayer"
+import { useUIStore } from "../../../store/useUIStore"
 
 const MODEL_PATH = "/models/mos_espa/watto.glb"
 const POSITION: [number, number, number] = [0, -1, -30]
@@ -15,27 +15,22 @@ function Watto() {
     const { scene, animations } = useGLTF(MODEL_PATH)
     const { actions, names } = useAnimations(animations, scene)
 
-    const [showLabel, setShowLabel] = useState(false);
-    const setGameMode = useGameStore((s) => s.setGameMode)
+    const isWattoNearby = useUIStore((s) => s.isWattoNearby)
+    const setIsWattoNearby = useUIStore((s) => s.setIsWattoNearby)
+    const isMobile = useUIStore((s) => s.isMobile)
+    const gameMode = useGameStore((s) => s.gameMode)
 
-    const playTransition = useTransitionStore((s) => s.play)
 
     useEffect(() => {
         const handleKeyDown = (event: KeyboardEvent) => {
-            if (useGameStore.getState().gameMode !== "explore") return
-
-            if (
-                event.key.toLowerCase() === "e" &&
-                !event.repeat &&
-                showLabel
-            ) {
-                playTransition(() => setGameMode("dice"))
+            if (event.key.toLowerCase() === 'e' && !event.repeat) {
+                useUIStore.getState().requestWattoGamble()
             }
         }
 
-        window.addEventListener("keydown", handleKeyDown)
-        return () =>  window.removeEventListener("keydown", handleKeyDown)
-    }, [showLabel, setGameMode])
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+    }, [])
 
     useEffect(() => {
         scene.traverse((object) => {
@@ -70,18 +65,18 @@ function Watto() {
         >
             <primitive object={scene} />
 
-            {showLabel && 
-                <PoiLabel text="Press E to gamble with Watto" position={[0, 8, 0]}/>
-            }
+            {isWattoNearby && gameMode === 'explore' && (
+                <PoiLabel text={isMobile ? 'Press Gamble to gamble with Watto' : 'Press E to gamble with Watto'} position={[0, 8, 0]}/>
+            )}
 
             <BallCollider
                 args={[10]}
                 sensor
                 onIntersectionEnter={(payload) => {
-                    if (isPlayer(payload)) setShowLabel(true)
+                    if (isPlayer(payload)) setIsWattoNearby(true)
                 }}
                 onIntersectionExit={(payload) => {
-                    if (isPlayer(payload)) setShowLabel(false)
+                    if (isPlayer(payload)) setIsWattoNearby(false)
                 }}
             />
         </RigidBody>

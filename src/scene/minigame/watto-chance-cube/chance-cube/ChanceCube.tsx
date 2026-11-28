@@ -8,7 +8,7 @@ import { useChanceCubeInput } from './useChanceCubeInput'
 import { useDiceStore } from '../../../../store/useDiceStore'
 
 const MODEL_PATH = '/models/mos_espa/chance_cube.glb'
-const POSITION: [number, number, number] = [0, 2, 0]
+const POSITION: [number, number, number] = [0, 3, 0]
 const ROTATION: [number, number, number] = [0, Math.PI / Math.random() , 0]
 
 function playHitSound() {

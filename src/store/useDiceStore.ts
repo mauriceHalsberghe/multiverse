@@ -55,8 +55,8 @@ export const useDiceStore = create<DiceStore>()(
             roll: (choice) => {
                 if (useTransitionStore.getState().active) return
                 if (get().phase !== 'idle') return
-                if (get().showResult && get().lastWon === false) return   // new: modal is open, no rolling
-                set({ choice, phase: 'rolling', rollId: get().rollId + 1, showResult: false }) // new: showResult: false
+                if (get().showResult && get().lastWon === false) return
+                set({ choice, phase: 'rolling', rollId: get().rollId + 1, showResult: false })
             },
 
             finishRoll: (face) => {
