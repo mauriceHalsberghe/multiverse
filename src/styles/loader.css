@@ -7,7 +7,7 @@
     justify-content: center;
     flex-direction: column;
     background-color: #000;
-    transition: opacity 0.8s ease-in;
+    transition: opacity 0.2s ease-out;
 }
 
 .loader--hidden {

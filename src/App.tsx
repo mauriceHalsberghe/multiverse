@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react'
+import { useEffect, useState, useRef } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { KeyboardControls, OrbitControls, useProgress } from '@react-three/drei'
 import Experience from './scene/Experience'
@@ -29,9 +29,21 @@ function App() {
 
     const { progress } = useProgress()
     const [sceneReady, setSceneReady] = useState(false)
+    const [loaderFinished, setLoaderFinished] = useState(false)
     const [loaderGone, setLoaderGone] = useState(false)
 
     const loaded = progress === 100 && sceneReady
+
+    useEffect(() => {
+        if (!loaded) return
+
+        const timeout = window.setTimeout(() => {
+            setLoaderFinished(true)
+        }, 500)
+
+        return () => window.clearTimeout(timeout)
+    }, [loaded])
+
     const started = useGameStore((state) => state.started)
     
     const isMobile = useIsMobile();
@@ -44,7 +56,7 @@ function App() {
             {!loaderGone && (
                 <Loader
                     progress={progress}
-                    hidden={loaded}
+                    hidden={loaderFinished}
                     onHidden={() => setLoaderGone(true)}
                 />
             )}
