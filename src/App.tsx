@@ -49,7 +49,7 @@ function App() {
                     onHidden={() => setLoaderGone(true)}
                 />
             )}
-
+            
             <KeyboardControls
                 map={[
                     { name: 'forward', keys: ['ArrowUp', 'KeyW', 'w', 'W'] },

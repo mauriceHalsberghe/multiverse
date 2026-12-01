@@ -52,6 +52,9 @@ const quotes: string[] = [
     "So this is how liberty dies. With thunderous applause.",
     "You were the chosen one!",
     "In my experience, there is no such thing as luck.",
+    "You don't know the power of the dark side.",
+    "If you're not with me, then you're my enemy.",
+    "I have brought peace, freedom, justice, and security to my new Empire!"
 ];
 
 const quote = quotes[Math.floor(Math.random() * quotes.length)];
