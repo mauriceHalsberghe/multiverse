@@ -1,7 +1,6 @@
 import type { RefObject } from 'react'
 import * as THREE from 'three'
 import { useBeforePhysicsStep, type RapierRigidBody } from '@react-three/rapier'
-import { PHYSICS_TIME_STEP } from '../physicsConfig'
 import useVehicleControls from './useVehicleControls'
 import { useGameStore } from '../../store/useGameStore'
 
@@ -21,7 +20,9 @@ function useVehicleDrive(
 ) {
     const getControls = useVehicleControls()
 
-    useBeforePhysicsStep(() => {
+    useBeforePhysicsStep((world) => {
+        const dt = world.timestep
+
         const rb = body.current
         if (!rb) return
 
@@ -43,7 +44,7 @@ function useVehicleDrive(
 
         const { throttle, steer } = getControls()
         if (steer !== 0) {
-            yawRotation.setFromAxisAngle(up, steer * TURN_SPEED * PHYSICS_TIME_STEP)
+            yawRotation.setFromAxisAngle(up, steer * TURN_SPEED * dt)
             rotation.multiply(yawRotation)
             rb.setRotation(
                 { x: rotation.x, y: rotation.y, z: rotation.z, w: rotation.w },
@@ -59,9 +60,9 @@ function useVehicleDrive(
             rb.wakeUp()
             rb.applyImpulse(
                 {
-                    x: forward.x * throttle * ACCELERATION * rb.mass() * PHYSICS_TIME_STEP,
-                    y: forward.y * throttle * ACCELERATION * rb.mass() * PHYSICS_TIME_STEP,
-                    z: forward.z * throttle * ACCELERATION * rb.mass() * PHYSICS_TIME_STEP,
+                    x: forward.x * throttle * ACCELERATION * rb.mass() * dt,
+                    y: forward.y * throttle * ACCELERATION * rb.mass() * dt,
+                    z: forward.z * throttle * ACCELERATION * rb.mass() * dt,
                 },
                 true
             )

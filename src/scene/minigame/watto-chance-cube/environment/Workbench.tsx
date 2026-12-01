@@ -10,7 +10,7 @@ function Workbench() {
     const { scene } = useGLTF(MODEL_PATH)
 
     useEffect(() => {
-        configureShadows(scene, false, true)
+        configureShadows({scene, cast: false, receive: true})
     }, [scene])
 
     return (

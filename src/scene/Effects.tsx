@@ -1,35 +1,30 @@
-import { Bloom, DepthOfField, EffectComposer, Vignette } from "@react-three/postprocessing"
+import { Bloom, DepthOfField, EffectComposer, EffectGroup } from "@react-three/postprocessing"
 import { useGameStore } from "../store/useGameStore"
+import { useQualityStore } from "../store/useQualityStore"
 
 function Effects() {
     const gameMode = useGameStore((state) => state.gameMode)
+    const quality = useQualityStore((state) => state.quality)
 
     return (
         <EffectComposer>
-
-            {gameMode === 'explore' &&   
+            <EffectGroup enabled={quality !== 'low' && gameMode === 'explore'}>
                 <Bloom
-                    mipmapBlur
-                    luminanceThreshold={0.8} 
+                    luminanceThreshold={0.8}
                     intensity={0.5}
                 />
-            }
-
-            <Vignette
-                offset={0.5}
-                darkness={0.5}
-                opacity={1}
-            />
-
-            <DepthOfField
-                focusDistance={50}
-                focusRange={150}
-                bokehScale={0.8}
-            />
+            </EffectGroup>
+            
+            <EffectGroup enabled={quality === 'high'}>
+                <DepthOfField
+                    focusDistance={50}
+                    focusRange={150}
+                    bokehScale={0.8}
+                />
+            </EffectGroup>
 
         </EffectComposer>
     )
 }
 
 export default Effects
-

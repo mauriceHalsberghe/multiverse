@@ -13,6 +13,15 @@ function useBoostGlow(scene: THREE.Object3D) {
         boostCenter.current = scene.getObjectByName('Boost_center') ?? null
         boostLeft.current = scene.getObjectByName('Boost_left') ?? null
         boostRight.current = scene.getObjectByName('Boost_right') ?? null
+
+        ;[boostCenter.current, boostLeft.current, boostRight.current].forEach(object => {
+            object?.traverse(child => {
+                if ((child as THREE.Mesh).isMesh) {
+                    const material = (child as THREE.Mesh).material as THREE.MeshStandardMaterial
+                    material.toneMapped = false
+                }
+            })
+        })
     }, [scene])
 
     useFrame((_, delta) => {

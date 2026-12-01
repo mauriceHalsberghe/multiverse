@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Canvas } from '@react-three/fiber'
-import { KeyboardControls, OrbitControls } from '@react-three/drei'
+import { KeyboardControls, OrbitControls, useProgress } from '@react-three/drei'
 import Experience from './scene/Experience'
 import JoyStick from './ui/JoyStick'
 import { useIsMobile } from './utils/useIsMobile'
@@ -10,21 +10,30 @@ import Transition from './ui/Transition'
 import { useDiceStore } from './store/useDiceStore'
 import ChanceCubeUI from './ui/ChanceCubeUI'
 import { Perf } from 'r3f-perf'
- 
+import DebugUI from './ui/DebugUI'
+import Loader from './ui/Loader'
 
 function App() {
     const [orbitControlsEnabled, setOrbitControlsEnabled] = useState(false)
-    const debugEnabled = import.meta.env.VITE_DEBUG === 'true'
-    const showOrbitToggle = import.meta.env.DEV && debugEnabled
-
+    const [hitBoxEnabled, seHitBoxEnabled] = useState(false)
+    const debugEnabled = import.meta.env.DEV && import.meta.env.VITE_DEBUG === 'true'
+    const { progress } = useProgress()
+    const [ready, setReady] = useState(false)
+    
     const isMobile = useIsMobile();
     const gameMode = useGameStore((state) => state.gameMode)
     const closing = useDiceStore((state) => state.closing)
+
+    if (!ready && progress === 100) {
+        setReady(true)
+    }
 
     useAudioUnlock()
 
     return (
         <div className="app">
+            {!ready && <Loader progress={progress} />}
+
             <KeyboardControls
                 map={[
                     { name: 'forward', keys: ['ArrowUp', 'KeyW', 'w', 'W'] },
@@ -34,36 +43,36 @@ function App() {
                 ]}
             >
                 <Canvas shadows camera={{ fov: 50, position: [0, 6, 10] }}>
-                    {showOrbitToggle && orbitControlsEnabled && (
+                    {debugEnabled && <Perf position="top-right" />}
+                    {debugEnabled && orbitControlsEnabled && (
                         <OrbitControls makeDefault target={[0, 1, 0]} />
                     )}
 
-                    {import.meta.env.DEV && <Perf position="top-right" />}
-
                     <Experience
                         orbitControlsEnabled={orbitControlsEnabled}
-                        debugEnabled={debugEnabled}
+                        debugEnabled={debugEnabled && hitBoxEnabled}
                     />
+
                 </Canvas>
             </KeyboardControls>
 
             {isMobile && gameMode == 'explore' && <JoyStick />}
 
-            {showOrbitToggle && (
-                <button
-                    className="orbit-toggle"
-                    type="button"
-                    aria-pressed={orbitControlsEnabled}
-                    onClick={() => setOrbitControlsEnabled((enabled) => !enabled)}
-                >
-                    Orbit controls: {orbitControlsEnabled ? 'On' : 'Off'}
-                </button>
-            )}
 
             {gameMode === 'dice' && !closing &&
                 <ChanceCubeUI />
             }
             <Transition />
+
+
+            {debugEnabled && (
+                <DebugUI
+                    orbitControlsEnabled={orbitControlsEnabled}
+                    onToggleOrbit={() => setOrbitControlsEnabled((value) => !value)}
+                    hitBoxEnabled={hitBoxEnabled}
+                    onToggleHitBox={() => seHitBoxEnabled((value) => !value)}
+                />
+            )}
 
             
         </div>

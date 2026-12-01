@@ -3,7 +3,8 @@ import * as THREE from 'three'
 import { useGLTF, useAnimations, PositionalAudio } from '@react-three/drei'
 import { BallCollider, RigidBody } from '@react-three/rapier'
 
-import MonsterAudioUrl from '../../../audio/Sarlacc.mp3';
+import MonsterAudioUrl from '../../../audio/sarlacc.mp3';
+import { configureShadows } from '../../../utils/configureShadows';
 
 const MODEL_PATH = '/models/sarlacc.glb'
 
@@ -19,12 +20,9 @@ function Monster({ position }: { position?: [number, number, number] }) {
     const currentAction = useRef<THREE.AnimationAction | null>(null)
     const sound = useRef<THREE.PositionalAudio>(null)
 
-    scene.traverse((object) => {
-        if ((object as THREE.Mesh).isMesh) {
-            object.castShadow = true
-            object.receiveShadow = true
-        }
-    })
+    useEffect(() => {
+        configureShadows({ scene })
+    }, [scene])
 
     useEffect(() => {
         playClip(actions, currentAction, 'IdleDown', true)

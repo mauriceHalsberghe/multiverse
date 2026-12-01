@@ -2,21 +2,24 @@ import { useEffect, useRef, type RefObject } from 'react'
 import * as THREE from 'three'
 import { useFrame, useThree } from '@react-three/fiber'
 import Sky from './world/Sky'
+import { useQualityStore } from '../store/useQualityStore'
 
 const DICE_SCENE_TARGET = new THREE.Vector3(500, 0, 0)
 
-function Lighting({
-    target,
-    diceMode,
-    debugEnabled = false,
-}: {
+type LightingProps = {
     target: RefObject<THREE.Vector3>
     diceMode: boolean
     debugEnabled?: boolean
-}) {
+}
+
+function Lighting({target, diceMode, debugEnabled = false }: LightingProps) {
+
     const light = useRef<THREE.DirectionalLight>(null!)
     const helper = useRef<THREE.DirectionalLightHelper | null>(null)
     const scene = useThree((state) => state.scene)
+
+    const quality = useQualityStore((state) => state.quality)
+    const shadowQuality = quality === 'high' ? 1024 : quality === 'medium' ? 512 : 256;
 
     useEffect(() => {
         if (!debugEnabled) return
@@ -49,8 +52,8 @@ function Lighting({
                 castShadow
                 intensity={2}
                 color="#ffffff"
-                shadow-mapSize-width={1024}
-                shadow-mapSize-height={1024}
+                shadow-mapSize-width={shadowQuality}
+                shadow-mapSize-height={shadowQuality}
                 shadow-bias={-0.0001}
                 shadow-normalBias={0.02}
                 shadow-camera-left={-100}

@@ -1,11 +1,11 @@
 import { useGLTF } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
 import { RapierRigidBody, RigidBody } from "@react-three/rapier";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import * as THREE from 'three'
+import { configureShadows } from "../../../utils/configureShadows";
 
 const MODEL_PATH = '/models/desert_skiff.glb';
-
 const LOCAL_OFFSET: [number, number, number] = [0, 25, 0];
 const SKIFF_SCALE = 15;
 
@@ -26,12 +26,9 @@ function DesertSkiff({origin, originScale} : DesertSkiffProps) {
         z: origin[2] + LOCAL_OFFSET[2] * originScale,
     };
 
-    scene.traverse((object) => {
-        if ((object as THREE.Mesh).isMesh) {
-            object.castShadow = true
-            object.receiveShadow = true
-        }
-    })
+    useEffect(() => {
+        configureShadows({ scene })
+    }, [scene])
 
     useFrame(({ clock }) => {
         if (!body.current) return;

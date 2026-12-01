@@ -10,6 +10,7 @@ import Graffiti from '../../props/Graffiti'
 import Crate from '../../props/Crate'
 import { useFrame } from '@react-three/fiber'
 import { useEffect, useRef } from 'react'
+import { configureShadows } from '../../../utils/configureShadows'
 
 const MODEL_PATH = '/models/cantina.glb'
 const POSITION: [number, number, number] = [-240, 1, -80]
@@ -20,12 +21,11 @@ function Cantina() {
     const windowMat = useRef<THREE.MeshStandardMaterial | null>(null)
 
     useEffect(() => {
+        configureShadows({scene})
+
         scene.traverse((object) => {
             const mesh = object as THREE.Mesh
             if (!mesh.isMesh) return
-
-            mesh.castShadow = true
-            mesh.receiveShadow = true
 
             const material = mesh.material as THREE.MeshStandardMaterial
             if (material.name === 'Cantina_window') {

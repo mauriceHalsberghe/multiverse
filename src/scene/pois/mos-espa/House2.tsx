@@ -1,6 +1,7 @@
 import { useGLTF } from "@react-three/drei"
 import { CylinderCollider, RigidBody } from "@react-three/rapier"
-import * as THREE from 'three'
+import { configureShadows } from "../../../utils/configureShadows"
+import { useEffect } from "react"
 
 const MODEL_PATH = '/models/mos_espa/house2.glb'
 const POSITION: [number, number, number] = [-51, 0.1, -26]
@@ -9,12 +10,9 @@ const ROTATION: [number, number, number] = [0, 0, 0]
 function House2() {
     const { scene } = useGLTF(MODEL_PATH)
 
-    scene.traverse((object) => {
-        if ((object as THREE.Mesh).isMesh) {
-            object.castShadow = true
-            object.receiveShadow = true
-        }
-    })
+    useEffect(() => {
+        configureShadows({ scene })
+    }, [scene])
     
     return (
         <>

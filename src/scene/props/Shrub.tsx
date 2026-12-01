@@ -29,10 +29,11 @@ export function Shrub({
 
     const model = useMemo(() => {
     const clone = scene.clone()
+
     clone.traverse((object) => {
         if ((object as THREE.Mesh).isMesh) {
         object.castShadow = true
-        object.receiveShadow = true
+        object.receiveShadow = false
         }
     })
     return clone
@@ -44,6 +45,14 @@ export function Shrub({
         const dt = Math.min(delta, 1 / 30)
 
         p.copy(vehiclePosition.current)
+
+        const dx = vehiclePosition.current.x - position[0]
+        const dz = vehiclePosition.current.z - position[2]
+        const r = RADIUS * scale
+        const atRest = Math.abs(s.rx) < 0.001 && Math.abs(s.rz) < 0.001 &&
+                    Math.abs(s.vx) < 0.001 && Math.abs(s.vz) < 0.001
+        if (dx * dx + dz * dz > r * r && atRest) return
+
         root.current.worldToLocal(p)
 
         const dist = Math.hypot(p.x, p.z)

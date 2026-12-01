@@ -7,10 +7,10 @@ import WattoVoice from "./WattoVoice";
 import WattoEasterEgg from "../../easter-eggs/WattoEasterEgg";
 import DiceTray from "./environment/DiceTray";
 import Workbench from "./environment/Workbench";
-import Credit from "../../props/Credit";
 import Cogwheels from "../../props/Cogwheels";
 import ChanceCubeLogo from "./environment/ChanceCubeLogo";
 import { useDiceStore } from "../../../store/useDiceStore";
+import Credits from "../../props/Credits";
 
 const POSITION: [number, number, number] = [500, 0, 0]
 
@@ -48,8 +48,10 @@ function WattoChanceCube () {
             <WattoVoice />
             <WattoEasterEgg />
 
-            <Credit position={[13, 1 , 4.5]} rotation={[0, 3.5, 0]} type={1}/> 
-            <Credit position={[13, 0 , 4]} rotation={[0, 3, 0]} type={2}/> 
+            < Credits />
+            
+            {/* <Credit position={[13, 1 , 4.5]} rotation={[0, 3.5, 0]} type={1}/> 
+            <Credit position={[13, 0 , 4]} rotation={[0, 3, 0]} type={2}/>  */}
             <Cogwheels />
         </group>
     )

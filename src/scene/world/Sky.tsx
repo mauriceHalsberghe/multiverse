@@ -1,15 +1,25 @@
-import { Environment, useTexture } from '@react-three/drei'
+import { useTexture } from '@react-three/drei'
+import { useFrame } from '@react-three/fiber'
+import { useRef } from 'react'
 import * as THREE from 'three'
 const skyUrl = new URL('../../assets/sky.webp', import.meta.url).href
 
 function Sky() {
-    const texture = useTexture(skyUrl, (t) => {
-        const tex = t as THREE.Texture
-        tex.mapping = THREE.EquirectangularReflectionMapping
-        tex.colorSpace = THREE.SRGBColorSpace
-    })
+  const ref = useRef<THREE.Mesh>(null!)
+  const map = useTexture(skyUrl, (t) => {
+    t.colorSpace = THREE.SRGBColorSpace
+    t.generateMipmaps = false
+    t.minFilter = THREE.LinearFilter
+  })
 
-    return <Environment map={texture} background environmentIntensity={0}/>
+  useFrame(({ camera }) => ref.current.position.copy(camera.position))
+  return (
+    <mesh ref={ref} renderOrder={-1}>
+      <sphereGeometry args={[500, 32, 16]} />
+      <meshBasicMaterial map={map} side={THREE.BackSide}
+        depthWrite={false} fog={false} toneMapped={false} />
+    </mesh>
+  )
 }
 
 export default Sky;

@@ -2,6 +2,8 @@
 @import url("./joystick.css");
 @import url("./dice-game.css");
 @import url("./transition.css");
+@import url("./loader.css");
+@import url("./debug.css");
 
 :root {
   --color-brown: #836650;
@@ -40,17 +42,16 @@ body,
   height: 100%;
 }
 
-body {
-  overflow: hidden;
+.app::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 50%, rgba(0, 0, 0, 0.4));
 }
 
-.orbit-toggle {
-  position: absolute;
-  top: 1rem;
-  left: 1rem;
-  z-index: 1;
-  font: inherit;
-  cursor: pointer;
+body {
+  overflow: hidden;
 }
 
 @font-face {

@@ -1,3 +1,7 @@
+- dust trail
+- loadscreen
+- startscreen
+
 ## Landmarks
 
 - Mos Eisley Spaceport / Docking Bay 94 (steam vents)

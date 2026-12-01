@@ -1,5 +1,6 @@
 import { useGLTF } from '@react-three/drei'
-import * as THREE from 'three'
+import { configureShadows } from '../../utils/configureShadows'
+import { useEffect } from 'react'
 
 const MODEL_PATH = '/models/mos_espa/cogwheels.glb'
 const POSITION: [number, number, number] = [-17, 0, -12]
@@ -7,20 +8,16 @@ const POSITION: [number, number, number] = [-17, 0, -12]
 function Cogwheels() {
     const { scene } = useGLTF(MODEL_PATH)
 
-    scene.traverse((object) => {
-        if ((object as THREE.Mesh).isMesh) {
-            object.castShadow = true
-            object.receiveShadow = true
-        }
-    })
+    useEffect(() => {
+        configureShadows({ scene })
+    }, [scene])
 
     return (
-        <mesh
+        <group
             position={POSITION}
-            scale={1}
         >
             <primitive object={scene} />
-        </mesh>
+        </group>
     )
 }
 

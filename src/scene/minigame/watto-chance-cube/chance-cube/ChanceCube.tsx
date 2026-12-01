@@ -6,17 +6,11 @@ import { configureShadows } from '../../../../utils/configureShadows'
 import { useChanceCubePhysics } from './useChanceCubePhysics'
 import { useChanceCubeInput } from './useChanceCubeInput'
 import { useDiceStore } from '../../../../store/useDiceStore'
+import { playHitSound } from './hitSound'
 
 const MODEL_PATH = '/models/mos_espa/chance_cube.glb'
 const POSITION: [number, number, number] = [0, 3, 0]
-const ROTATION: [number, number, number] = [0, Math.PI / Math.random() , 0]
-
-function playHitSound() {
-    const audio = new Audio('/audio/watto/wood.mp3')
-    audio.preservesPitch = false
-    audio.playbackRate = 1 + Math.random() * 0.5
-    audio.play().catch(() => {})
-}
+const ROTATION: [number, number, number] = [0, Math.PI * Math.random() , 0]
 
 function ChanceCube() {
     const { scene } = useGLTF(MODEL_PATH)
@@ -26,9 +20,8 @@ function ChanceCube() {
     useChanceCubePhysics(bodyRef)
 
     useEffect(() => {
-        configureShadows(scene)
+        configureShadows({scene})
     }, [scene])
-
 
     return (
         <RigidBody
@@ -41,7 +34,7 @@ function ChanceCube() {
             ref={bodyRef}
             canSleep
             restitution={0.2}
-            onCollisionEnter={() => playHitSound()}
+            onCollisionEnter={playHitSound}
             onSleep={() => {
                 if (useDiceStore.getState().phase !== 'rolling') return
                 const face = readFaceUp(scene)

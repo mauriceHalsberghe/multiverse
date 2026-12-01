@@ -1,9 +1,7 @@
-import { useGLTF, useTexture } from '@react-three/drei'
-import logo from '../../../../assets/watto_chance_cube.png'
+import { useTexture } from '@react-three/drei'
+import logo from '../../../../assets/watto_chance_cube.webp'
 import { SRGBColorSpace } from 'three'
 import { useUIStore } from '../../../../store/useUIStore'
-
-const MODEL_PATH = '/models/mos_espa/worktable.glb'
 
 const POSITION: [number, number, number] = [0, 2, -12]
 const ROTATION: [number, number, number] = [-0.95, 0, 0]
@@ -27,7 +25,5 @@ function ChanceCubeLogo() {
         </mesh>
     )
 }
-
-useGLTF.preload(MODEL_PATH)
 
 export default ChanceCubeLogo

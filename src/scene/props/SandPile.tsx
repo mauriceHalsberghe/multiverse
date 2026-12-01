@@ -1,5 +1,4 @@
 import { useGLTF } from "@react-three/drei";
-import { RigidBody } from "@react-three/rapier";
 import { useMemo } from "react";
 import * as THREE from 'three'
 
@@ -26,15 +25,14 @@ function SandPile({ position, rotation = [0, 0, 0], scale = 1 }: SandPileProps) 
     }, [scene])
 
     return (
-        <RigidBody
+        <group
             position={position}
             rotation={rotation}
-            colliders={false}
             scale={scale}
         >
 
             <primitive object={sandPile} />
-        </RigidBody>
+        </group>
     );
 }
 

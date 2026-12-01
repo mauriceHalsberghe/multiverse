@@ -17,10 +17,28 @@ type GraffitiProps = {
     image: string;
 }
 
-function Graffiti({position, scale, colliderPosition = position, colliderScale = 15, rotateY = 0, image}: GraffitiProps) {
+type GraffitiImageProps = {
+    image: string
+    position: [number, number, number]
+    rotateY: number
+    scale: [number, number]
+}
+
+function GraffitiImage({ image, position, rotateY, scale }: GraffitiImageProps) {
+
     const texture = useTexture(image, (texture) => {
         texture.colorSpace = SRGBColorSpace
     })
+
+    return (
+        <mesh position={position} rotation={[0, rotateY, 0]}>
+            <planeGeometry args={scale} />
+            <meshBasicMaterial map={texture} transparent side={DoubleSide} />
+        </mesh>
+    )
+}
+
+function Graffiti({position, scale, colliderPosition = position, colliderScale = 15, rotateY = 0, image}: GraffitiProps) {
     const isMobile = useUIStore((state) => state.isMobile)
     const setIsGraffitiNearby = useUIStore((state) => state.setIsGraffitiNearby)
     const graffitiSprayRequestCount = useUIStore((state) => state.graffitiSprayRequestCount)
@@ -95,10 +113,7 @@ function Graffiti({position, scale, colliderPosition = position, colliderScale =
 
             {showGraffiti &&
                 <Suspense fallback={null}>
-                    <mesh position={position} rotation={[0, rotateY, 0]}>
-                        <planeGeometry args={scale} />
-                        <meshBasicMaterial map={texture} transparent side={DoubleSide} />
-                    </mesh>
+                    <GraffitiImage image={image} position={position} rotateY={rotateY} scale={scale} />
                 </Suspense>
             }
 

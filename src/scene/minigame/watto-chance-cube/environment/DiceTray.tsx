@@ -11,7 +11,7 @@ function DiceTray() {
     const { scene } = useGLTF(MODEL_PATH)
 
     useEffect(() => {
-        configureShadows(scene)
+        configureShadows({scene})
     }, [scene])
 
     return (

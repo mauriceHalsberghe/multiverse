@@ -1,8 +1,8 @@
 import { useGLTF } from '@react-three/drei'
 import { BallCollider, CylinderCollider, RigidBody,  } from '@react-three/rapier'
-import { useState } from 'react'
-import * as THREE from 'three'
+import { useEffect, useState } from 'react'
 import PoiLabel from '../pois/PoiLabel'
+import { configureShadows } from '../../utils/configureShadows'
 
 const MODEL_PATH = '/models/escape_pod.glb'
 const POSITION: [number, number, number] = [-25, -1, -200]
@@ -12,13 +12,9 @@ function EscapePod() {
     const { scene } = useGLTF(MODEL_PATH)
     const [showLabel, setShowLabel] = useState(false);
 
-    scene.traverse((object) => {
-        if ((object as THREE.Mesh).isMesh) {
-            object.castShadow = true
-            object.receiveShadow = true
-        }
-    })
-
+    useEffect(() => {
+        configureShadows({ scene })
+    }, [scene])
     return (
         <RigidBody
             type="fixed"

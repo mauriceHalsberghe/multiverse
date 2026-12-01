@@ -1,11 +1,12 @@
 import { useEffect, } from "react"
 import { useAnimations, useGLTF } from "@react-three/drei"
-import { BallCollider, RigidBody } from "@react-three/rapier"
+import { BallCollider, CylinderCollider, RigidBody } from "@react-three/rapier"
 import * as THREE from "three"
 import PoiLabel from "../PoiLabel"
 import { useGameStore } from "../../../store/useGameStore"
 import { isPlayer } from "../../../utils/isPlayer"
 import { useUIStore } from "../../../store/useUIStore"
+import { configureShadows } from "../../../utils/configureShadows"
 
 const MODEL_PATH = "/models/mos_espa/watto.glb"
 const POSITION: [number, number, number] = [0, -1, -30]
@@ -33,12 +34,7 @@ function Watto() {
     }, [])
 
     useEffect(() => {
-        scene.traverse((object) => {
-            if ((object as THREE.Mesh).isMesh) {
-                object.castShadow = true
-                object.receiveShadow = true
-            }
-        })
+        configureShadows({scene})
     }, [scene])
 
     useEffect(() => {
@@ -79,6 +75,8 @@ function Watto() {
                     if (isPlayer(payload)) setIsWattoNearby(false)
                 }}
             />
+
+            <CylinderCollider args={[2 , 1]} position={[0, 3, 0]}/>
         </RigidBody>
     )
 }

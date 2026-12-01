@@ -2,10 +2,11 @@ import { PositionalAudio, useAnimations, useGLTF } from '@react-three/drei'
 import { BallCollider, CapsuleCollider, RigidBody } from '@react-three/rapier'
 import * as THREE from 'three'
 import PoiLabel from '../pois/PoiLabel'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import R2AudioUrl from '../../audio/R2D2.mp3'
 import SandPile from './SandPile'
 import { isPlayer } from '../../utils/isPlayer'
+import { configureShadows } from '../../utils/configureShadows'
 
 const MODEL_PATH = '/models/r2_unit.glb'
 const POSITION: [number, number, number] = [-100, 1.75, 140]
@@ -17,12 +18,9 @@ function R2Unit() {
     const { actions } = useAnimations(animations, scene)
     const sound = useRef<THREE.PositionalAudio>(null)
 
-    scene.traverse((object) => {
-        if ((object as THREE.Mesh).isMesh) {
-            object.castShadow = true
-            object.receiveShadow = true
-        }
-    })
+    useEffect(() => {
+        configureShadows({ scene })
+    }, [scene])
 
     const startAction = () => {
         const action = actions["Rotate_head"]

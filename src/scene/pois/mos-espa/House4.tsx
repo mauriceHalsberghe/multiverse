@@ -1,8 +1,9 @@
 import { useGLTF } from "@react-three/drei"
 import { CuboidCollider, RigidBody } from "@react-three/rapier"
-import * as THREE from 'three'
 import Graffiti from "../../props/Graffiti"
 import graffitiImage from '../../../assets/graffiti/graffiti_2.png'
+import { configureShadows } from "../../../utils/configureShadows"
+import { useEffect } from "react"
 
 
 const MODEL_PATH = '/models/mos_espa/house4.glb'
@@ -12,14 +13,9 @@ const ROTATION: [number, number, number] = [0, -0.3, 0]
 function House4() {
     const { scene } = useGLTF(MODEL_PATH)
 
-    scene.traverse((object) => {
-        if ((object as THREE.Mesh).isMesh) {
-            object.castShadow = true
-            object.receiveShadow = true
-        }
-    })
-    
-
+    useEffect(() => {
+        configureShadows({ scene })
+    }, [scene])
     return (
         <>
             <RigidBody

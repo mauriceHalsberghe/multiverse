@@ -1,10 +1,13 @@
 import * as THREE from 'three'
 
-export function configureShadows(
+type configureShadowsProps ={
     scene: THREE.Object3D,
-    cast = true,
-    receive = true
-) {
+    cast?: boolean,
+    receive?: boolean
+}
+
+export function configureShadows({scene, cast = true, receive = true}: configureShadowsProps) {
+    
     scene.traverse((object) => {
         if (object instanceof THREE.Mesh) {
             object.castShadow = cast

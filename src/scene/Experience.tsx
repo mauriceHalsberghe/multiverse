@@ -1,7 +1,6 @@
 import { useRef } from 'react'
 import * as THREE from 'three'
 import { Physics } from '@react-three/rapier'
-import { PHYSICS_TIME_STEP } from './physicsConfig'
 import Lighting from './Lighting'
 import Landspeeder from './vehicle/Landspeeder'
 import Desert from './world/Desert'
@@ -19,36 +18,40 @@ import WattoChanceCube from './minigame/watto-chance-cube/WattoChanceCube'
 import { useGameStore } from '../store/useGameStore'
 import AsciiEasterEgg from './easter-eggs/AsciiEasterEgg'
 
-function Experience({
-    orbitControlsEnabled,
-    debugEnabled,
-}: {
+type ExperienceProps = {
     orbitControlsEnabled: boolean
     debugEnabled: boolean
-}) {
+}
+
+function Experience({ orbitControlsEnabled, debugEnabled }: ExperienceProps) {
+
     const vehiclePosition = useRef(new THREE.Vector3(0, 2, 0))
     const { scene: groundScene } = useGLTF('/models/desert_floor.glb')
     const gameMode = useGameStore((state) => state.gameMode)
 
-
     return (
         <Suspense fallback={null}>
-            <Physics debug={debugEnabled} timeStep={PHYSICS_TIME_STEP}>
-                <Desert />
-                
-                <Landspeeder
-                    orbitControlsEnabled={orbitControlsEnabled}
-                    vehiclePosition={vehiclePosition}
-                />
+            <Physics debug={debugEnabled} timeStep='vary'>
 
-                <Homestead />
-                <SarlaccPit />
-                <Cantina />
-                <MosEspa />
+                <group visible={gameMode !== 'dice'}>
+                    
+                    <Desert />
+                    
+                    <Landspeeder
+                        orbitControlsEnabled={orbitControlsEnabled}
+                        vehiclePosition={vehiclePosition}
+                    />
 
-                <R2Unit />
-                <EscapePod />
-                <ShrubScatter vehiclePosition={vehiclePosition} ground={groundScene} />
+                    {/* POI's */}
+                    <Homestead />
+                    <SarlaccPit />
+                    <Cantina />
+                    <MosEspa />
+
+                    <R2Unit />
+                    <EscapePod />
+                    <ShrubScatter vehiclePosition={vehiclePosition} ground={groundScene} />
+                </group>
 
                 {gameMode === 'dice' && <WattoChanceCube />}
 
@@ -59,11 +62,10 @@ function Experience({
                 diceMode={gameMode === 'dice'}
                 debugEnabled={debugEnabled}
             />
-            <Effects/>
+
+            <Effects />
 
             {gameMode === 'explore' && <AsciiEasterEgg />}
-
-            
 
         </Suspense>
     )
