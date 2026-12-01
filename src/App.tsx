@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { Canvas } from '@react-three/fiber'
+import { useState, useRef } from 'react'
+import { Canvas, useFrame } from '@react-three/fiber'
 import { KeyboardControls, OrbitControls, useProgress } from '@react-three/drei'
 import Experience from './scene/Experience'
 import JoyStick from './ui/JoyStick'
@@ -13,26 +13,42 @@ import { Perf } from 'r3f-perf'
 import DebugUI from './ui/DebugUI'
 import Loader from './ui/Loader'
 
+function ReadySignal({ onReady }: { onReady: () => void }) {
+    const frames = useRef(0)
+    useFrame(() => {
+        frames.current++
+        if (frames.current === 3) onReady()
+    })
+    return null
+}
+
 function App() {
     const [orbitControlsEnabled, setOrbitControlsEnabled] = useState(false)
     const [hitBoxEnabled, seHitBoxEnabled] = useState(false)
     const debugEnabled = import.meta.env.DEV && import.meta.env.VITE_DEBUG === 'true'
+
     const { progress } = useProgress()
-    const [ready, setReady] = useState(false)
+    const [sceneReady, setSceneReady] = useState(false)
+    const [loaderGone, setLoaderGone] = useState(false)
+
+    const loaded = progress === 100 && sceneReady
     
     const isMobile = useIsMobile();
     const gameMode = useGameStore((state) => state.gameMode)
     const closing = useDiceStore((state) => state.closing)
 
-    if (!ready && progress === 100) {
-        setReady(true)
-    }
-
     useAudioUnlock()
 
     return (
         <div className="app">
-            {!ready && <Loader progress={progress} />}
+
+            {!loaderGone && (
+                <Loader
+                    progress={progress}
+                    hidden={loaded}
+                    onHidden={() => setLoaderGone(true)}
+                />
+            )}
 
             <KeyboardControls
                 map={[
@@ -47,6 +63,7 @@ function App() {
                     {debugEnabled && orbitControlsEnabled && (
                         <OrbitControls makeDefault target={[0, 1, 0]} />
                     )}
+                    <ReadySignal onReady={() => setSceneReady(true)} />
 
                     <Experience
                         orbitControlsEnabled={orbitControlsEnabled}

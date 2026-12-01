@@ -1,4 +1,4 @@
-# Multiverse - Tatooine
+# Multiverse - Tatooine Traveler
 
 ## About the Project
 
