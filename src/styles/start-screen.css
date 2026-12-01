@@ -1,0 +1,52 @@
+.start {
+    position: fixed;
+    inset: 0;
+    z-index: 998;
+    display: flex;
+    gap: 10rem;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    background-color: #000;
+    user-select: none;
+    opacity: 1;
+    transition: opacity 1s ease;
+
+    h1 {
+        display: none;
+    }
+}
+
+.start.start--hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.start__logo {
+    width: 36rem;
+}
+
+.start__button {
+    font-family: 'Trajanus', sans-serif;
+    font-size: 2rem;
+    background-color: transparent;
+    color: #ffd21f;
+    border: 2px ridge #ffd21f;
+    padding: 0.5rem 4rem;
+    border-radius: 4px;
+    cursor: pointer;
+    letter-spacing: 6px;
+
+    transition: all 400ms ease;
+
+    &:hover {
+        background-color: #ffd21f1d;
+        box-shadow: 0 0 5rem #fff0b229;
+    }
+}
+
+@media (max-width: 700px) {
+    .start__logo {
+        width: 80vw;
+    }
+}

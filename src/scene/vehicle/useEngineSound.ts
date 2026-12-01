@@ -3,7 +3,7 @@ import { useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import type { RapierRigidBody } from '@react-three/rapier'
 import useVehicleControls from './useVehicleControls'
-import { useAudioUnlock } from '../../utils/useAudioUnlock'
+import { useGameStore } from '../../store/useGameStore'
 
 const SOUND_TOP_SPEED = 50 // speed that counts as full throttle for the pitch
 const MIN_RATE = 0.5 // keep the engine audible while steering at a standstill
@@ -17,7 +17,7 @@ const STEER_POWER = 0.4
 type Engine = {
     audio: THREE.Audio
     filter: BiquadFilterNode
-}
+} 
 
 function applyEngineState(engine: Engine, speedRatio: number, volumePower: number) {
     const { audio, filter } = engine
@@ -31,14 +31,19 @@ function applyEngineState(engine: Engine, speedRatio: number, volumePower: numbe
 }
 
 function useEngineSound(body: RefObject<RapierRigidBody>, url: string) {
-    useAudioUnlock()
+
     const getControls = useVehicleControls()
     const camera = useThree((state) => state.camera)
     const engine = useRef<Engine | null>(null)
     const speedSmoothed = useRef(0)
     const power = useRef(0)
 
+    const started = useGameStore((state) => state.started)
+
     useEffect(() => {
+
+        if (!started) return
+
         const listener = new THREE.AudioListener()
         camera.add(listener)
         let cancelled = false
@@ -55,7 +60,7 @@ function useEngineSound(body: RefObject<RapierRigidBody>, url: string) {
                 if (cancelled) return
                 audio.setBuffer(buffer)
                 audio.setLoop(true)
-                audio.setVolume(0)
+                audio.gain.gain.value = 0
                 audio.play()
             },
             undefined,
@@ -72,7 +77,7 @@ function useEngineSound(body: RefObject<RapierRigidBody>, url: string) {
             camera.remove(listener)
             engine.current = null
         }
-    }, [camera, url])
+    }, [camera, url, started])
 
     useFrame((_, delta) => {
         const current = engine.current

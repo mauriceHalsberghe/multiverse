@@ -1,8 +1,9 @@
+@import url("./loader.css");
+@import url("./start-screen.css");
 @import url("./poi-label.css");
 @import url("./joystick.css");
 @import url("./dice-game.css");
 @import url("./transition.css");
-@import url("./loader.css");
 @import url("./debug.css");
 
 :root {
@@ -69,3 +70,11 @@ body {
   font-weight: normal;
   font-style: normal;
 }
+
+@font-face {
+  font-family: 'Trajanus';
+  src: url('/fonts/Trajanus.otf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+

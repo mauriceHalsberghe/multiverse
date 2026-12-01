@@ -4,7 +4,6 @@ import { KeyboardControls, OrbitControls, useProgress } from '@react-three/drei'
 import Experience from './scene/Experience'
 import JoyStick from './ui/JoyStick'
 import { useIsMobile } from './utils/useIsMobile'
-import { useAudioUnlock } from './utils/useAudioUnlock'
 import { useGameStore } from './store/useGameStore'
 import Transition from './ui/Transition'
 import { useDiceStore } from './store/useDiceStore'
@@ -12,6 +11,7 @@ import ChanceCubeUI from './ui/ChanceCubeUI'
 import { Perf } from 'r3f-perf'
 import DebugUI from './ui/DebugUI'
 import Loader from './ui/Loader'
+import StartScreen from './ui/StartScreen'
 
 function ReadySignal({ onReady }: { onReady: () => void }) {
     const frames = useRef(0)
@@ -32,12 +32,11 @@ function App() {
     const [loaderGone, setLoaderGone] = useState(false)
 
     const loaded = progress === 100 && sceneReady
+    const started = useGameStore((state) => state.started)
     
     const isMobile = useIsMobile();
     const gameMode = useGameStore((state) => state.gameMode)
     const closing = useDiceStore((state) => state.closing)
-
-    useAudioUnlock()
 
     return (
         <div className="app">
@@ -49,6 +48,8 @@ function App() {
                     onHidden={() => setLoaderGone(true)}
                 />
             )}
+
+            <StartScreen ready={loaded} />
             
             <KeyboardControls
                 map={[
@@ -73,7 +74,9 @@ function App() {
                 </Canvas>
             </KeyboardControls>
 
-            {isMobile && gameMode == 'explore' && <JoyStick />}
+            {isMobile && gameMode == 'explore' && started &&
+                <JoyStick />
+            }
 
 
             {gameMode === 'dice' && !closing &&

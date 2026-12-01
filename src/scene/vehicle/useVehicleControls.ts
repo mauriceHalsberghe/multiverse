@@ -13,9 +13,17 @@ export function setJoystickInput(x: number | null, y: number | null) {
 function useVehicleControls() {
     const [, getControls] = useKeyboardControls<VehicleControl>()
 
+    const started = useGameStore((state) => state.started)
+    const gameMode = useGameStore((state) => state.gameMode)
+
+
     return () => {
 
-        if (useGameStore.getState().gameMode !== 'explore') {
+        if (!started) {
+            return { throttle: 0, steer: 0 }
+        }
+
+        if (gameMode !== 'explore') {
             return { throttle: 0, steer: 0 }
         }
 
