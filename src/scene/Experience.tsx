@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import * as THREE from 'three'
-import { Physics } from '@react-three/rapier'
+import { Physics, RapierRigidBody } from '@react-three/rapier'
 import Lighting from './Lighting'
 import Landspeeder from './vehicle/Landspeeder'
 import Desert from './world/Desert'
@@ -17,6 +17,7 @@ import MosEspa from './pois/mos-espa/MosEspa'
 import WattoChanceCube from './minigame/watto-chance-cube/WattoChanceCube'
 import { useGameStore } from '../store/useGameStore'
 import AsciiEasterEgg from './easter-eggs/AsciiEasterEgg'
+import useFollowCamera from './camera/useFollowCamera'
 
 type ExperienceProps = {
     orbitControlsEnabled: boolean
@@ -27,7 +28,10 @@ function Experience({ orbitControlsEnabled, debugEnabled }: ExperienceProps) {
 
     const vehiclePosition = useRef(new THREE.Vector3(0, 2, 0))
     const { scene: groundScene } = useGLTF('/models/desert_floor.glb')
+    const playerBody = useRef<RapierRigidBody>(null!)
     const gameMode = useGameStore((state) => state.gameMode)
+
+    useFollowCamera(!orbitControlsEnabled && gameMode === 'explore', playerBody)
 
     return (
         <Suspense fallback={null}>
@@ -38,7 +42,7 @@ function Experience({ orbitControlsEnabled, debugEnabled }: ExperienceProps) {
                     <Desert />
                     
                     <Landspeeder
-                        orbitControlsEnabled={orbitControlsEnabled}
+                        body={playerBody}
                         vehiclePosition={vehiclePosition}
                     />
 

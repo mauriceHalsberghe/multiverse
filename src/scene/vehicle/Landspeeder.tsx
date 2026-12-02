@@ -1,11 +1,9 @@
-import { useEffect, useRef, type RefObject } from 'react'
+import { useEffect, type RefObject } from 'react'
 import * as THREE from 'three'
 import { useGLTF } from '@react-three/drei'
 import { CuboidCollider, RapierRigidBody, RigidBody } from '@react-three/rapier'
-import useFollowCamera from './useFollowCamera'
 import useVehicleDrive from './useVehicleDrive'
 import useEngineSound from './useEngineSound'
-import { useGameStore } from '../../store/useGameStore'
 import useBoostGlow from './useBoostGlow'
 import { configureShadows } from '../../utils/configureShadows'
 
@@ -15,19 +13,14 @@ const START_POSITION: [number, number, number] = [4, 1, 0]
 const ENGINE_SOUND = '/audio/hover_engine.wav'
 
 type LandspeederProps = {
-    orbitControlsEnabled: boolean
+    body: RefObject<RapierRigidBody>
     vehiclePosition: RefObject<THREE.Vector3>
 }
 
-function Landspeeder({orbitControlsEnabled, vehiclePosition}: LandspeederProps) {
-
-    const body = useRef<RapierRigidBody>(null!)
+function Landspeeder({ body, vehiclePosition }: LandspeederProps) {
     const { scene } = useGLTF(MODEL_PATH)
 
-    const gameMode = useGameStore((state) => state.gameMode)
-
     useVehicleDrive(body, vehiclePosition)
-    useFollowCamera(!orbitControlsEnabled && gameMode === 'explore', body)
     useEngineSound(body, ENGINE_SOUND)
     useBoostGlow(scene)
 
