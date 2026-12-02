@@ -21,6 +21,7 @@ function WattoChanceCube () {
     const setClosing = useDiceStore((state) => state.setClosing)
     const setGameMode = useGameStore((s) => s.setGameMode)
 
+    const gameMode = useGameStore((s) => s.gameMode)
     
     useEffect(() => {
         const onKey = (e: KeyboardEvent) => {
@@ -35,8 +36,10 @@ function WattoChanceCube () {
         setClosing(false)
         setGameMode("explore")
     }, [setClosing, setGameMode])
-    
-    const gameMode = useGameStore((s) => s.gameMode)
+
+    useEffect(() => {
+        console.log('gameMode', gameMode, 'tray', trayRef.current)
+    }, [gameMode])
 
     useDiceCamera(gameMode === 'dice', trayRef, closing, handleClosed)
 
