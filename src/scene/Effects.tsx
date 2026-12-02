@@ -7,7 +7,7 @@ function Effects() {
     const quality = useQualityStore((state) => state.quality)
 
     return (
-        <EffectComposer>
+        <EffectComposer multisampling={0}>
             <EffectGroup enabled={quality !== 'low' && gameMode === 'explore'}>
                 <Bloom
                     luminanceThreshold={0.8}
@@ -15,7 +15,7 @@ function Effects() {
                 />
             </EffectGroup>
             
-            <EffectGroup enabled={quality === 'high'}>
+            <EffectGroup enabled={quality === 'high' && gameMode === 'explore'}>
                 <DepthOfField
                     focusDistance={50}
                     focusRange={150}

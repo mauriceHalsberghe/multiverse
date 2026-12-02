@@ -37,10 +37,6 @@ function WattoChanceCube () {
         setGameMode("explore")
     }, [setClosing, setGameMode])
 
-    useEffect(() => {
-        console.log('gameMode', gameMode, 'tray', trayRef.current)
-    }, [gameMode])
-
     useDiceCamera(gameMode === 'dice', trayRef, closing, handleClosed)
 
     return (
