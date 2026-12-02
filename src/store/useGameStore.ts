@@ -7,6 +7,8 @@ type GameStore = {
     setGameMode: (gameMode: GameMode) => void
     started: boolean
     setStarted: (started: boolean) => void
+    controlsOpen: boolean
+    setControlsOpen: (controlsOpen: boolean) => void
 }
 
 export const useGameStore = create<GameStore>((set) => ({
@@ -14,4 +16,6 @@ export const useGameStore = create<GameStore>((set) => ({
     setGameMode: (gameMode) => set({ gameMode }),
     started: false,
     setStarted: (started) => set({ started }),
+    controlsOpen: false,
+    setControlsOpen: (controlsOpen) => set({ controlsOpen }),
 }))

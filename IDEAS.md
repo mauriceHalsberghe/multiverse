@@ -19,7 +19,7 @@
 
 ## Minigame ideas
 
-- 2048 physics drop game
+- Suika drop game
 
 ## Easter eggs
 
@@ -31,7 +31,3 @@
 - Class inside joke
 - Initials in the sand
 - Idle too long: tumbleweed
-
-## Credits
-
-

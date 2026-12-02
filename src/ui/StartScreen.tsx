@@ -2,7 +2,6 @@ import { useGameStore } from '../store/useGameStore'
 import * as THREE from 'three'
 import logo from "../assets/tatooine_traveler.svg";
 
-
 function StartScreen({ ready }: { ready: boolean }) {
 
     const started = useGameStore((state) => state.started)
@@ -20,13 +19,19 @@ function StartScreen({ ready }: { ready: boolean }) {
 
             <img src={logo} className='start__logo' />
 
-            <button
-                className="start__button"
-                onClick={startGame}
-                disabled={!ready}
-            >
-                START
-            </button>
+            <div className='start__content'>
+                <p className='start__subtitle'>Explore the sands of Tatooine.</p>
+
+                <button
+                    className="start__button"
+                    onClick={startGame}
+                    disabled={!ready}
+                >
+                    START
+                </button>
+            </div>
+
+
         </div>
     )
 }

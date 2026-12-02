@@ -12,6 +12,7 @@ import { Perf } from 'r3f-perf'
 import DebugUI from './ui/DebugUI'
 import Loader from './ui/Loader'
 import StartScreen from './ui/StartScreen'
+import ControlsOverlay from './ui/ControlsOverlay'
 
 function ReadySignal({ onReady }: { onReady: () => void }) {
     const frames = useRef(0)
@@ -62,6 +63,8 @@ function App() {
             )}
 
             <StartScreen ready={loaded} />
+
+            <ControlsOverlay />
             
             <KeyboardControls
                 map={[

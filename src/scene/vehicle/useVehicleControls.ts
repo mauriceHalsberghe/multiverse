@@ -15,6 +15,7 @@ function useVehicleControls() {
 
     const started = useGameStore((state) => state.started)
     const gameMode = useGameStore((state) => state.gameMode)
+    const controlsOpen = useGameStore((state) => state.controlsOpen)
 
 
     return () => {
@@ -24,6 +25,10 @@ function useVehicleControls() {
         }
 
         if (gameMode !== 'explore') {
+            return { throttle: 0, steer: 0 }
+        }
+
+        if (controlsOpen) {
             return { throttle: 0, steer: 0 }
         }
 

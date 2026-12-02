@@ -1,0 +1,129 @@
+.controls {
+    position: fixed;
+    inset: 0;
+    z-index: 997;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    background-color: transparent;
+    color: #ffd21f;;
+    font-family: sans-serif;
+    font-size: 1.5rem;
+}
+
+.controls__modal {
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 2rem 3rem;
+    border-radius: 1.5rem;
+    border: 3px solid #ffd21f;
+    outline: 3px solid #ffd21f;
+    outline-offset: -1rem;
+    user-select: none;
+}
+
+.controls__title {
+    font-family: 'Trajanus';
+    letter-spacing: 5px;
+    margin: 0;
+    font-size: 3rem;
+}
+
+.controls__item {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    padding: 1rem 0;
+    margin: 0 2rem;
+    border-bottom: 2px solid #ffd21f78;
+}
+
+.controls__item-title {
+    margin: 0;
+}
+
+.controls__item-text {
+    margin: 0;
+}
+
+.controls__image {
+    max-width: 200px;
+}
+
+.controls__description {
+    display: flex;
+    flex-direction: column;
+}
+
+.controls__checkbox {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    cursor: pointer;
+    margin-top: 1rem;
+    font-size: 1.5rem;
+}
+
+.controls__checkbox input {
+    appearance: none;
+    min-width: 1.75rem;
+    min-height: 1.75rem;
+    border: 2px solid #ffd21f;
+    border-radius: 5px;
+    background: transparent;
+    cursor: pointer;
+    margin: 0;
+}
+
+.controls__checkbox input:checked {
+    background-color: #ffd21f;;
+    position: relative;
+}
+
+.controls__checkbox input:checked::after {
+    content: "✔";
+    color: rgba(0, 0, 0, 0.75);
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 1.25rem;
+}
+
+.controls__button {
+    font-size: 1.75rem;
+    border: 2px solid #ffd21f;
+    outline: none;
+    height: fit-content;
+    padding: 0.5rem 3rem;
+    margin-bottom: 1rem;
+    border-radius: 0.5rem;
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+@media (max-width: 700px) {
+    .controls__modal {
+        padding: 2rem;
+    }
+
+    .controls__title {
+        font-size: 2rem;
+        margin-bottom: 3rem;
+    }
+
+    .controls__checkbox {
+        font-size: 1.2rem;
+        margin-top: 3rem;
+    }
+
+    .controls__button {
+        font-size: 1.5rem;
+        padding: 0.25rem 2rem;
+        margin: 0;
+    }
+
+}

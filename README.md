@@ -13,6 +13,10 @@ An interactive 3D experience built around **Tatooine**. Explore the environment,
 - Ambient audio and interactive sound effects.
 - [Other unique features or easter eggs.]
 
+##  Live Experience
+
+**Live URL:** [Tatooine Traveler](https://tatooine-traveler.vercel.app/)
+
 ## Technologies
 
 - React
@@ -45,10 +49,6 @@ npm run dev
 | Camera | [Mouse] |
 | Interact | [Left click] |
 | [Other action] | [Key / Input] |
-
-##  Live Experience
-
-**Live URL:** [Your deployed project URL]
 
 ## Credits & Assets
 
