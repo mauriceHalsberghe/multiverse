@@ -54,15 +54,20 @@ npm run dev
 
 ### 3D Models:
 
-[Low-Poly Watto](https://skfb.ly/o6VGG) by pau.raurellgomis is licensed under CC Attribution
+- [Low-Poly Watto](https://skfb.ly/o6VGG) by pau.raurellgomis is licensed under CC Attribution
 
 ### Textures:
 
+- [Keith Haring Graffiti](https://www.sergent-tobogo.com/tee-shirt/star-wars-haring/)
+
 ### Audio:
+
+- [Hover Engine](https://freesound.org/people/MickBoere/sounds/348857/)
+- [Sarlacc Monster](https://freesound.org/people/bananplyte/sounds/452158/)
 
 ### Other Assets:
 
-[Star Jedi Font](https://www.fontspace.com/star-jedi-font-f9641)
+- [Star Jedi Font](https://www.fontspace.com/star-jedi-font-f9641)
 
 ## Author
 
