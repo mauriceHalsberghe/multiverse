@@ -13,7 +13,7 @@
     user-select: none;
 }
 
-.graffiti-spray-button {
+.ui__button {
     width: 5rem;
     height: 5rem;
     position: absolute;

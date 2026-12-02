@@ -28,7 +28,7 @@ function JoyStick() {
 
             {isGraffitiNearby && (
                 <button
-                    className="graffiti-spray-button"
+                    className="ui__button"
                     type="button"
                     onClick={requestGraffitiSpray}
                 >
@@ -38,7 +38,7 @@ function JoyStick() {
 
             {isWattoNearby && (
                 <button
-                    className="graffiti-spray-button"
+                    className="ui__button"
                     type="button"
                     onClick={requestWattoGamble}
                 >

@@ -39,7 +39,7 @@ function App() {
 
         const timeout = window.setTimeout(() => {
             setLoaderFinished(true)
-        }, 500)
+        }, 1000)
 
         return () => window.clearTimeout(timeout)
     }, [loaded])
