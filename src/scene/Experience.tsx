@@ -18,6 +18,7 @@ import WattoChanceCube from './minigame/watto-chance-cube/WattoChanceCube'
 import { useGameStore } from '../store/useGameStore'
 import AsciiEasterEgg from './easter-eggs/AsciiEasterEgg'
 import useFollowCamera from './camera/useFollowCamera'
+import EngineSuika from './minigame/engine-suika/EngineSuika'
 
 type ExperienceProps = {
     orbitControlsEnabled: boolean
@@ -57,8 +58,10 @@ function Experience({ orbitControlsEnabled, debugEnabled }: ExperienceProps) {
                     <ShrubScatter vehiclePosition={vehiclePosition} ground={groundScene} />
                 </group>
 
-                {gameMode === 'dice' && <WattoChanceCube />}
+                {gameMode === 'dice' && <WattoChanceCube orbitControlsEnabled={orbitControlsEnabled} />}
 
+                {gameMode === 'suika' && <EngineSuika orbitControlsEnabled={orbitControlsEnabled} />}
+                
             </Physics>
 
             <Lighting

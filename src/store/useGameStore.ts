@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 
-export type GameMode = 'explore' | 'dice'
+export type GameMode = 'explore' | 'dice' | "suika"
 
 type GameStore = {
     gameMode: GameMode
@@ -12,7 +12,7 @@ type GameStore = {
 }
 
 export const useGameStore = create<GameStore>((set) => ({
-    gameMode: 'explore',
+    gameMode: 'suika',
     setGameMode: (gameMode) => set({ gameMode }),
     started: false,
     setStarted: (started) => set({ started }),

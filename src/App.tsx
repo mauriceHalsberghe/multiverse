@@ -50,6 +50,13 @@ function App() {
     const isMobile = useIsMobile();
     const gameMode = useGameStore((state) => state.gameMode)
     const closing = useDiceStore((state) => state.closing)
+    const orbitTarget: [number, number, number] = gameMode === 'suika'
+        ? [400, 1, 0]
+        : gameMode === 'dice'
+            ? [500, 0, -0.5]
+            : [0, 1, 0]
+
+    const cameraFOV = gameMode === 'suika' ? 15 : 50;
 
     return (
         <div className="app">
@@ -74,10 +81,10 @@ function App() {
                     { name: 'right', keys: ['ArrowRight', 'KeyD', 'd', 'D'] },
                 ]}
             >
-                <Canvas shadows camera={{ fov: 50, position: [0, 6, 10] }}>
+                <Canvas shadows camera={{ fov: cameraFOV, position: [0, 6, 10] }}>
                     {debugEnabled && <Perf position="top-right" />}
                     {debugEnabled && orbitControlsEnabled && (
-                        <OrbitControls makeDefault target={[0, 1, 0]} />
+                        <OrbitControls makeDefault target={orbitTarget} />
                     )}
                     <ReadySignal onReady={() => setSceneReady(true)} />
 
