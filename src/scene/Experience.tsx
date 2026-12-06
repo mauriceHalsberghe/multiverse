@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import * as THREE from 'three'
 import { Physics, RapierRigidBody } from '@react-three/rapier'
+import { useFrame } from '@react-three/fiber'
 import Lighting from './Lighting'
 import Landspeeder from './vehicle/Landspeeder'
 import Desert from './world/Desert'
@@ -32,8 +33,21 @@ function Experience({ orbitControlsEnabled, debugEnabled }: ExperienceProps) {
     const { scene: groundScene } = useGLTF('/models/desert_floor.glb')
     const playerBody = useRef<RapierRigidBody>(null!)
     const gameMode = useGameStore((state) => state.gameMode)
+    const currentFov = useRef<number | null>(null)
 
     useFollowCamera(!orbitControlsEnabled && gameMode === 'explore', playerBody)
+
+    useFrame((state) => {
+        const camera = state.camera
+        if (!(camera instanceof THREE.PerspectiveCamera)) return
+
+        const fov = gameMode === 'suika' ? 20 : 50
+        if (currentFov.current === fov) return
+
+        camera.fov = fov
+        camera.updateProjectionMatrix()
+        currentFov.current = fov
+    })
 
     return (
         <Suspense fallback={null}>
@@ -63,7 +77,7 @@ function Experience({ orbitControlsEnabled, debugEnabled }: ExperienceProps) {
 
                 {gameMode === 'dice' && <WattoChanceCube orbitControlsEnabled={orbitControlsEnabled} />}
 
-                {gameMode === 'suika' && <EngineSuika orbitControlsEnabled={orbitControlsEnabled} />}
+                {gameMode === 'suika' && <EngineSuika orbitControlsEnabled={orbitControlsEnabled} debugEnabled={debugEnabled} />}
                 
             </Physics>
 

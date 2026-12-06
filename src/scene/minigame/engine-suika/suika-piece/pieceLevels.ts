@@ -1,4 +1,6 @@
-export type SuikaPieceLevel = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8
+import { useGLTF } from "@react-three/drei"
+
+export type SuikaPieceLevel = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11
 
 export const PIECE_HEIGHT = 0.25
 
@@ -15,6 +17,10 @@ export const PIECE_LEVELS = [
     { radius: 2.26, color: "#8f00ff" },
     { radius: 2.5, color: "#ff00ee" },
 ]
+
+export const pieceModelPath = (level: number) => `/models/jawas/junk_pieces/level_${level}.glb`
+
+PIECE_LEVELS.forEach((_, i) => useGLTF.preload(pieceModelPath(i + 1)))
 
 export const MAX_LEVEL = PIECE_LEVELS.length
 

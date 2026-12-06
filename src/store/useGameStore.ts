@@ -12,7 +12,7 @@ type GameStore = {
 }
 
 export const useGameStore = create<GameStore>((set) => ({
-    gameMode: 'explore',
+    gameMode: 'suika',
     setGameMode: (gameMode) => set({ gameMode }),
     started: false,
     setStarted: (started) => set({ started }),

@@ -1,6 +1,8 @@
 import { useSuikaStore } from "../store/useSuikaStore"
 import EngineSuikaResult from "./EngineSuikaResult"
 
+import logo from '../assets/jawas_junk_merge.webp'
+
 function EngineSuikaUI() {
     // const phase = useSuikaStore((state) => state.phase)
 
@@ -18,14 +20,17 @@ function EngineSuikaUI() {
 
             <header className="suikagame__header">
                 <h1>Jawa Junkyard</h1>
+                <img className="suikagame__logo" src={logo} />
             </header>
 
-            <section className="suikagame__stats">
+            <section className="dicegame__stats">
                 <div className="stat">
+                    <span className="stat__label">Current score</span>
                     <span className="stat__value">{score}</span>
                 </div>
 
                 <div className="stat">
+                    <span className="stat__label">Best score</span>
                     <span className="stat__value">{bestScore}</span>
                 </div>
             </section>

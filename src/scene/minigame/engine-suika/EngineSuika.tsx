@@ -10,12 +10,14 @@ import useMinigameCamera from "../../camera/useMinigameCamera";
 import SuikaPiecePreview from "./suika-piece/SuikaPiecePreview";
 import useSuikaMouse from "./useSuikaMouse";
 import GameOverLine from "./environment/GameOverLine";
+import DropTube from "./environment/DropTube";
+import Background from "./environment/Background";
 
-const FRAME_CENTER_Y = 6
+const FRAME_CENTER_Y = 8.5
 const CAMERA_VIEW_OFFSET = [0, FRAME_CENTER_Y, 60] as const
 const CAMERA_LOOK_OFFSET = [0, FRAME_CENTER_Y, 0] as const
 
-function EngineSuika({ orbitControlsEnabled }: { orbitControlsEnabled: boolean }) {
+function EngineSuika({ orbitControlsEnabled, debugEnabled }: { orbitControlsEnabled: boolean; debugEnabled: boolean }) {
     const frameRef = useRef<THREE.Group>(null)
     const gameMode = useGameStore((s) => s.gameMode)
     const setGameMode = useGameStore((s) => s.setGameMode)
@@ -71,7 +73,10 @@ function EngineSuika({ orbitControlsEnabled }: { orbitControlsEnabled: boolean }
                 <SuikaPiecePreview position={[dropX, SPAWN_Y, 0]} level={nextLevel}/>
             }
 
+            <DropTube position={[dropX, SPAWN_Y + 0.25, 0.1]} />
+
             <GameOverLine />
+            <Background debugEnabled={debugEnabled} />
 
             {pieces.map(({ id, level, position, merged }) => (
                 <SuikaPiece

@@ -14,42 +14,62 @@ import { useSuikaStore } from '../../../../store/useSuikaStore'
         const phase = useSuikaStore((s) => s.phase)
         const endGame = useSuikaStore((s) => s.endGame)
 
-        const inLine = useRef(new Map<number, number>())
-
-        const timers = useRef(new Map<number, ReturnType<typeof setTimeout>>())
+        const inLine = useRef(new Map<number, { since: number; pieceId: number }>())
 
         useEffect(() => {
-            const active = timers.current
+            const trackedPieces = inLine.current
+            trackedPieces.clear()
             return () => {
-                active.forEach((t) => clearTimeout(t))
-                active.clear()
+                trackedPieces.clear()
             }
         }, [phase])
 
         const handleEnter = ({ other }: IntersectionEnterPayload) => {
-            const handle = other.rigidBody?.handle
-            if (handle === undefined || inLine.current.has(handle)) return
-            inLine.current.set(handle, performance.now())
+            const body = other.rigidBody
+            const handle = body?.handle
+            const userData = body?.userData
+            if (
+                handle === undefined ||
+                typeof userData !== 'object' ||
+                userData === null ||
+                !('pieceId' in userData) ||
+                typeof userData.pieceId !== 'number' ||
+                inLine.current.has(handle)
+            ) return
+
+            const isActivePiece = useSuikaStore.getState().pieces.some((piece) => piece.id === userData.pieceId)
+            if (!isActivePiece) return
+
+            inLine.current.set(handle, { since: performance.now(), pieceId: userData.pieceId })
         }
 
         const handleExit = ({ other }: IntersectionExitPayload) => {
-            const handle = other.rigidBody?.handle
-            if (handle === undefined) return
-            inLine.current.delete(handle)
+            const body = other.rigidBody
+            const handle = body?.handle
+            const userData = body?.userData
+            if (handle === undefined || typeof userData !== 'object' || userData === null || !('pieceId' in userData)) return
+            if (inLine.current.get(handle)?.pieceId === userData.pieceId) inLine.current.delete(handle)
         }
     
         useFrame(() => {
             const now = performance.now()
 
-            inLine.current.forEach((since, handle) => {
+            inLine.current.forEach(({ since, pieceId }, handle) => {
                 const body = world.getRigidBody(handle)
 
-                if (!body) {
+                if (
+                    !body ||
+                    body.userData === null ||
+                    typeof body.userData !== 'object' ||
+                    !('pieceId' in body.userData) ||
+                    body.userData.pieceId !== pieceId ||
+                    !useSuikaStore.getState().pieces.some((piece) => piece.id === pieceId)
+                ) {
                     inLine.current.delete(handle)
                     return
                 }
 
-                if (now - since >= GAME_OVER_DELAY_MS && body.isSleeping()) {
+                if (phase === 'playing' && now - since >= GAME_OVER_DELAY_MS && body.isSleeping()) {
                     endGame()
                     inLine.current.delete(handle)
                 }
@@ -60,8 +80,8 @@ import { useSuikaStore } from '../../../../store/useSuikaStore'
             <RigidBody type="fixed" colliders={false} position={[0, LINE_Y, 0]}>
 
                 <CuboidCollider
-                    position={[0, 0.05, 0]}
-                    args={[FRAME_INNER_HALF_WIDTH, 0.05, 1]}
+                    position={[0, 0.2, 0]}
+                    args={[FRAME_INNER_HALF_WIDTH, 0.2, 1]}
                     sensor
                     onIntersectionEnter={handleEnter}
                     onIntersectionExit={handleExit}
@@ -72,7 +92,7 @@ import { useSuikaStore } from '../../../../store/useSuikaStore'
                         [-FRAME_INNER_HALF_WIDTH, 0, 0.2],
                         [FRAME_INNER_HALF_WIDTH, 0, 0.2],
                     ]}
-                    color="hotpink"
+                    color="darkorange"
                     lineWidth={4}
                 />
             </RigidBody>

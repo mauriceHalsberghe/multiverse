@@ -1,11 +1,11 @@
 import { BallCollider, RapierCollider, RapierRigidBody, RigidBody } from "@react-three/rapier";
-import { Cylinder } from "@react-three/drei";
-import { PIECE_HEIGHT, PIECE_LEVELS, type SuikaPieceLevel } from "./pieceLevels";
+import { PIECE_LEVELS, type SuikaPieceLevel } from "./pieceLevels";
 import { readMerge, type MergeRequest } from "./mergeRules";
 import { useRef } from "react";
 import * as THREE from 'three'
 import { useFrame } from "@react-three/fiber";
 import { FRAME_CEILING_Y, FRAME_FLOOR_Y, FRAME_INNER_HALF_WIDTH, FRAME_WORLD_POSITION } from "../environment/frameBounds";
+import { usePieceModel } from "./usePieceModel";
 
 type SuikaPieceProps = {
     id: number;
@@ -23,13 +23,15 @@ const ESCAPE_MARGIN = 1
 
 function SuikaPiece({ id, position, level, merged = false, onMerge, onEscape }: SuikaPieceProps) {
 
-    const { radius, color } = PIECE_LEVELS[level - 1]
+    const { radius } = PIECE_LEVELS[level - 1]
     const bodyRef = useRef<RapierRigidBody>(null)
     const meshRef = useRef<THREE.Mesh>(null)
     const colliderRef = useRef<RapierCollider>(null)
 
     const startScale = merged ? PIECE_LEVELS[level - 2].radius / radius : 1
     const scale = useRef(startScale)
+
+    const model = usePieceModel(level)
 
     useFrame((_, delta) => {
         const body = bodyRef.current
@@ -76,9 +78,12 @@ function SuikaPiece({ id, position, level, merged = false, onMerge, onEscape }: 
                 if (merge) onMerge(merge)
             }}
         >
-            <Cylinder ref={meshRef} args={[radius, radius, PIECE_HEIGHT, 16]} scale={[startScale, 1, startScale]}>
-                <meshStandardMaterial color={color} />
-            </Cylinder>
+
+            <primitive
+                ref={meshRef}
+                object={model}
+                scale={[radius * startScale, 1, radius * startScale]}
+            />
 
             <BallCollider ref={colliderRef} args={[radius * startScale]} mass={radius} />
         </RigidBody>

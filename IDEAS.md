@@ -38,3 +38,17 @@
 - [ ] Class inside joke
 - [ ] Initials in the sand
 - [ ] Idle too long: tumbleweed
+
+
+
+1	Bolt
+2	O-ring	
+3	Cogwheel
+4	Pressure gauge
+5	Fuel cell cap
+6	Pulley
+7	Intake vent
+8	Turbo Tank Wheel
+9	Turbine fan
+10	Engine cylinder
+11	Complete podracer engine

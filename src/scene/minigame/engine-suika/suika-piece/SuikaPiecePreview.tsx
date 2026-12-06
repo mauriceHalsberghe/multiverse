@@ -1,23 +1,22 @@
-import { Cylinder } from "@react-three/drei";
-import { PIECE_HEIGHT, PIECE_LEVELS, type SuikaPieceLevel } from "./pieceLevels";
+import { PIECE_LEVELS, type SuikaPieceLevel } from "./pieceLevels";
+import { usePieceModel } from "./usePieceModel";
 
-type SuikaPieceProps = {
+type SuikaPiecePreviewProps = {
     position: [number, number, number];
     level: SuikaPieceLevel;
 };
 
-function SuikaPiecePreview({ position, level }: SuikaPieceProps) {
-
-    const { radius, color } = PIECE_LEVELS[level - 1]
+function SuikaPiecePreview({ position, level }: SuikaPiecePreviewProps) {
+    const { radius } = PIECE_LEVELS[level - 1]
+    const model = usePieceModel(level)
 
     return (
-        <Cylinder 
-            position={position} 
-            args={[radius, radius, PIECE_HEIGHT, 16]}
+        <primitive
+            object={model}
+            position={position}
             rotation={[Math.PI / 2, 0, 0]}
-        >
-            <meshStandardMaterial color={color} />
-        </Cylinder>
+            scale={[radius, 1, radius]}
+        />
     )
 }
 
