@@ -9,7 +9,7 @@ import { configureShadows } from '../../utils/configureShadows'
 import { PLAYER_MAIN_COLLIDER_NAME } from '../../utils/isPlayer'
 
 const MODEL_PATH = '/models/landspeeder.glb'
-const START_POSITION: [number, number, number] = [4, 1, 0]
+const START_POSITION: [number, number, number] = [4, 3, 0]
 
 const ENGINE_SOUND = '/audio/hover_engine.wav'
 
@@ -34,12 +34,12 @@ function Landspeeder({ body, vehiclePosition }: LandspeederProps) {
             ref={body}
             colliders={false}
             gravityScale={1}
-            linearDamping={2}
+            linearDamping={0}
             angularDamping={8}
             position={START_POSITION}
             rotation={[0, -0.25, 0]}
             scale={0.9}
-            mass={20}
+            mass={100}
             name='player'
         >
             <CuboidCollider

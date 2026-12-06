@@ -2,32 +2,39 @@
 
 ## Gameplay
 
-- Dust trail
-- Minimap
-- Settings
-- Achievements
+- [x] Movement
+- [x] Effects
+- [ ] Dust trail
+- [ ] Minimap
+- [ ] Settings
+- [ ] Achievements
 
 ## Landmarks
 
-- Mos eisley
-- Jabba's Palace
-- Sandcrawler + Jawa's
-- Old Ben's hut
-- Tusken Raider Camp
-- Podracing finishline
-- Tie-Fighter (port or crashed)
+- [x] Lars' Homestead
+- [ ] Mos Eisley
+- [x] Mos Espa
+- [ ] Jabba's Palace
+- [x] Sandcrawler + Jawa's
+- [x] Sarlacc Pit
+- [ ] Old Ben's hut
+- [ ] Tusken Raider Camp
+- [ ] Podracing finishline
+- [x] Escape Pod
+- [ ] Tie- [ ]Fighter (port or crashed)
 
-## Minigame ideas
+## Minigame
 
-- Suika drop game
+- [x] Watto's Chance Cube
+- [ ] Jawa's Junkyard Suika
 
 ## Easter eggs
 
-- Welcome to Tatooine sign
-- Speeder horn (H key)
-- Blue milk carton
-- Greedo / Han blaster burn mark
-- 404 sign
-- Class inside joke
-- Initials in the sand
-- Idle too long: tumbleweed
+- [ ] Welcome to Tatooine sign
+- [ ] Speeder horn (H key)
+- [ ] Blue milk carton
+- [ ] Greedo / Han blaster burn mark
+- [ ] 404 sign
+- [ ] Class inside joke
+- [ ] Initials in the sand
+- [ ] Idle too long: tumbleweed

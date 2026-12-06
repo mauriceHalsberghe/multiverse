@@ -18,6 +18,7 @@ const CAMERA_LOOK_OFFSET = [0, FRAME_CENTER_Y, 0] as const
 function EngineSuika({ orbitControlsEnabled }: { orbitControlsEnabled: boolean }) {
     const frameRef = useRef<THREE.Group>(null)
     const gameMode = useGameStore((s) => s.gameMode)
+    const setGameMode = useGameStore((s) => s.setGameMode)
 
     const closing = useSuikaStore((s) => s.closing)
     const setClosing = useSuikaStore((s) => s.setClosing)
@@ -34,7 +35,10 @@ function EngineSuika({ orbitControlsEnabled }: { orbitControlsEnabled: boolean }
     useSuikaInput(gameMode === 'suika', dropPiece, (direction) => moveDrop(direction))
     useSuikaMouse(gameMode === 'suika', moveDrop)
 
-    const handleClosed = useCallback(() => setClosing(false), [setClosing])
+    const handleClosed = useCallback(() => {
+        setClosing(false)
+        setGameMode('explore')
+    }, [setClosing, setGameMode])
 
     const removePiece = useSuikaStore((s) => s.removePiece)
 

@@ -1,3 +1,4 @@
+import PoiLabel from "../PoiLabel"
 import Jawa from "./Jawa"
 import SandCrawler from "./SandCrawler"
 
@@ -13,6 +14,8 @@ function JawaCamp () {
             <Jawa position={[5, 0.75, -15]} rotation={[0, 1.2, 0]} scale={0.3} />
 
             <SandCrawler />
+
+            <PoiLabel text="Jawa's Sandcrawler" position={[5, 23, -10]} />
         </group>
     )
 }
