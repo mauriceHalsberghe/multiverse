@@ -4,6 +4,7 @@ import { useTransitionStore } from './useTransitionStore'
 import { PIECE_LEVELS, randomDropLevel, type SuikaPieceLevel } from '../scene/minigame/engine-suika/suika-piece/pieceLevels'
 import type { MergeRequest } from '../scene/minigame/engine-suika/suika-piece/mergeRules'
 import { DROP_DELAY_MS, FRAME_CEILING_Y, FRAME_FLOOR_Y, FRAME_INNER_HALF_WIDTH, FRAME_WORLD_POSITION, MOVE_STEP, SPAWN_Y } from '../scene/minigame/engine-suika/environment/frameBounds'
+import { pointsForMerge } from '../scene/minigame/engine-suika/suika-piece/scoring'
 
 
 type Position = [number, number, number]
@@ -42,6 +43,8 @@ type SuikaStore = {
     setClosing: (closing: boolean) => void
     requestClose: () => void
 }
+
+let previewTimeout: ReturnType<typeof setTimeout> | null = null
 
 function clampDropX(x: number, level: SuikaPieceLevel) {
     const limit = FRAME_INNER_HALF_WIDTH - PIECE_LEVELS[level - 1].radius
@@ -86,7 +89,10 @@ export const useSuikaStore = create<SuikaStore>()(
                     previewVisible: false
                 })
 
-                setTimeout(() => set({ previewVisible: true }), DROP_DELAY_MS)
+                previewTimeout = setTimeout(() => {
+                    previewTimeout = null
+                    if (get().phase === 'playing') set({ previewVisible: true })
+                }, DROP_DELAY_MS)
             },
 
             moveDrop: (direction) => {
@@ -111,7 +117,8 @@ export const useSuikaStore = create<SuikaStore>()(
                 const x = Math.max(-limit, Math.min(limit, worldPosition[0] - FRAME_WORLD_POSITION[0]))
                 const y = Math.min(FRAME_CEILING_Y - radius, Math.max(FRAME_FLOOR_Y + radius, worldPosition[1] - FRAME_WORLD_POSITION[1]))
 
-                const newScore = score + nextLevel * nextLevel
+                const newScore = score + pointsForMerge(nextLevel)
+
                 set({
                     pieces: [
                         ...pieces.filter((p) => p.id !== firstId && p.id !== secondId),
@@ -125,10 +132,15 @@ export const useSuikaStore = create<SuikaStore>()(
             },
 
             endGame: () => {
-                if (get().phase === 'playing') set({ phase: 'gameOver' })
+                if (get().phase === 'playing') set({ phase: 'gameOver', previewVisible: false })
             },
 
             restart: () => {
+                if (previewTimeout) {
+                    clearTimeout(previewTimeout)
+                    previewTimeout = null
+                }
+                
                 set({
                     phase: 'playing',
                     pieces: [],

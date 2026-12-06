@@ -19,6 +19,7 @@ import { useGameStore } from '../store/useGameStore'
 import AsciiEasterEgg from './easter-eggs/AsciiEasterEgg'
 import useFollowCamera from './camera/useFollowCamera'
 import EngineSuika from './minigame/engine-suika/EngineSuika'
+import JawaCamp from './pois/jawa-camp/JawaCamp'
 
 type ExperienceProps = {
     orbitControlsEnabled: boolean
@@ -52,7 +53,9 @@ function Experience({ orbitControlsEnabled, debugEnabled }: ExperienceProps) {
                     <SarlaccPit />
                     <Cantina />
                     <MosEspa />
+                    <JawaCamp />
 
+                    {/* Small landmarks */}
                     <R2Unit />
                     <EscapePod />
                     <ShrubScatter vehiclePosition={vehiclePosition} ground={groundScene} />

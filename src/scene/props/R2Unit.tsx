@@ -9,8 +9,8 @@ import { isPlayer } from '../../utils/isPlayer'
 import { configureShadows } from '../../utils/configureShadows'
 
 const MODEL_PATH = '/models/r2_unit.glb'
-const POSITION: [number, number, number] = [-100, 1.75, 140]
-const ROTATION: [number, number, number] = [0.5, -0.5, 0.2]
+const POSITION: [number, number, number] = [-80, 1.75, -100]
+const ROTATION: [number, number, number] = [-0.6, 4 , -0.45]
 
 function R2Unit() {
     const { scene, animations } = useGLTF(MODEL_PATH)

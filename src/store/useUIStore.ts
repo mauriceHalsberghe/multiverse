@@ -6,12 +6,15 @@ type UIStore = {
     isMobile: boolean
     isGraffitiNearby: boolean
     isWattoNearby: boolean
+    isJawaNearby: boolean
     graffitiSprayRequestCount: number
     setIsMobile: (isMobile: boolean) => void
     setIsGraffitiNearby: (isNearby: boolean) => void
     setIsWattoNearby: (isNearby: boolean) => void
+    setIsJawaNearby: (isNearby: boolean) => void
     requestGraffitiSpray: () => void
     requestWattoGamble: () => void
+    requestEngineSuika: () => void
 }
 
 export const useUIStore = create<UIStore>((set, get) => ({
@@ -19,12 +22,14 @@ export const useUIStore = create<UIStore>((set, get) => ({
 
     isGraffitiNearby: false,
     isWattoNearby: false,
+    isJawaNearby: false,
 
     graffitiSprayRequestCount: 0,
 
     setIsMobile: (isMobile) => set({ isMobile }),
     setIsGraffitiNearby: (isNearby) => set({ isGraffitiNearby: isNearby }),
     setIsWattoNearby: (isNearby) => set({ isWattoNearby: isNearby }),
+    setIsJawaNearby: (isNearby) => set({ isJawaNearby: isNearby }),
 
     requestGraffitiSpray: () => set((state) => ({
         graffitiSprayRequestCount: state.graffitiSprayRequestCount + 1,
@@ -37,6 +42,16 @@ export const useUIStore = create<UIStore>((set, get) => ({
 
         useTransitionStore.getState().play(() => {
             useGameStore.getState().setGameMode('dice')
+        })
+    },
+
+    requestEngineSuika: () => {
+        if (!get().isJawaNearby) return
+
+        if (useGameStore.getState().gameMode !== 'explore') return
+
+        useTransitionStore.getState().play(() => {
+            useGameStore.getState().setGameMode('suika')
         })
     },
 }))

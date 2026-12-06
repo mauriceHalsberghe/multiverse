@@ -13,6 +13,7 @@ import DebugUI from './ui/DebugUI'
 import Loader from './ui/Loader'
 import StartScreen from './ui/StartScreen'
 import ControlsOverlay from './ui/ControlsOverlay'
+import EngineSuikaUI from './ui/EngineSuikaUI'
 
 function ReadySignal({ onReady }: { onReady: () => void }) {
     const frames = useRef(0)
@@ -56,8 +57,6 @@ function App() {
             ? [500, 0, -0.5]
             : [0, 1, 0]
 
-    const cameraFOV = gameMode === 'suika' ? 15 : 50;
-
     return (
         <div className="app">
 
@@ -81,7 +80,7 @@ function App() {
                     { name: 'right', keys: ['ArrowRight', 'KeyD', 'd', 'D'] },
                 ]}
             >
-                <Canvas shadows camera={{ fov: cameraFOV, position: [0, 6, 10] }}>
+                <Canvas shadows camera={{ fov: 50, position: [0, 6, 10] }}>
                     {debugEnabled && <Perf position="top-right" />}
                     {debugEnabled && orbitControlsEnabled && (
                         <OrbitControls makeDefault target={orbitTarget} />
@@ -103,6 +102,9 @@ function App() {
 
             {gameMode === 'dice' && !closing &&
                 <ChanceCubeUI />
+            }
+            {gameMode === 'suika' && !closing &&
+                <EngineSuikaUI />
             }
             <Transition />
 

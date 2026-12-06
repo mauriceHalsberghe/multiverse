@@ -1,4 +1,4 @@
-import { useCallback, useRef } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import * as THREE from 'three'
 import Frame from "./environment/Frame";
 import { FRAME_WORLD_POSITION, SPAWN_Y } from "./environment/frameBounds";
@@ -8,15 +8,17 @@ import { useSuikaStore } from "../../../store/useSuikaStore";
 import { useGameStore } from "../../../store/useGameStore";
 import useMinigameCamera from "../../camera/useMinigameCamera";
 import SuikaPiecePreview from "./suika-piece/SuikaPiecePreview";
+import useSuikaMouse from "./useSuikaMouse";
+import GameOverLine from "./environment/GameOverLine";
 
-const FRAME_CENTER_Y = 5
-const CAMERA_VIEW_OFFSET = [0, FRAME_CENTER_Y, 50] as const
+const FRAME_CENTER_Y = 6
+const CAMERA_VIEW_OFFSET = [0, FRAME_CENTER_Y, 60] as const
 const CAMERA_LOOK_OFFSET = [0, FRAME_CENTER_Y, 0] as const
 
 function EngineSuika({ orbitControlsEnabled }: { orbitControlsEnabled: boolean }) {
     const frameRef = useRef<THREE.Group>(null)
-
     const gameMode = useGameStore((s) => s.gameMode)
+
     const closing = useSuikaStore((s) => s.closing)
     const setClosing = useSuikaStore((s) => s.setClosing)
     const pieces = useSuikaStore((s) => s.pieces)
@@ -30,10 +32,20 @@ function EngineSuika({ orbitControlsEnabled }: { orbitControlsEnabled: boolean }
     const previewVisible = useSuikaStore((s) => s.previewVisible)
 
     useSuikaInput(gameMode === 'suika', dropPiece, (direction) => moveDrop(direction))
+    useSuikaMouse(gameMode === 'suika', moveDrop)
 
     const handleClosed = useCallback(() => setClosing(false), [setClosing])
 
     const removePiece = useSuikaStore((s) => s.removePiece)
+
+    useEffect(() => {
+        const onKey = (e: KeyboardEvent) => {
+                if (e.code === "Escape") useSuikaStore.getState().requestClose()
+            }
+        window.addEventListener("keydown", onKey)
+        return () => window.removeEventListener("keydown", onKey)
+    }, [])
+    
 
     useMinigameCamera(
         gameMode === 'suika',
@@ -55,6 +67,7 @@ function EngineSuika({ orbitControlsEnabled }: { orbitControlsEnabled: boolean }
                 <SuikaPiecePreview position={[dropX, SPAWN_Y, 0]} level={nextLevel}/>
             }
 
+            <GameOverLine />
 
             {pieces.map(({ id, level, position, merged }) => (
                 <SuikaPiece

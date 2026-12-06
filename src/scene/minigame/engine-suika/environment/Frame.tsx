@@ -14,11 +14,8 @@ function Frame() {
         >
             {/* floor and roof */}
             <CuboidCollider args={[120, 35, 60]} position={[0, -35, 0]} />
-            <CuboidCollider args={[120, 35, 60]} position={[0, 150, 0]} />
-        
-            {/* front and back walls */}
-            {/* <CuboidCollider args={[120, 100, 35]} position={[0, 55, 37]} />
-            <CuboidCollider args={[120, 100, 35]} position={[0, 55, -37]} /> */}
+            <CuboidCollider args={[120, 35, 60]} position={[0, 165, 0]} />
+    
 
             {/* side walls */}
             <CuboidCollider args={[35, 100, 30]} position={[90, 55, 0]} />

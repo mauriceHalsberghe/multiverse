@@ -26,7 +26,7 @@ function WattoChanceCube ({ orbitControlsEnabled }: { orbitControlsEnabled: bool
     
     useEffect(() => {
         const onKey = (e: KeyboardEvent) => {
-            if (e.code === "Escape") useDiceStore.getState().requestClose()
+                if (e.code === "Escape") useDiceStore.getState().requestClose()
             }
         window.addEventListener("keydown", onKey)
         return () => window.removeEventListener("keydown", onKey)
