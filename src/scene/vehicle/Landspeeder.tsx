@@ -6,6 +6,7 @@ import useVehicleDrive from './useVehicleDrive'
 import useEngineSound from './useEngineSound'
 import useBoostGlow from './useBoostGlow'
 import { configureShadows } from '../../utils/configureShadows'
+import { PLAYER_MAIN_COLLIDER_NAME } from '../../utils/isPlayer'
 
 const MODEL_PATH = '/models/landspeeder.glb'
 const START_POSITION: [number, number, number] = [4, 1, 0]
@@ -45,6 +46,7 @@ function Landspeeder({ body, vehiclePosition }: LandspeederProps) {
                 args={[2.5, 2, 6]}
                 position={[0, 1, 0]}
                 friction={0.8}
+                name={PLAYER_MAIN_COLLIDER_NAME}
             />
 
             <CuboidCollider
