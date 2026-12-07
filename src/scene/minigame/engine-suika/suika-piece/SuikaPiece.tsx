@@ -61,8 +61,9 @@ function SuikaPiece({ id, position, level, merged = false, onMerge, onEscape }: 
         if (scale.current >= 1) return
         const dt = Math.min(delta, MAX_GROW_DELTA)
         scale.current = Math.min(1, scale.current + ((1 - startScale) * dt) / GROW_TIME)
-        colliderRef.current?.setRadius(radius * scale.current)
-        meshRef.current?.scale.set(scale.current, 1, scale.current)
+        const currentRadius = radius * scale.current
+        colliderRef.current?.setRadius(currentRadius)
+        meshRef.current?.scale.set(currentRadius, 1, currentRadius)
     })
     return (
         <RigidBody

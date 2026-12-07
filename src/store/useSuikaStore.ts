@@ -4,7 +4,7 @@ import { useTransitionStore } from './useTransitionStore'
 import { PIECE_LEVELS, randomDropLevel, type SuikaPieceLevel } from '../scene/minigame/engine-suika/suika-piece/pieceLevels'
 import type { MergeRequest } from '../scene/minigame/engine-suika/suika-piece/mergeRules'
 import { DROP_DELAY_MS, FRAME_CEILING_Y, FRAME_FLOOR_Y, FRAME_INNER_HALF_WIDTH, FRAME_WORLD_POSITION, MOVE_STEP, SPAWN_Y } from '../scene/minigame/engine-suika/environment/frameBounds'
-import { pointsForMerge } from '../scene/minigame/engine-suika/suika-piece/scoring'
+import { MAX_LEVEL_MERGE_BONUS, pointsForMerge } from '../scene/minigame/engine-suika/suika-piece/scoring'
 
 
 type Position = [number, number, number]
@@ -111,6 +111,17 @@ export const useSuikaStore = create<SuikaStore>()(
 
                 const bothExist = pieces.some((p) => p.id === firstId) && pieces.some((p) => p.id === secondId)
                 if (phase !== 'playing' || !bothExist) return
+
+                const remaining = pieces.filter((p) => p.id !== firstId && p.id !== secondId)
+                if (nextLevel === null) {
+                    const newScore = score + MAX_LEVEL_MERGE_BONUS
+                    set({
+                        pieces: remaining,
+                        score: newScore,
+                        bestScore: Math.max(bestScore, newScore),
+                    })
+                    return
+                }
 
                 const { radius } = PIECE_LEVELS[nextLevel - 2]
                 const limit = FRAME_INNER_HALF_WIDTH - radius

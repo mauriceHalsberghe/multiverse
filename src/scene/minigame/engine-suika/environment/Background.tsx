@@ -42,7 +42,7 @@ function Background({ debugEnabled }: { debugEnabled: boolean }) {
                 shadow-mapSize-height={128}
                 target={scene}
                 intensity={1}
-                color="#ffab61"
+                color="#ffffff"
             />
         </group>
     )
