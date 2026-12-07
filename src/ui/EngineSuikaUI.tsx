@@ -2,11 +2,10 @@ import { useSuikaStore } from "../store/useSuikaStore"
 import EngineSuikaResult from "./EngineSuikaResult"
 
 import logo from '../assets/jawas_junk_merge.webp'
-import evolution from '../assets/suika_evolution.png'
+import evolution from '../assets/suika_evolution.webp'
 
 
 function EngineSuikaUI() {
-    // const phase = useSuikaStore((state) => state.phase)
 
     const score = useSuikaStore((state) => state.score)
     const bestScore = useSuikaStore((state) => state.bestScore)
