@@ -80,3 +80,10 @@ body {
   font-style: normal;
 }
 
+@font-face {
+  font-family: 'Business';
+  src: url('/fonts/Business.TTF') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+

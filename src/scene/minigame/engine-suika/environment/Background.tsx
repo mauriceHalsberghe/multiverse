@@ -1,23 +1,19 @@
 import { useEffect, useRef } from 'react'
-import { configureShadows } from '../../../../utils/configureShadows'
-import { useGLTF } from '@react-three/drei'
 import * as THREE from 'three'
 import { useThree } from '@react-three/fiber'
-
-const MODEL_PATH = '/models/jawa_background.glb'
 
 const POSITION: [number, number, number] = [0, 0, 0]
 const ROTATION: [number, number, number] = [0, 0, 0]
 
 function Background({ debugEnabled }: { debugEnabled: boolean }) {
-    const { scene } = useGLTF(MODEL_PATH)
 
     const light = useRef<THREE.DirectionalLight>(null!)
+    const lightTarget = useRef<THREE.Object3D>(null!)
     const sceneRoot = useThree((state) => state.scene)
 
     useEffect(() => {
-        configureShadows({ scene })
-    }, [scene])
+        light.current.target = lightTarget.current
+    }, [])
 
     useEffect(() => {
         if (!debugEnabled) return
@@ -33,21 +29,27 @@ function Background({ debugEnabled }: { debugEnabled: boolean }) {
 
     return (
         <group scale={5} position={POSITION} rotation={ROTATION}>
-            <primitive object={scene} />
+
+            <mesh position={[0, 1.5, -1]} receiveShadow>
+                <planeGeometry args={[10, 10]}/>
+                <meshStandardMaterial color="#84633F" />
+            </mesh>
+
+            <mesh position={[0, -0.25, 0]} rotation={[Math.PI / -2, 0, 0]} receiveShadow>
+                <planeGeometry args={[10, 2]}/>
+                <meshStandardMaterial color="#463522"/>
+            </mesh>
+
+            <object3D ref={lightTarget} position={[0, 1.5, -1]} />
 
             <directionalLight
                 ref={light}
                 position={[-0.1, 8, 6]}
-                shadow-mapSize-width={128}
-                shadow-mapSize-height={128}
-                target={scene}
-                intensity={1}
+                intensity={2}
                 color="#ffffff"
             />
         </group>
     )
 }
-
-useGLTF.preload(MODEL_PATH)
 
 export default Background

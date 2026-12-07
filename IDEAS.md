@@ -46,7 +46,7 @@
 3	Cogwheel
 4	Pressure gauge
 5	Fuel cell cap
-6	Pulley
+6	Artifact
 7	Intake vent
 8	Turbo Tank Wheel
 9	Turbine fan

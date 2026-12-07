@@ -24,7 +24,7 @@ PIECE_LEVELS.forEach((_, i) => useGLTF.preload(pieceModelPath(i + 1)))
 
 export const MAX_LEVEL = PIECE_LEVELS.length
 
-const DROP_LEVELS: SuikaPieceLevel[] = [10]
+const DROP_LEVELS: SuikaPieceLevel[] = [1, 1, 1, 2, 2, 2, 3, 3, 4]
 
 export const randomDropLevel = () =>
     DROP_LEVELS[Math.floor(Math.random() * DROP_LEVELS.length)]

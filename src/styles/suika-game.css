@@ -9,7 +9,6 @@
     align-items: center;
     gap: 2rem;
     user-select: none;
-    pointer-events: none;
     color: var(--color-white);
     font-family: sans-serif;
 }
@@ -41,4 +40,71 @@
     margin-top: 1.5rem;
     width: 320px;
     margin-right: -4rem;
+}
+
+.suikagame__evo {
+    --evo-size: min(500px, 43vw);
+
+    position: absolute;
+    right: 5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    aspect-ratio: 1;
+    width: var(--evo-size);
+
+    img {
+        display: block;
+        width: var(--evo-size);
+    }
+
+    .suikagame__evo-tag {
+        --orbit-radius:     min((var(--evo-size) + 120px) / 3.2, 43vw);
+    
+        position: absolute;
+        left: calc(50% - 27.5px);
+        top: calc(50% - 27.5px);
+        border-radius: 2rem;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        opacity: 0;
+        width: 55px;
+        height: 55px;
+        transform:
+            rotate(var(--orbit-angle))
+            translateY(calc(0px - var(--orbit-radius)))
+            rotate(calc(0deg - var(--orbit-angle)));
+        
+        transition: opacity 100ms ease;
+
+        &:hover {
+            opacity: 100;
+            
+        }
+
+        p {
+            margin: 0;
+            font-size: 2.5rem;
+            font-family: 'Business';
+            color: rgb(60, 40, 2);
+            text-align: center;
+            line-height: 1.5rem;
+            background-color: rgba(190, 124, 0, 0.8);
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.5rem;
+        }
+        
+        &:nth-of-type(1) { --orbit-angle: 0deg; display: none; }
+        &:nth-of-type(2) { --orbit-angle: 30deg; }
+        &:nth-of-type(3) { --orbit-angle: 60deg; }
+        &:nth-of-type(4) { --orbit-angle: 90deg; }
+        &:nth-of-type(5) { --orbit-angle: 120deg; }
+        &:nth-of-type(6) { --orbit-angle: 150deg; }
+        &:nth-of-type(7) { --orbit-angle: 180deg; }
+        &:nth-of-type(8) { --orbit-angle: 210deg; }
+        &:nth-of-type(9) { --orbit-angle: 240deg; }
+        &:nth-of-type(10) { --orbit-angle: 270deg; }
+        &:nth-of-type(11) { --orbit-angle: 300deg; }
+        &:nth-of-type(12) { --orbit-angle: 330deg; }
+    }
 }
