@@ -8,7 +8,7 @@ function Effects() {
 
     return (
         <EffectComposer multisampling={0}>
-            <EffectGroup enabled={quality !== 'low' && gameMode === 'explore'}>
+            <EffectGroup enabled={quality !== 'low'}>
                 <Bloom
                     luminanceThreshold={0.8}
                     intensity={0.5}

@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 
-export type GameMode = 'explore' | 'dice'
+export type GameMode = 'explore' | 'dice' | "suika"
 
 type GameStore = {
     gameMode: GameMode

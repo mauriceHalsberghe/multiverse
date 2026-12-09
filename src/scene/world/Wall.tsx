@@ -4,24 +4,30 @@ import { DESERT_SCALE } from '../../utils/constants'
 import { configureShadows } from '../../utils/configureShadows'
 import { useEffect } from 'react'
 
-const MODEL_PATH = '/models/desert_wall.glb'
+const MODEL_PATH_1 = '/models/desert_wall.glb'
+const MODEL_PATH_2 = '/models/desert_wall_top.glb'
 
 function Wall() {
-    const { scene } = useGLTF(MODEL_PATH)
+    const { scene: wallScene } = useGLTF(MODEL_PATH_1)
+    const { scene: topScene } = useGLTF(MODEL_PATH_2)
 
     useEffect(() => {
-            configureShadows({ scene, cast: false, receive: true })
-    }, [scene])
+        configureShadows({ scene: wallScene, cast: false, receive: true })
+        configureShadows({ scene: topScene, cast: false, receive: true })
+    }, [wallScene, topScene])
 
     return (
         <group>
             <RigidBody type="fixed" colliders="trimesh" scale={DESERT_SCALE}>
-                <primitive object={scene} />
+                <primitive object={wallScene} />
             </RigidBody>
+
+            <primitive object={topScene} scale={DESERT_SCALE} />
         </group>
     )
 }
 
-useGLTF.preload(MODEL_PATH)
+useGLTF.preload(MODEL_PATH_1)
+useGLTF.preload(MODEL_PATH_2)
 
 export default Wall;

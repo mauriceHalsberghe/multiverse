@@ -10,11 +10,12 @@ import Cogwheels from "../../props/Cogwheels";
 import ChanceCubeLogo from "./environment/ChanceCubeLogo";
 import { useDiceStore } from "../../../store/useDiceStore";
 import Credits from "../../props/Credits";
-import useDiceCamera from "../../camera/useDiceCamera";
+import useMinigameCamera from "../../camera/useMinigameCamera";
 
 const POSITION: [number, number, number] = [500, 0, 0]
+const CAMERA_VIEW_OFFSET = [0, 20, 14] as const
 
-function WattoChanceCube () {
+function WattoChanceCube ({ orbitControlsEnabled }: { orbitControlsEnabled: boolean }) {
     const trayRef = useRef<THREE.Group>(null)
 
     const closing = useDiceStore((state) => state.closing)
@@ -25,7 +26,7 @@ function WattoChanceCube () {
     
     useEffect(() => {
         const onKey = (e: KeyboardEvent) => {
-            if (e.code === "Escape") useDiceStore.getState().requestClose()
+                if (e.code === "Escape") useDiceStore.getState().requestClose()
             }
         window.addEventListener("keydown", onKey)
         return () => window.removeEventListener("keydown", onKey)
@@ -37,7 +38,14 @@ function WattoChanceCube () {
         setGameMode("explore")
     }, [setClosing, setGameMode])
 
-    useDiceCamera(gameMode === 'dice', trayRef, closing, handleClosed)
+    useMinigameCamera(
+        gameMode === 'dice',
+        trayRef,
+        closing,
+        handleClosed,
+        CAMERA_VIEW_OFFSET,
+        orbitControlsEnabled,
+    )
 
     return (
         <group position={POSITION}>

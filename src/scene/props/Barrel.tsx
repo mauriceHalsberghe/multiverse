@@ -28,9 +28,11 @@ function Barrel({ position, scale = 0.8 }: BarrelProps) {
         <RigidBody
             position={position}
             colliders={false}
-            friction={15}
-            mass={20}
+            friction={1.5}
+            mass={10}
             scale={scale}
+            linearDamping={1.2}
+            angularDamping={1}
         >
 
             <CylinderCollider args={[2.1, 1.5]} position={[0, 0.15, 0]} />

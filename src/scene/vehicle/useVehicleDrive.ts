@@ -5,8 +5,11 @@ import useVehicleControls from './useVehicleControls'
 import { useGameStore } from '../../store/useGameStore'
 
 const ACCELERATION = 80
-const MAX_SPEED = 120
+const MAX_SPEED = 125
 const TURN_SPEED = 2
+const HORIZONTAL_DAMPING = 2
+const EXTRA_FALL_GRAVITY = 9.81
+const MAX_UPWARD_SPEED = 5
 
 const rotation = new THREE.Quaternion()
 const yawRotation = new THREE.Quaternion()
@@ -30,6 +33,15 @@ function useVehicleDrive(
         rotation.set(r.x, r.y, r.z, r.w)
         const position = rb.translation()
         vehiclePosition.current.set(position.x, position.y, position.z)
+
+        const currentVelocity = rb.linvel()
+        if (currentVelocity.y > MAX_UPWARD_SPEED) {
+            currentVelocity.y = MAX_UPWARD_SPEED
+            rb.setLinvel(currentVelocity, true)
+        } else if (currentVelocity.y < 0) {
+            currentVelocity.y -= EXTRA_FALL_GRAVITY * dt
+            rb.setLinvel(currentVelocity, true)
+        }
 
         if (useGameStore.getState().gameMode !== 'explore') {
             const v = rb.linvel()
@@ -69,6 +81,11 @@ function useVehicleDrive(
         }
 
         const velocity = rb.linvel()
+        const damping = 1 / (1 + HORIZONTAL_DAMPING * dt)
+        velocity.x *= damping
+        velocity.z *= damping
+        rb.setLinvel(velocity, true)
+
         horizontalVelocity.set(velocity.x, 0, velocity.z)
         const speed = horizontalVelocity.length()
 

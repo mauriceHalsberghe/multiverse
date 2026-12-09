@@ -31,7 +31,7 @@ function Crate({ position, scale = 1, rotation = [0, 0, 0] }: CrateProps) {
             position={position}
             rotation={rotation}
             colliders={false}
-            friction={50}
+            friction={0.8}
             mass={50}
             scale={scale}
             gravityScale={2}
