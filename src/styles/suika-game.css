@@ -13,6 +13,30 @@
     font-family: sans-serif;
 }
 
+.suika-score-popup {
+    color: #ffe477;
+    font: bold 2rem 'Business', sans-serif;
+    text-shadow: 0 2px 4px #000, 0 0 10px #d58118;
+    animation: suika-score-float 900ms ease-out forwards;
+}
+
+.suika-score-popup--max {
+    color: #ff9077;
+    font-size: 4rem;
+}
+
+@keyframes suika-score-float {
+    from {
+        opacity: 1;
+        transform: translateY(0) scale(0.8);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateY(-45px) scale(1.2);
+    }
+}
+
 .suikagame__close {
     position: absolute;
     left: 2rem;

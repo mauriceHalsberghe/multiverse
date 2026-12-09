@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef } from "react";
 import * as THREE from 'three'
+import { Html } from "@react-three/drei";
 import Frame from "./environment/Frame";
 import { FRAME_WORLD_POSITION, SPAWN_Y } from "./environment/frameBounds";
 import SuikaPiece from "./suika-piece/SuikaPiece";
@@ -17,6 +18,21 @@ const FRAME_CENTER_Y = 8.5
 const CAMERA_VIEW_OFFSET = [0, FRAME_CENTER_Y, 60] as const
 const CAMERA_LOOK_OFFSET = [0, FRAME_CENTER_Y, 0] as const
 
+function MergeScorePopup({ id, points, position }: { id: number; points: number; position: [number, number, number] }) {
+    const removeScorePopup = useSuikaStore((s) => s.removeScorePopup)
+
+    useEffect(() => {
+        const timer = window.setTimeout(() => removeScorePopup(id), 900)
+        return () => window.clearTimeout(timer)
+    }, [id, removeScorePopup])
+
+    return (
+        <Html position={position} center distanceFactor={20} zIndexRange={[100, 0]} style={{ pointerEvents: 'none' }}>
+            <div className={`suika-score-popup ${points === 100 && 'suika-score-popup--max'}`} role="status">+{points}</div>
+        </Html>
+    )
+}
+
 function EngineSuika({ orbitControlsEnabled, debugEnabled }: { orbitControlsEnabled: boolean; debugEnabled: boolean }) {
     const frameRef = useRef<THREE.Group>(null)
     const gameMode = useGameStore((s) => s.gameMode)
@@ -25,6 +41,7 @@ function EngineSuika({ orbitControlsEnabled, debugEnabled }: { orbitControlsEnab
     const closing = useSuikaStore((s) => s.closing)
     const setClosing = useSuikaStore((s) => s.setClosing)
     const pieces = useSuikaStore((s) => s.pieces)
+    const scorePopups = useSuikaStore((s) => s.scorePopups)
     const dropPiece = useSuikaStore((s) => s.dropPiece)
     const mergePieces = useSuikaStore((s) => s.mergePieces)
 
@@ -77,6 +94,10 @@ function EngineSuika({ orbitControlsEnabled, debugEnabled }: { orbitControlsEnab
 
             <GameOverLine />
             <Background debugEnabled={debugEnabled} />
+
+            {scorePopups.map((popup) => (
+                <MergeScorePopup key={popup.id} {...popup} />
+            ))}
 
             {pieces.map(({ id, level, position, merged }) => (
                 <SuikaPiece

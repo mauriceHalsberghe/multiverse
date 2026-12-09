@@ -1,4 +1,9 @@
-# Ideas
+# Progress and Ideas
+
+## Feedback le teach
+- [ ] Smaller map / fast-travel
+- [ ] Storyline
+- [ ] More details to fill up map
 
 ## Gameplay
 
@@ -25,8 +30,27 @@
 
 ## Minigame
 
-- [x] Watto's Chance Cube
-- [ ] Jawa's Junkyard Suika
+### Watto's Chance Cube
+
+Gamble with Watto, try to guess the color correct as much times possible
+
+### Jawa's Junkyard Suika
+
+Drop and merge different junk items to earn points
+
+**Levels:**
+1. Bolt
+2. O-ring
+3. Cogwheel
+4. Pressure gauge
+5. Fuel cell cap
+6. Ancient artifact
+7. Intake vent
+8. Turbo Tank Wheel
+9. Turbine fan
+10. Engine cylinder
+11. Complete podracer engine
+
 
 ## Easter eggs
 
@@ -40,15 +64,3 @@
 - [ ] Idle too long: tumbleweed
 
 
-
-1	Bolt
-2	O-ring	
-3	Cogwheel
-4	Pressure gauge
-5	Fuel cell cap
-6	Artifact
-7	Intake vent
-8	Turbo Tank Wheel
-9	Turbine fan
-10	Engine cylinder
-11	Complete podracer engine
