@@ -13,10 +13,12 @@ function ControlsOverlay() {
     const [closed, setClosed] = useState(false)
     const [dontShowAgain, setDontShowAgain] = useState(false)
     const setControlsOpen = useGameStore((state) => state.setControlsOpen)
-    const visible = !(hidden || closed)
+    const expoMode = import.meta.env.VITE_EXPO === 'true'
+
+    const visible = expoMode ? !closed : !(hidden || closed)
 
     const handleClose = () => {
-        if (dontShowAgain) setHidden(true)
+        if (!expoMode && dontShowAgain) setHidden(true)
         setClosed(true)
     }
 
@@ -74,15 +76,17 @@ function ControlsOverlay() {
                     <p className="controls__item-text">Use the joystick to drive</p>
                 }
 
+                {!expoMode &&
+                    <label className="controls__checkbox">
+                        <input 
+                            type="checkbox"
+                            onChange={(e) => setDontShowAgain(e.target.checked)}
+                            checked={dontShowAgain}
+                        />
 
-                <label className="controls__checkbox">
-                    <input 
-                        type="checkbox"
-                        onChange={(e) => setDontShowAgain(e.target.checked)}
-                        checked={dontShowAgain}
-                    />
-                    <span>Don't show this again</span>
-                </label>
+                        <span>Don't show this again</span>
+                    </label>
+                }
 
                 <button onClick={handleClose} className="start__button controls__button" type="button">
                     GOT IT!

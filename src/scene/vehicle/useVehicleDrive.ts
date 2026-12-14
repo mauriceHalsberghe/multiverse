@@ -5,7 +5,7 @@ import useVehicleControls from './useVehicleControls'
 import { useGameStore } from '../../store/useGameStore'
 
 const ACCELERATION = 80
-const MAX_SPEED = 125
+const MAX_SPEED = 130
 const TURN_SPEED = 2
 const HORIZONTAL_DAMPING = 2
 const EXTRA_FALL_GRAVITY = 9.81
