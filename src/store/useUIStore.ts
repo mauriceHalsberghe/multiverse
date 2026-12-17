@@ -2,6 +2,13 @@ import { create } from 'zustand'
 import { useGameStore } from './useGameStore'
 import { useTransitionStore } from './useTransitionStore'
 
+export type ActiveInteract = {
+    id: string
+    labelDesktop: string
+    labelMobile: string
+    action: () => void
+}
+
 type UIStore = {
     isMobile: boolean
     isGraffitiNearby: boolean
@@ -15,6 +22,10 @@ type UIStore = {
     requestGraffitiSpray: () => void
     requestWattoGamble: () => void
     requestEngineSuika: () => void
+
+    activeInteract: ActiveInteract | null
+    setActiveInteract: (interact: ActiveInteract) => void
+    clearActiveInteract: (id: string) => void
 }
 
 export const useUIStore = create<UIStore>((set, get) => ({
@@ -54,4 +65,11 @@ export const useUIStore = create<UIStore>((set, get) => ({
             useGameStore.getState().setGameMode('suika')
         })
     },
+
+    activeInteract: null,
+    setActiveInteract: (interact) => set({ activeInteract: interact }),
+
+    clearActiveInteract: (id) => set((state) => (
+        state.activeInteract?.id === id ? { activeInteract: null } : state
+    )),
 }))

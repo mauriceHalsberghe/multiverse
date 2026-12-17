@@ -1,5 +1,6 @@
 import Barrel from "../../props/Barrel";
 import Crate from "../../props/Crate";
+import Humanoid from "../../props/humanoid";
 import PoiLabel from "../PoiLabel";
 import House from "./House";
 import Tower from "./Tower";
@@ -9,7 +10,7 @@ function Homestead() {
 
     return (
         <>
-            <PoiLabel text="Lars Homestead" position={[0, 22, 20]} />
+            <PoiLabel text="Lars Homestead" position={[0, 18, 20]} />
 
             <House />
             <Tower position={[-30, 0.75, 20]} />
@@ -24,6 +25,8 @@ function Homestead() {
             <Crate position={[-6, 1, 62]}/>
             <Crate position={[-2, 1, 61]} rotation={[0, 2, 0]}/>
             <Crate position={[-4, 5, 62]} rotation={[0, 1, 0]}/>
+
+            <Humanoid position={[-5, 0.2, 38]} rotation={[0, 3, 0]} scale={0.08} />
 
         </>
     )

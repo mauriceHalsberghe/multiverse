@@ -14,6 +14,10 @@ import Loader from './ui/Loader'
 import StartScreen from './ui/StartScreen'
 import ControlsOverlay from './ui/ControlsOverlay'
 import EngineSuikaUI from './ui/EngineSuikaUI'
+import { useInteractKey } from './utils/useInteractKey'
+import InventoryHUD from './ui/InventoryHUD'
+import DialogueCard from './ui/DialogueCard'
+import ObjectiveHUD from './ui/ObjectiveHUD'
 
 function ReadySignal({ onReady }: { onReady: () => void }) {
     const frames = useRef(0)
@@ -25,6 +29,7 @@ function ReadySignal({ onReady }: { onReady: () => void }) {
 }
 
 function App() {
+    useInteractKey()
     const [orbitControlsEnabled, setOrbitControlsEnabled] = useState(false)
     const [hitBoxEnabled, seHitBoxEnabled] = useState(false)
     const debugEnabled = import.meta.env.DEV && import.meta.env.VITE_DEBUG === 'true'
@@ -107,6 +112,16 @@ function App() {
                 <EngineSuikaUI />
             }
             <Transition />
+
+            {started && gameMode === 'explore' &&
+                <ObjectiveHUD />
+            }
+            {started && gameMode === 'explore' &&
+                <InventoryHUD />
+            }
+            {started && gameMode === 'explore' &&
+                <DialogueCard />
+            }
 
 
             {debugEnabled && (

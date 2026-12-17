@@ -3,6 +3,7 @@ import * as THREE from 'three'
 import { useBeforePhysicsStep, type RapierRigidBody } from '@react-three/rapier'
 import useVehicleControls from './useVehicleControls'
 import { useGameStore } from '../../store/useGameStore'
+import { useStoryStore } from '../../store/useStoryStore'
 
 const ACCELERATION = 80
 const MAX_SPEED = 130
@@ -43,7 +44,8 @@ function useVehicleDrive(
             rb.setLinvel(currentVelocity, true)
         }
 
-        if (useGameStore.getState().gameMode !== 'explore') {
+        // Also hold the speeder still while an NPC dialogue card is open
+        if (useGameStore.getState().gameMode !== 'explore' || useStoryStore.getState().activeDialogue) {
             const v = rb.linvel()
             rb.setLinvel({ x: 0, y: v.y, z: 0 }, true)
             rb.setAngvel({ x: 0, y: 0, z: 0 }, true)

@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import { createJSONStorage, persist, type StateStorage } from 'zustand/middleware'
+import hiltImage from '../assets/hilt.png'
 
 export const STEP_ORDER = [
     'talk_beru',
@@ -133,24 +134,24 @@ export const useStoryStore = create<StoryStore>()(
 
             grantChip: () => {
                 if (get().step !== 'get_chip') return
-                set({ hasChip: true, step: 'return_r2' })
+                set({ hasChip: true, step: 'return_r2', itemToast: { title: 'Memory Chip acquired' } })
             },
 
             installChipAndEjectDisc: () => {
                 const { hasChip, chipInstalled } = get()
                 if (!hasChip || chipInstalled) return
-                set({ hasChip: false, chipInstalled: true, hasDisc: true, step: 'get_coil' })
+                set({ hasChip: false, chipInstalled: true, hasDisc: true, step: 'get_coil', itemToast: { title: 'Data Disc acquired' } })
             },
 
             grantCoil: () => {
                 if (get().step !== 'get_coil') return
-                set({ hasCoil: true, step: 'visit_ben' })
+                set({ hasCoil: true, step: 'visit_ben', itemToast: { title: 'Signal Coil acquired' } })
             },
 
             grantHiltAndTip: () => {
                 const { hasDisc, hasCoil, hasHilt } = get()
                 if (!hasDisc || !hasCoil || hasHilt) return
-                set({ hasHilt: true, step: 'find_han' })
+                set({ hasHilt: true, step: 'find_han', itemToast: { title: 'Hilt acquired', image: hiltImage } })
             },
 
             meetHan: () => {

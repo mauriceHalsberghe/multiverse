@@ -41,42 +41,34 @@ function GraffitiImage({ image, position, rotateY, scale }: GraffitiImageProps) 
 function Graffiti({position, scale, colliderPosition = position, colliderScale = 15, rotateY = 0, image}: GraffitiProps) {
     const isMobile = useUIStore((state) => state.isMobile)
     const setIsGraffitiNearby = useUIStore((state) => state.setIsGraffitiNearby)
-    const graffitiSprayRequestCount = useUIStore((state) => state.graffitiSprayRequestCount)
     const [isGraffitiNearby, setIsGraffitiNearbyLocal] = useState(false);
     const [showGraffiti, setShowGraffiti] = useState(false);
     const sound = useRef<THREE.PositionalAudio>(null)
+    const interactId = `graffiti-${position.join(',')}`
 
     const sprayGraffiti = useCallback(() => {
         if (!isGraffitiNearby || showGraffiti) return
         setShowGraffiti(true)
         setIsGraffitiNearbyLocal(false)
         setIsGraffitiNearby(false)
+        useUIStore.getState().clearActiveInteract(interactId)
         if (sound.current && !sound.current.isPlaying) {
             sound.current.play()
         }
-    }, [isGraffitiNearby, setIsGraffitiNearby, showGraffiti])
+    }, [isGraffitiNearby, setIsGraffitiNearby, showGraffiti, interactId])
+
+    const sprayRef = useRef(sprayGraffiti)
+    useEffect(() => {
+        sprayRef.current = sprayGraffiti
+    }, [sprayGraffiti])
 
     useEffect(() => {
-        if (isMobile || !isGraffitiNearby) return
-
-        const handleKeyDown = (event: KeyboardEvent) => {
-            if ((event.key === 'e' || event.key === 'E') && !event.repeat) {
-                sprayGraffiti()
-            }
+        return () => {
+            setIsGraffitiNearby(false)
+            useUIStore.getState().clearActiveInteract(interactId)
         }
+    }, [setIsGraffitiNearby, interactId])
 
-        window.addEventListener('keydown', handleKeyDown)
-        return () => window.removeEventListener('keydown', handleKeyDown)
-    }, [isMobile, isGraffitiNearby, sprayGraffiti])
-
-    const handledSprayRequestCount = useRef(graffitiSprayRequestCount)
-    
-    useEffect(() => {
-        if (graffitiSprayRequestCount === handledSprayRequestCount.current) return
-        handledSprayRequestCount.current = graffitiSprayRequestCount
-        sprayGraffiti()
-    }, [graffitiSprayRequestCount, sprayGraffiti])
-        
 
     return (
         <group >
@@ -89,12 +81,19 @@ function Graffiti({position, scale, colliderPosition = position, colliderScale =
                     if (isPlayer(payload) && !showGraffiti) {
                         setIsGraffitiNearbyLocal(true)
                         setIsGraffitiNearby(true)
+                        useUIStore.getState().setActiveInteract({
+                            id: interactId,
+                            labelDesktop: 'Press E to spray graffiti',
+                            labelMobile: 'Spray',
+                            action: () => sprayRef.current(),
+                        })
                     }
                 }}
                 onIntersectionExit={(payload) => {
                     if (isPlayer(payload)) {
                         setIsGraffitiNearbyLocal(false)
                         setIsGraffitiNearby(false)
+                        useUIStore.getState().clearActiveInteract(interactId)
                     }
                 }}
             />

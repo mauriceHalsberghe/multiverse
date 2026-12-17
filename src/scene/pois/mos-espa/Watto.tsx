@@ -8,6 +8,7 @@ import { isPlayer } from "../../../utils/isPlayer"
 import { useUIStore } from "../../../store/useUIStore"
 import { configureShadows } from "../../../utils/configureShadows"
 
+const INTERACT_ID = "watto"
 const MODEL_PATH = "/models/mos_espa/watto.glb"
 const POSITION: [number, number, number] = [0, -1, -30]
 const ROTATION: [number, number, number] = [0, 2.2, 0]
@@ -21,17 +22,12 @@ function Watto() {
     const isMobile = useUIStore((s) => s.isMobile)
     const gameMode = useGameStore((s) => s.gameMode)
 
-
     useEffect(() => {
-        const handleKeyDown = (event: KeyboardEvent) => {
-            if (event.key.toLowerCase() === 'e' && !event.repeat) {
-                useUIStore.getState().requestWattoGamble()
-            }
+        return () => {
+            setIsWattoNearby(false)
+            useUIStore.getState().clearActiveInteract(INTERACT_ID)
         }
-
-        window.addEventListener('keydown', handleKeyDown)
-        return () => window.removeEventListener('keydown', handleKeyDown)
-    }, [])
+    }, [setIsWattoNearby])
 
     useEffect(() => {
         configureShadows({scene})
@@ -69,10 +65,19 @@ function Watto() {
                 args={[10]}
                 sensor
                 onIntersectionEnter={(payload) => {
-                    if (isPlayer(payload)) setIsWattoNearby(true)
+                    if (!isPlayer(payload)) return
+                    setIsWattoNearby(true)
+                    useUIStore.getState().setActiveInteract({
+                        id: INTERACT_ID,
+                        labelDesktop: 'Press E to gamble with Watto',
+                        labelMobile: 'Gamble',
+                        action: () => useUIStore.getState().requestWattoGamble(),
+                    })
                 }}
                 onIntersectionExit={(payload) => {
-                    if (isPlayer(payload)) setIsWattoNearby(false)
+                    if (!isPlayer(payload)) return
+                    setIsWattoNearby(false)
+                    useUIStore.getState().clearActiveInteract(INTERACT_ID)
                 }}
             />
 

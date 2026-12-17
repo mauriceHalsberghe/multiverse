@@ -15,6 +15,7 @@ function EscapePod() {
     useEffect(() => {
         configureShadows({ scene })
     }, [scene])
+    
     return (
         <RigidBody
             type="fixed"

@@ -98,12 +98,11 @@ Add styles in `src/styles/story.css` and import it in `src/styles/index.css`. Mo
    - Never displays the player's name (Rule: *"The player is never named"*).
 2. **NPC Dialogue Card (`src/ui/DialogueCard.tsx`)**:
    - Rule: *"NPCs stand outside their buildings. Press E to talk: a card with 1-2 lines of text."*
-   - Renders speaker name (e.g., `Beru`, `R2 Unit`, `Watto`, `Jawas`, `Hermit`, `Han`), 1–2 lines of text, optional item/hologram thumbnail (e.g., `hilt.png` when the Hermit hands over the hilt, or a flickering blue hologram badge for R2's message), and a `Continue [E]` / tap button to dismiss.
+   - Renders speaker name (e.g., `Beru`, `R2 Unit`, `Watto`, `Jawas`, `Hermit`, `Han`), 1–2 lines of text, and a `Continue [E]` / tap button to dismiss. No item/hologram thumbnail for now (the `image` field on `activeDialogue` stays unused).
    - While `activeDialogue` is open, pause vehicle throttle/steering in `src/scene/vehicle/useVehicleDrive.ts` (similar to the `gameMode !== 'explore'` check) so the player doesn't accidentally drive away mid-sentence, and let `E` / `Space` / `Enter` / click close the card cleanly.
 3. **Item / Keepsake Strip or Toast (`src/ui/InventoryHUD.tsx`)**:
    - Minimal corner badge strip or brief toast showing collected story items (Memory Chip, Data Disc, Signal Coil, Hilt via `src/assets/hilt.png`) so the player always has tangible feedback without needing text-heavy menus or paper props.
-4. **Debug Shortcuts (`src/ui/DebugUI.tsx`)**:
-   - Under `VITE_DEBUG === 'true'`, add buttons to jump to any story step, grant items, or reset `useStoryStore` so you can test Act 2, Act 3, and the Epilogue without replaying from scratch every time.
+4. **Debug Shortcuts (`src/ui/DebugUI.tsx`)** — *skipped for now.* Not needed yet. Later, under `VITE_DEBUG === 'true'`, it could get buttons to jump to any story step, grant items, or reset `useStoryStore`.
 
 ---
 

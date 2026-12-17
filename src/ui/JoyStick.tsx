@@ -3,10 +3,7 @@ import { setJoystickInput } from '../scene/vehicle/useVehicleControls'
 import { useUIStore } from '../store/useUIStore'
 
 function JoyStick() {
-    const isGraffitiNearby = useUIStore((state) => state.isGraffitiNearby)
-    const requestGraffitiSpray = useUIStore((state) => state.requestGraffitiSpray)
-    const isWattoNearby = useUIStore((state) => state.isWattoNearby)
-    const requestWattoGamble = useUIStore((state) => state.requestWattoGamble)
+    const activeInteract = useUIStore((state) => state.activeInteract)    
 
     const handleMove = ({ x, y }: { x: number | null; y: number | null }) => {
         setJoystickInput(x, y)
@@ -26,23 +23,13 @@ function JoyStick() {
                 />
             </div>
 
-            {isGraffitiNearby && (
+            {activeInteract && (
                 <button
                     className="ui__button"
                     type="button"
-                    onClick={requestGraffitiSpray}
+                    onClick={activeInteract.action}
                 >
-                    Spray
-                </button>
-            )}
-
-            {isWattoNearby && (
-                <button
-                    className="ui__button"
-                    type="button"
-                    onClick={requestWattoGamble}
-                >
-                    Gamble
+                    {activeInteract.labelMobile}
                 </button>
             )}
 

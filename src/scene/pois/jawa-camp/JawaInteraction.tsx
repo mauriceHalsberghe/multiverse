@@ -8,6 +8,7 @@ import PoiLabel from "../PoiLabel"
 import { BallCollider } from "@react-three/rapier"
 import { isPlayer } from "../../../utils/isPlayer"
 
+const INTERACT_ID = "jawa"
 const AUDIO_CLIPS = [
     "jawa1.mp3", "jawa2.mp3", "jawa3.mp3", "jawa4.mp3", "jawa5.mp3", "jawa6.mp3", "jawa7.mp3",
 ].map((c) => `../../../audio/jawa/${c}`)
@@ -23,23 +24,20 @@ function JawaInteraction() {
     const buffers = useLoader(THREE.AudioLoader, AUDIO_CLIPS)
 
     useEffect(() => {
-        const handleKeyDown = (event: KeyboardEvent) => {
-            if (!useUIStore.getState().isJawaNearby) return
-            
-            if (event.key.toLowerCase() === 'e' && !event.repeat) {
-                useUIStore.getState().requestEngineSuika()
-            }
-        }
-
-        window.addEventListener('keydown', handleKeyDown)
         return () => {
-            window.removeEventListener('keydown', handleKeyDown)
             setIsJawaNearby(false)
+            useUIStore.getState().clearActiveInteract(INTERACT_ID)
         }
     }, [setIsJawaNearby])
 
     const startAction = () => {
         setIsJawaNearby(true)
+        useUIStore.getState().setActiveInteract({
+            id: INTERACT_ID,
+            labelDesktop: "Press E to play Jawa's Junkyard",
+            labelMobile: 'Play',
+            action: () => useUIStore.getState().requestEngineSuika(),
+        })
 
         if (sound.current && !sound.current.isPlaying) {
             sound.current.setBuffer(buffers[Math.floor(Math.random() * buffers.length)])
@@ -73,7 +71,9 @@ function JawaInteraction() {
                         if (isPlayer(payload)) startAction()
                     }}
                     onIntersectionExit={(payload) => {
-                        if (isPlayer(payload)) setIsJawaNearby(false)
+                        if (!isPlayer(payload)) return
+                        setIsJawaNearby(false)
+                        useUIStore.getState().clearActiveInteract(INTERACT_ID)
                     }}
                 />
             </>
