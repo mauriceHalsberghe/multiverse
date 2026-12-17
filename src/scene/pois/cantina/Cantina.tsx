@@ -11,9 +11,11 @@ import Crate from '../../props/Crate'
 import { useFrame } from '@react-three/fiber'
 import { useEffect, useRef } from 'react'
 import { configureShadows } from '../../../utils/configureShadows'
+import { LANDMARKS } from '../../../utils/landmarks'
 
 const MODEL_PATH = '/models/cantina.glb'
-const POSITION: [number, number, number] = [-240, 1, -80]
+
+const POSITION = LANDMARKS.cantina.position
 const ROTATION: [number, number, number] = [0, THREE.MathUtils.degToRad(100), 0]
 
 function Cantina() {

@@ -1,8 +1,9 @@
+import { LANDMARKS } from "../../../utils/landmarks"
 import PoiLabel from "../PoiLabel"
 import Jawa from "./Jawa"
 import SandCrawler from "./SandCrawler"
 
-const POSITION: [number, number, number] = [-140, 0, 180]
+const POSITION= LANDMARKS.jawa_camp.position
 const ROTATION: [number, number, number] = [0, 2.1, 0]
 
 function JawaCamp () {

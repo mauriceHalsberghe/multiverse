@@ -4,11 +4,12 @@ import { useBeforePhysicsStep, type RapierRigidBody } from '@react-three/rapier'
 import useVehicleControls from './useVehicleControls'
 import { useGameStore } from '../../store/useGameStore'
 import { useStoryStore } from '../../store/useStoryStore'
+import { playerPosition, playerRotation } from '../../utils/playerPosition'
 
 const ACCELERATION = 80
 const MAX_SPEED = 130
 const TURN_SPEED = 2
-const HORIZONTAL_DAMPING = 2
+const HORIZONTAL_DAMPING = 1.75
 const EXTRA_FALL_GRAVITY = 9.81
 const MAX_UPWARD_SPEED = 5
 
@@ -34,6 +35,10 @@ function useVehicleDrive(
         rotation.set(r.x, r.y, r.z, r.w)
         const position = rb.translation()
         vehiclePosition.current.set(position.x, position.y, position.z)
+        playerPosition.x = position.x
+        playerPosition.z = position.z
+
+        playerRotation.y = 2 * Math.atan2(r.y, r.w)
 
         const currentVelocity = rb.linvel()
         if (currentVelocity.y > MAX_UPWARD_SPEED) {

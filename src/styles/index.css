@@ -7,6 +7,7 @@
 @import url("./transition.css");
 @import url("./controls.css");
 @import url("./story.css");
+@import url("./minimap.css");
 @import url("./debug.css");
 
 :root {

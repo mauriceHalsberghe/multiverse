@@ -7,7 +7,6 @@ import { configureShadows } from '../../../utils/configureShadows'
 import { useEffect } from 'react'
 
 const MODEL_PATH = '/models/house.glb'
-const POSITION: [number, number, number] = [-10, -1.9, 50]
 const ROTATION: [number, number, number] = [0, THREE.MathUtils.degToRad(-20), 0]
 
 function House() {
@@ -21,7 +20,6 @@ function House() {
         <RigidBody
             type="fixed"
             colliders={false}
-            position={POSITION}
             rotation={ROTATION}
             scale={0.75}
         >

@@ -7,9 +7,11 @@ import R2AudioUrl from '../../audio/R2D2.mp3'
 import SandPile from './SandPile'
 import { isPlayer } from '../../utils/isPlayer'
 import { configureShadows } from '../../utils/configureShadows'
+import { LANDMARKS } from '../../utils/landmarks'
 
 const MODEL_PATH = '/models/r2_unit.glb'
-const POSITION: [number, number, number] = [-80, 1.75, -100]
+
+const POSITION = LANDMARKS.r2.position
 const ROTATION: [number, number, number] = [-0.6, 4 , -0.45]
 
 function R2Unit() {

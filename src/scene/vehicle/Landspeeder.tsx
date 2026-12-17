@@ -45,7 +45,7 @@ function Landspeeder({ body, vehiclePosition }: LandspeederProps) {
             <CuboidCollider
                 args={[2.5, 2, 6]}
                 position={[0, 1, 0]}
-                friction={0.8}
+                friction={0.6}
                 name={PLAYER_MAIN_COLLIDER_NAME}
             />
 

@@ -3,9 +3,11 @@ import { BallCollider, CylinderCollider, RigidBody,  } from '@react-three/rapier
 import { useEffect, useState } from 'react'
 import PoiLabel from '../pois/PoiLabel'
 import { configureShadows } from '../../utils/configureShadows'
+import { LANDMARKS } from '../../utils/landmarks'
 
 const MODEL_PATH = '/models/escape_pod.glb'
-const POSITION: [number, number, number] = [-25, -1, -200]
+
+const POSITION = LANDMARKS.escape_pod.position
 const ROTATION: [number, number, number] = [0, 1.5, 0]
 
 function EscapePod() {

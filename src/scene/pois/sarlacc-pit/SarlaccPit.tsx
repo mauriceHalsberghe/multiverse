@@ -2,8 +2,9 @@ import PoiLabel from "../PoiLabel";
 import { CuboidCollider, RigidBody } from "@react-three/rapier";
 import Monster from "./Monster";
 import DesertSkiff from "./DesertSkiff";
+import { LANDMARKS } from "../../../utils/landmarks";
 
-const POSITION: [number, number, number] = [162, -5.5, 162];
+const POSITION = LANDMARKS.sarlacc.position
 const SCALE = 0.36;
 
 function SarlaccPit() {

@@ -1,3 +1,4 @@
+import { LANDMARKS } from "../../../utils/landmarks"
 import Barrel from "../../props/Barrel"
 import Crate from "../../props/Crate"
 import PoiLabel from "../PoiLabel"
@@ -8,9 +9,8 @@ import House3 from "./House3"
 import House4 from "./House4"
 import WattosShop from "./WattosShop"
 
-const POSITION: [number, number, number] = [135, -0.6, -150]
+const POSITION = LANDMARKS.mos_espa.position
 const ROTATION: [number, number, number] = [0, -1.5, 0]
-
 
 function MosEspa() {
     

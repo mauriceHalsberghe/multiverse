@@ -16,6 +16,7 @@ import ControlsOverlay from './ui/ControlsOverlay'
 import EngineSuikaUI from './ui/EngineSuikaUI'
 import { useInteractKey } from './utils/useInteractKey'
 import InventoryHUD from './ui/InventoryHUD'
+import Minimap from './ui/Minimap'
 import DialogueCard from './ui/DialogueCard'
 import ObjectiveHUD from './ui/ObjectiveHUD'
 
@@ -118,6 +119,9 @@ function App() {
             }
             {started && gameMode === 'explore' &&
                 <InventoryHUD />
+            }
+            {started && gameMode === 'explore' && !isMobile &&
+                <Minimap />
             }
             {started && gameMode === 'explore' &&
                 <DialogueCard />
