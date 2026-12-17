@@ -44,7 +44,7 @@ function EngineSuikaUI() {
                 <span className="suikagame__evo-tag"><p>Cogwheel</p></span>
                 <span className="suikagame__evo-tag"><p>Pressure gauge</p></span>
                 <span className="suikagame__evo-tag"><p>Fuel cell cap</p></span>
-                <span className="suikagame__evo-tag"><p>Rusted artifact</p></span>
+                <span className="suikagame__evo-tag"><p>Ancient artifact</p></span>
                 <span className="suikagame__evo-tag"><p>Intake vent</p></span>
                 <span className="suikagame__evo-tag"><p>Turbo Tank Wheel</p></span>
                 <span className="suikagame__evo-tag"><p>Turbine Fan</p></span>
