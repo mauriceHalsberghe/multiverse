@@ -1,7 +1,7 @@
 .debug {
     position: absolute;
-    top: 1rem;
-    left: 1rem;
+    top: 0.5rem;
+    right: 0.5rem;
     z-index: 1000;
     font-family: sans-serif;
     display: flex;

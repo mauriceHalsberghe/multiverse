@@ -25,7 +25,7 @@ function DialogueCard() {
     if (!dialogue) return null
 
     return (
-        <section className="dialogue-card" onClick={closeDialogue}>
+        <section className="dialogue-card">
             <h3 className="dialogue-card__speaker">{dialogue.speaker}</h3>
 
             <div className="dialogue-card__lines">

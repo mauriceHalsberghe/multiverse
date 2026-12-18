@@ -113,14 +113,14 @@ export const getObjectiveText = (state: Pick<StoryState, 'chapter' | 'step'>): s
     if (state.chapter >= 2) return 'Story complete. Explore Tatooine or head back to the Homestead'
 
     switch (state.step) {
-        case 'talk_beru': return 'Talk to Beru at the Homestead'
-        case 'find_r2': return 'Find the runaway droid'
-        case 'get_chip': return 'Find a new memory chip. Try Watto in Mos Espa'
-        case 'return_r2': return 'Bring the chip back to the droid'
-        case 'get_coil': return 'Get a signal coil from the Jawas'
-        case 'visit_ben': return 'Take the disc and the coil to the hermit'
-        case 'find_han': return 'Find the smuggler at the Cantina'
-        case 'go_relay': return 'Drive to the relay'
+        case 'talk_beru': return 'I. Talk to Beru at the Homestead'
+        case 'find_r2': return 'II. Find the runaway droid'
+        case 'get_chip': return 'III. Buy a memory chip from Watto in Mos Espa'
+        case 'return_r2': return 'IV. Bring the chip back to the droid'
+        case 'get_coil': return 'V. Get a signal coil from the Jawas'
+        case 'visit_ben': return 'VI. Take the disc and the coil to the hermit'
+        case 'find_han': return 'VII. Find the smuggler at the Cantina'
+        case 'go_relay': return 'VIII. Drive to the relay'
         case 'epilogue': return 'Story complete. Explore Tatooine or head back to the Homestead'
     }
 }

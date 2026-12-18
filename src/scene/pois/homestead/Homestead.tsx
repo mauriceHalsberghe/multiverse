@@ -1,8 +1,8 @@
 import { LANDMARKS } from "../../../utils/landmarks";
 import Barrel from "../../props/Barrel";
 import Crate from "../../props/Crate";
-import Humanoid from "../../props/humanoid";
 import PoiLabel from "../PoiLabel";
+import Beru from "./Beru";
 import House from "./House";
 import Tower from "./Tower";
 
@@ -28,7 +28,8 @@ function Homestead() {
             <Crate position={[8, 2.9, 11]} rotation={[0, 2, 0]}/>
             <Crate position={[6, 6.9, 12]} rotation={[0, 1, 0]}/>
 
-            <Humanoid position={[5, 2.1, -12]} rotation={[0, 3, 0]} scale={0.08} />
+
+            <Beru />
 
         </group>
     )

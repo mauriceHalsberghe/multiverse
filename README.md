@@ -64,6 +64,7 @@ npm run dev
 
 - [Hover Engine](https://freesound.org/people/MickBoere/sounds/348857/)
 - [Sarlacc Monster](https://freesound.org/people/bananplyte/sounds/452158/)
+- [R2-D2](https://freesound.org/people/mik300z/sounds/103525/?)
 
 ### Other Assets:
 
