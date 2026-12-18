@@ -4,7 +4,7 @@
     top: 0.5rem;
     z-index: 999;
 
-    width: 12rem;
+    width: 15rem;
     aspect-ratio: 1;
     box-sizing: border-box;
 
@@ -24,6 +24,16 @@
     box-sizing: border-box;
 }
 
+.minimap__world::before {
+    content: '';
+    position: absolute;
+    left: -52%;
+    top: -50.5%;
+    width: 200.4%;
+    height: 200.4%;
+    background: url('../assets/map.webp') center / 100% 100% no-repeat;
+}
+
 .minimap__landmark,
 .minimap__player {
     position: absolute;
@@ -32,14 +42,20 @@
 }
 
 .minimap__landmark {
-    width: 0.55rem;
-    height: 0.55rem;
-    background-color: rgb(95, 60, 37);
-    border: 2px solid white;
+    width: max-content;
+    padding: 0.1rem 0.4rem;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.5);
+    color: #ffffffd5;
+    font-family: sans-serif;
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    user-select: none;
 }
 
 .minimap__landmark--story {
-    background: hsl(35, 90%, 45%);
+    background: hsl(35, 90%, 35%);
 }
 
 .minimap__player {

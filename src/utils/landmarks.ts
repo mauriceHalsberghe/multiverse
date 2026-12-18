@@ -2,6 +2,8 @@ type position = [number,number, number]
 
 export type Landmark = {
     position: position
+    // Where the name goes on the minimap, if the visual centre differs from `position`
+    minimapPosition?: position
     label: string
     type: 'poi' | 'story' | 'vaporizer'
 }
@@ -22,6 +24,7 @@ export const LANDMARKS = {
     mos_espa:
     {
         position: [135, -0.6, -150],
+        minimapPosition: [147, -0.6, -137],
         label: 'Mos Espa',
         type: 'poi'
     },
