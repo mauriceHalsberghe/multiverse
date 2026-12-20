@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 import { createJSONStorage, persist, type StateStorage } from 'zustand/middleware'
 import hiltImage from '../assets/hilt.png'
+import memoryChipImage from '../assets/inventory/memory_chip.webp'
 
 export const STEP_ORDER = [
     'talk_beru',
@@ -20,6 +21,7 @@ export type ActiveDialogue = {
     speaker: string
     lines: string[]
     image?: string
+    audio?: string
     onClose?: () => void
 }
 
@@ -113,9 +115,9 @@ export const getObjectiveText = (state: Pick<StoryState, 'chapter' | 'step'>): s
     if (state.chapter >= 2) return 'Story complete. Explore Tatooine or head back to the Homestead'
 
     switch (state.step) {
-        case 'talk_beru': return 'I. Talk to Beru at the Homestead'
+        case 'talk_beru': return 'I. Talk to Aunt Beru at the Homestead'
         case 'find_r2': return 'II. Find the runaway droid'
-        case 'get_chip': return 'III. Buy a memory chip from Watto in Mos Espa'
+        case 'get_chip': return 'III. Obtain a memory chip from Watto in Mos Espa'
         case 'return_r2': return 'IV. Bring the chip back to the droid'
         case 'get_coil': return 'V. Get a signal coil from the Jawas'
         case 'visit_ben': return 'VI. Take the disc and the coil to the hermit'
@@ -134,7 +136,7 @@ export const useStoryStore = create<StoryStore>()(
 
             grantChip: () => {
                 if (get().step !== 'get_chip') return
-                set({ hasChip: true, step: 'return_r2', itemToast: { title: 'Memory Chip acquired' } })
+                set({ hasChip: true, step: 'return_r2', itemToast: { title: 'Memory Chip acquired', image: memoryChipImage } })
             },
 
             installChipAndEjectDisc: () => {

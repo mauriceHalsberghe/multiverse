@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { useTransitionStore } from './useTransitionStore'
+import { useStoryStore } from './useStoryStore'
 
 export type Choice = 'red' | 'blue'
 
@@ -65,6 +66,10 @@ export const useDiceStore = create<DiceStore>()(
 
                 const won = face.color === choice
                 const nextStreak = won ? streak + 1 : 0
+
+                if (useStoryStore.getState().step === 'get_chip' && nextStreak >= 3) {
+                    useStoryStore.getState().grantChip()
+                }
 
                 set({
                     phase: 'idle',

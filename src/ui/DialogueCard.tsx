@@ -2,10 +2,22 @@ import { useEffect } from "react"
 import { useStoryStore } from "../store/useStoryStore"
 import { useUIStore } from "../store/useUIStore"
 
+const VOICE_VOLUME = 0.3
+
 function DialogueCard() {
     const dialogue = useStoryStore((state) => state.activeDialogue)
     const closeDialogue = useStoryStore((state) => state.closeDialogue)
     const isMobile = useUIStore((state) => state.isMobile)
+
+    useEffect(() => {
+        if (!dialogue?.audio) return
+
+        const audio = new Audio(dialogue.audio)
+        audio.volume = VOICE_VOLUME
+        audio.play().catch(() => {})
+
+        return () => audio.pause()
+    }, [dialogue])
 
     useEffect(() => {
         if (!dialogue) return

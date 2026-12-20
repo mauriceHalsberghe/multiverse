@@ -9,31 +9,36 @@ function talkToBeru() {
 
     if (chapter >= 2) {
         openDialogue({
-            speaker: 'Beru',
+            speaker: 'Aunt Beru',
             lines: ["There's food on the porch. Whatever you did out there, I'm glad you did it."],
+            audio: '/audio/beru/beru_epilogue.mp3',
         })
         return
     }
 
     if (step === 'talk_beru') {
         openDialogue({
-            speaker: 'Beru',
+            speaker: 'Aunt Beru',
             lines: [
                 'There you are. The droid your uncle bought ran off overnight.',
                 "If anything's broken, he says take it to Watto in Mos Espa.",
             ],
+            audio: '/audio/beru/beru_intro.mp3',
             onClose: () => advanceTo('find_r2'),
         })
         return
     }
 
     openDialogue({
-        speaker: 'Beru',
+        speaker: 'Aunt Beru',
         lines: [
             step === 'find_r2'
                 ? "Still no sign of that droid? Don't come back until you've found it."
                 : "Your uncle's waiting on that droid. Watto in Mos Espa is your best bet for parts.",
         ],
+        audio: step === 'find_r2'
+            ? '/audio/beru/beru_find_r2.mp3'
+            : '/audio/beru/beru_reminder.mp3',
     })
 }
 
@@ -41,7 +46,7 @@ function Beru() {
     return (
         <StoryNPC
             id="beru"
-            name="Beru"
+            name="Aunt Beru"
             position={POSITION}
             rotation={ROTATION}
             scale={0.08}

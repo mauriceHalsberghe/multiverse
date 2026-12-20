@@ -16,6 +16,7 @@ import ControlsOverlay from './ui/ControlsOverlay'
 import EngineSuikaUI from './ui/EngineSuikaUI'
 import { useInteractKey } from './utils/useInteractKey'
 import InventoryHUD from './ui/InventoryHUD'
+import ItemToast from './ui/ItemToast'
 import Minimap from './ui/Minimap'
 import DialogueCard from './ui/DialogueCard'
 import ObjectiveHUD from './ui/ObjectiveHUD'
@@ -114,12 +115,17 @@ function App() {
             }
             <Transition />
 
-            {started && gameMode === 'explore' &&
+            {started && (gameMode === 'explore' || (gameMode === 'dice' && !closing)) &&
                 <ObjectiveHUD />
             }
             {started && gameMode === 'explore' &&
                 <InventoryHUD />
             }
+            {/* Every game mode, so items won in a minigame are announced right away */}
+            {started &&
+                <ItemToast />
+            }
+
             {started && gameMode === 'explore' && !isMobile &&
                 <Minimap />
             }

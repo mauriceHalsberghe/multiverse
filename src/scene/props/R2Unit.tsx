@@ -68,6 +68,7 @@ function R2Unit() {
     const chapter = useStoryStore((s) => s.chapter)
 
     const canInspect = useStoryStore((s) => s.step !== 'talk_beru')
+    const canInstall = useStoryStore((s) => s.step === 'return_r2')
     const { actions } = useAnimations(animations, scene)
     const sound = useRef<THREE.PositionalAudio>(null)
     const sparksSound = useRef<THREE.PositionalAudio>(null)
@@ -95,8 +96,8 @@ function R2Unit() {
 
         useUIStore.getState().setActiveInteract({
             id: INTERACT_ID,
-            labelDesktop: 'Press E to inspect droid',
-            labelMobile: 'Inspect',
+            labelDesktop: canInstall ? 'Press E to install new memory chip' : 'Press E to inspect droid',
+            labelMobile: canInstall ? 'Install' : 'Inspect',
             action: () => {
                 // The droid stays broken, and sparks, until the new chip is in
                 const sparks = sparksSound.current
@@ -108,9 +109,10 @@ function R2Unit() {
         })
 
         return () => useUIStore.getState().clearActiveInteract(INTERACT_ID)
-    }, [nearby, canInspect])
+    }, [nearby, canInspect, canInstall])
 
     let label = isMobile ? 'Press Inspect to inspect droid' : 'Press E to inspect droid'
+    if (canInstall) label = isMobile ? 'Press Install to install new memory chip' : 'Press E to install new memory chip'
     if (chapter >= 2) label = "These are not the droids you're looking for..."
 
     return (
