@@ -21,6 +21,7 @@ import AsciiEasterEgg from './easter-eggs/AsciiEasterEgg'
 import useFollowCamera from './camera/useFollowCamera'
 import EngineSuika from './minigame/engine-suika/EngineSuika'
 import JawaCamp from './pois/jawa-camp/JawaCamp'
+import ObiWansHut from './pois/obi-wans-hut/ObiWansHut'
 
 type ExperienceProps = {
     orbitControlsEnabled: boolean
@@ -68,6 +69,7 @@ function Experience({ orbitControlsEnabled, debugEnabled }: ExperienceProps) {
                     <Cantina />
                     <MosEspa />
                     <JawaCamp />
+                    <ObiWansHut />
 
                     {/* Small landmarks */}
                     <R2Unit />

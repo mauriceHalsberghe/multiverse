@@ -1,6 +1,7 @@
 import { useStoryStore } from "../store/useStoryStore"
 import hiltImage from "../assets/hilt.png"
 import memoryChipImage from "../assets/inventory/memory_chip.webp"
+import dataDiscImage from "../assets/inventory/data_disc.webp"
 
 function InventoryHUD() {
     const hasChip = useStoryStore((state) => state.hasChip)
@@ -10,7 +11,7 @@ function InventoryHUD() {
 
     const items = [
         { id: 'chip', label: 'Memory Chip', owned: hasChip, image: memoryChipImage },
-        { id: 'disc', label: 'Data Disc', owned: hasDisc },
+        { id: 'disc', label: 'Data Disc', owned: hasDisc, image: dataDiscImage },
         { id: 'coil', label: 'Signal Coil', owned: hasCoil },
         { id: 'hilt', label: 'Hilt', owned: hasHilt, image: hiltImage },
     ].filter((item) => item.owned)

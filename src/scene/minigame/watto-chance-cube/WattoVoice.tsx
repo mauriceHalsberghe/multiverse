@@ -5,6 +5,7 @@ const BASE_PATH = "/audio/watto/"
 
 const WIN_CLIPS = ["watto1.mp3", "watto2.mp3", "watto5.mp3", "watto9.mp3", "watto13.mp3", "watto4.mp3"]
 const LOSE_CLIPS = ["watto3.mp3", "watto6.mp3", "watto8.mp3", "watto10.mp3", "watto11.mp3", "watto12.mp3"]
+const GIVE_CHIP_CLIP = "watto_give_chip.mp3"
 
 const TAIL_FADE = 0.25
 const CUT_FADE = 0.12
@@ -23,7 +24,7 @@ function WattoVoice() {
         const ctx = new AudioContext()
 
         const clips: Record<string, Clip> = {}
-        for (const file of [...WIN_CLIPS, ...LOSE_CLIPS]) {
+        for (const file of [...WIN_CLIPS, ...LOSE_CLIPS, GIVE_CHIP_CLIP]) {
             const audio = new Audio(BASE_PATH + file)
             audio.preload = "auto"
 
@@ -71,6 +72,10 @@ function WattoVoice() {
 
         const unsubscribe = useDiceStore.subscribe((state, prev) => {
             if (state.lastFace === null || state.lastFace === prev.lastFace) return
+            if (state.lastWonChip) {
+                play(GIVE_CHIP_CLIP)
+                return
+            }
             play(pickRandom(state.lastWon ? WIN_CLIPS : LOSE_CLIPS))
         })
 

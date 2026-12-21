@@ -51,5 +51,11 @@ export const LANDMARKS = {
         position: [-25, -1, -200],
         label: 'Escape Pod',
         type: 'poi'
+    },
+    obi_wans_hut: 
+    {
+        position: [-10, 0, 250],
+        label: "Obi Wan's Hut",
+        type: 'poi'
     }
 } as const satisfies Record<string, Landmark>

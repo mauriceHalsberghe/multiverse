@@ -1,21 +1,28 @@
 import { create } from 'zustand'
 import { createJSONStorage, persist, type StateStorage } from 'zustand/middleware'
-import hiltImage from '../assets/hilt.png'
 import memoryChipImage from '../assets/inventory/memory_chip.webp'
+import dataDiscImage from '../assets/inventory/data_disc.webp'
 
 export const STEP_ORDER = [
     'talk_beru',
     'find_r2',
     'get_chip',
     'return_r2',
-    'get_coil',
     'visit_ben',
     'find_han',
-    'go_relay',
+    'get_vent',
+    'return_vent',
+    'visit_jabba',
+    'find_cargo',
+    'return_cargo',
+    'board_falcon',
     'epilogue',
 ] as const
 
 export type StoryStep = (typeof STEP_ORDER)[number]
+
+export const CARGO_IDS = ['crate_1', 'crate_2', 'crate_3'] as const
+export type CargoId = (typeof CARGO_IDS)[number]
 
 export type ActiveDialogue = {
     speaker: string
@@ -37,9 +44,11 @@ type StoryState = {
     hasChip: boolean
     chipInstalled: boolean
     hasDisc: boolean
-    hasCoil: boolean
-    hasHilt: boolean
     metHan: boolean
+    hasVent: boolean
+    ventDelivered: boolean
+    cargoFound: CargoId[]
+    jabbaSettled: boolean
     hasSpeederBoost: boolean
 
     wattoLosses: number
@@ -56,10 +65,14 @@ type StoryActions = {
     advanceTo: (step: StoryStep) => void
 
     grantChip: () => void
-    installChipAndEjectDisc: () => void
-    grantCoil: () => void
-    grantHiltAndTip: () => void
+    installChip: () => void
+    ejectDisc: () => void
     meetHan: () => void
+    grantVent: (pity?: boolean) => void
+    deliverVent: () => void
+    collectCargo: (id: CargoId) => void
+    settleJabba: () => void
+    handOverDisc: () => void
     completeChapter1: () => void
 
     unlockSpeederBoost: () => void
@@ -82,15 +95,19 @@ export type StoryStore = StoryState & StoryActions
 export const WATTO_PITY_LOSSES = 4
 export const JAWA_PITY_LOSSES = 3
 
+const STORY_VERSION = 2
+
 const initialState: StoryState = {
     chapter: 1,
     step: 'talk_beru',
     hasChip: false,
     chipInstalled: false,
     hasDisc: false,
-    hasCoil: false,
-    hasHilt: false,
     metHan: false,
+    hasVent: false,
+    ventDelivered: false,
+    cargoFound: [],
+    jabbaSettled: false,
     hasSpeederBoost: false,
     wattoLosses: 0,
     jawaLosses: 0,
@@ -111,7 +128,9 @@ const noopStorage: StateStorage = {
 export const isStepAtLeast = (current: StoryStep, step: StoryStep) =>
     STEP_ORDER.indexOf(current) >= STEP_ORDER.indexOf(step)
 
-export const getObjectiveText = (state: Pick<StoryState, 'chapter' | 'step'>): string => {
+export const getObjectiveText = (
+    state: Pick<StoryState, 'chapter' | 'step'> & Partial<Pick<StoryState, 'cargoFound'>>,
+): string => {
     if (state.chapter >= 2) return 'Story complete. Explore Tatooine or head back to the Homestead'
 
     switch (state.step) {
@@ -119,10 +138,14 @@ export const getObjectiveText = (state: Pick<StoryState, 'chapter' | 'step'>): s
         case 'find_r2': return 'II. Find the runaway droid'
         case 'get_chip': return 'III. Obtain a memory chip from Watto in Mos Espa'
         case 'return_r2': return 'IV. Bring the chip back to the droid'
-        case 'get_coil': return 'V. Get a signal coil from the Jawas'
-        case 'visit_ben': return 'VI. Take the disc and the coil to the hermit'
-        case 'find_han': return 'VII. Find the smuggler at the Cantina'
-        case 'go_relay': return 'VIII. Drive to the relay'
+        case 'visit_ben': return "V. Find Obi-Wan's hut and ask for help"
+        case 'find_han': return 'VI. Find a smuggler in Mos Eisley'
+        case 'get_vent': return 'VII. Get an intake vent from the Jawas'
+        case 'return_vent': return 'VIII. Bring the intake vent to Han in Mos Eisley'
+        case 'visit_jabba': return "IX. Settle Han's business at Jabba's Palace"
+        case 'find_cargo': return `IX. Find Jabba's lost cargo near the Sarlacc Pit (${state.cargoFound?.length ?? 0}/${CARGO_IDS.length})`
+        case 'return_cargo': return "IX. Bring the cargo back to Jabba's Palace"
+        case 'board_falcon': return 'X. Return to Han in Mos Eisley'
         case 'epilogue': return 'Story complete. Explore Tatooine or head back to the Homestead'
     }
 }
@@ -139,32 +162,70 @@ export const useStoryStore = create<StoryStore>()(
                 set({ hasChip: true, step: 'return_r2', itemToast: { title: 'Memory Chip acquired', image: memoryChipImage } })
             },
 
-            installChipAndEjectDisc: () => {
+            installChip: () => {
                 const { hasChip, chipInstalled } = get()
                 if (!hasChip || chipInstalled) return
-                set({ hasChip: false, chipInstalled: true, hasDisc: true, step: 'get_coil', itemToast: { title: 'Data Disc acquired' } })
+                set({ hasChip: false, chipInstalled: true })
             },
 
-            grantCoil: () => {
-                if (get().step !== 'get_coil') return
-                set({ hasCoil: true, step: 'visit_ben', itemToast: { title: 'Signal Coil acquired' } })
-            },
-
-            grantHiltAndTip: () => {
-                const { hasDisc, hasCoil, hasHilt } = get()
-                if (!hasDisc || !hasCoil || hasHilt) return
-                set({ hasHilt: true, step: 'find_han', itemToast: { title: 'Hilt acquired', image: hiltImage } })
+            ejectDisc: () => {
+                const { chipInstalled, hasDisc } = get()
+                if (!chipInstalled || hasDisc) return
+                set({ hasDisc: true, step: 'visit_ben', itemToast: { title: 'Data Disc acquired', image: dataDiscImage } })
             },
 
             meetHan: () => {
-                const { hasHilt, metHan } = get()
-                if (!hasHilt || metHan) return
-                set({ metHan: true, step: 'go_relay' })
+                const { step, metHan } = get()
+                if (step !== 'find_han' || metHan) return
+                set({ metHan: true, step: 'get_vent' })
+            },
+
+            grantVent: (pity = false) => {
+                const { step, hasVent } = get()
+                if (step !== 'get_vent' || hasVent) return
+                set({
+                    hasVent: true,
+                    step: 'return_vent',
+                    itemToast: { title: pity ? 'The Jawas took pity on you: Intake Vent acquired' : 'Intake Vent acquired' },
+                })
+            },
+
+            deliverVent: () => {
+                const { step, hasVent } = get()
+                if (step !== 'return_vent' || !hasVent) return
+                set({ hasVent: false, ventDelivered: true, step: 'visit_jabba' })
+            },
+
+            collectCargo: (id) => {
+                const { step, cargoFound } = get()
+                if (step !== 'find_cargo' || cargoFound.includes(id)) return
+
+                const next = [...cargoFound, id]
+                const complete = next.length >= CARGO_IDS.length
+                set({
+                    cargoFound: next,
+                    step: complete ? 'return_cargo' : 'find_cargo',
+                    itemToast: { title: `Jabba's Cargo ${next.length}/${CARGO_IDS.length}` },
+                })
+            },
+
+            settleJabba: () => {
+                const { step, jabbaSettled } = get()
+                if (step !== 'return_cargo' || jabbaSettled) return
+                set({ jabbaSettled: true, step: 'board_falcon' })
+            },
+
+            // Starts the finale. The disc only leaves the inventory in completeChapter1,
+            // so a reload during the finale doesn't lose it (finalePlaying isn't saved).
+            handOverDisc: () => {
+                const { step, hasDisc, finalePlaying } = get()
+                if (step !== 'board_falcon' || !hasDisc || finalePlaying) return
+                set({ finalePlaying: true })
             },
 
             completeChapter1: () => {
-                if (!get().metHan) return
-                set({ chapter: 2, step: 'epilogue', finalePlaying: false })
+                if (get().step !== 'board_falcon') return
+                set({ hasDisc: false, chapter: 2, step: 'epilogue', finalePlaying: false })
             },
 
             unlockSpeederBoost: () => set({ hasSpeederBoost: true }),
@@ -175,7 +236,7 @@ export const useStoryStore = create<StoryStore>()(
             },
 
             incrementJawaLosses: () => {
-                if (get().step !== 'get_coil') return
+                if (get().step !== 'get_vent') return
                 set((s) => ({ jawaLosses: s.jawaLosses + 1 }))
             },
 
@@ -204,16 +265,32 @@ export const useStoryStore = create<StoryStore>()(
         }),
         {
             name: 'story',
+            version: STORY_VERSION,
             storage: createJSONStorage(() => (expoMode ? noopStorage : localStorage)),
+            // Old saves can hold steps that no longer exist (get_coil, go_relay): restart the story,
+            // but keep the speeder boost and discovered vaporizers.
+            migrate: (persisted) => {
+                const old = (persisted ?? {}) as Partial<StoryState>
+                const keep = {
+                    hasSpeederBoost: old.hasSpeederBoost ?? false,
+                    discoveredVaporizers: old.discoveredVaporizers ?? [],
+                }
+                if (old.step && (STEP_ORDER as readonly string[]).includes(old.step)) {
+                    return { ...initialState, ...old, ...keep }
+                }
+                return { ...initialState, ...keep }
+            },
             partialize: (state) => ({
                 chapter: state.chapter,
                 step: state.step,
                 hasChip: state.hasChip,
                 chipInstalled: state.chipInstalled,
                 hasDisc: state.hasDisc,
-                hasCoil: state.hasCoil,
-                hasHilt: state.hasHilt,
                 metHan: state.metHan,
+                hasVent: state.hasVent,
+                ventDelivered: state.ventDelivered,
+                cargoFound: state.cargoFound,
+                jabbaSettled: state.jabbaSettled,
                 hasSpeederBoost: state.hasSpeederBoost,
                 wattoLosses: state.wattoLosses,
                 jawaLosses: state.jawaLosses,

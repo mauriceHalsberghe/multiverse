@@ -20,6 +20,7 @@ type DiceStore = {
     history: Choice[]
     lastFace: FaceResult | null
     lastWon: boolean | null
+    lastWonChip: boolean
 
     closing: boolean
 
@@ -47,6 +48,7 @@ export const useDiceStore = create<DiceStore>()(
             history: [],
             lastFace: null,
             lastWon: null,
+            lastWonChip: false,
 
             closing: false,
 
@@ -67,7 +69,8 @@ export const useDiceStore = create<DiceStore>()(
                 const won = face.color === choice
                 const nextStreak = won ? streak + 1 : 0
 
-                if (useStoryStore.getState().step === 'get_chip' && nextStreak >= 3) {
+                const wonChip = useStoryStore.getState().step === 'get_chip' && nextStreak >= 3
+                if (wonChip) {
                     useStoryStore.getState().grantChip()
                 }
 
@@ -75,6 +78,7 @@ export const useDiceStore = create<DiceStore>()(
                     phase: 'idle',
                     lastFace: face,
                     lastWon: won,
+                    lastWonChip: wonChip,
                     streak: nextStreak,
                     bestStreak: Math.max(bestStreak, nextStreak),
                     history: won ? [...history, face.color] : [],
