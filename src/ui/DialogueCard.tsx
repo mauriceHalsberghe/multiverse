@@ -6,18 +6,23 @@ const VOICE_VOLUME = 0.3
 
 function DialogueCard() {
     const dialogue = useStoryStore((state) => state.activeDialogue)
-    const closeDialogue = useStoryStore((state) => state.closeDialogue)
+    const advanceDialogue = useStoryStore((state) => state.advanceDialogue)
+    const lineIndex = useStoryStore((state) => state.dialogueLine)
     const isMobile = useUIStore((state) => state.isMobile)
 
-    useEffect(() => {
-        if (!dialogue?.audio) return
+    // A single file keeps playing across lines, a list switches clip with each line
+    const clipIndex = Array.isArray(dialogue?.audio) ? lineIndex : 0
 
-        const audio = new Audio(dialogue.audio)
+    useEffect(() => {
+        const clip = Array.isArray(dialogue?.audio) ? dialogue.audio[clipIndex] : dialogue?.audio
+        if (!clip) return
+
+        const audio = new Audio(clip)
         audio.volume = VOICE_VOLUME
         audio.play().catch(() => {})
 
         return () => audio.pause()
-    }, [dialogue])
+    }, [dialogue, clipIndex])
 
     useEffect(() => {
         if (!dialogue) return
@@ -26,13 +31,13 @@ function DialogueCard() {
             if (event.repeat) return
             if (event.code === 'Space' || event.code === 'Enter') {
                 event.preventDefault()
-                closeDialogue()
+                advanceDialogue()
             }
         }
 
         window.addEventListener('keydown', onKeyDown)
         return () => window.removeEventListener('keydown', onKeyDown)
-    }, [dialogue, closeDialogue])
+    }, [dialogue, advanceDialogue])
 
     if (!dialogue) return null
 
@@ -41,9 +46,7 @@ function DialogueCard() {
             <h3 className="dialogue-card__speaker">{dialogue.speaker}</h3>
 
             <div className="dialogue-card__lines">
-                {dialogue.lines.slice(0, 2).map((line) => (
-                    <p key={line}>{line}</p>
-                ))}
+                <p>{dialogue.lines[lineIndex]}</p>
             </div>
 
             <button
@@ -51,7 +54,7 @@ function DialogueCard() {
                 type="button"
                 onClick={(event) => {
                     event.stopPropagation()
-                    closeDialogue()
+                    advanceDialogue()
                 }}
             >
                 {isMobile ? 'Continue' : 'Continue [E]'}

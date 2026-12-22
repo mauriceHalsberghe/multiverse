@@ -1,9 +1,11 @@
-import { useGLTF } from '@react-three/drei'
+import { useGLTF, useTexture } from '@react-three/drei'
 import { BallCollider, CylinderCollider, RigidBody,  } from '@react-three/rapier'
 import { useEffect, useState } from 'react'
 import PoiLabel from '../pois/PoiLabel'
 import { configureShadows } from '../../utils/configureShadows'
 import { LANDMARKS } from '../../utils/landmarks'
+import image from '../../assets/footsteps.webp'
+import { SRGBColorSpace } from 'three'
 
 const MODEL_PATH = '/models/escape_pod.glb'
 
@@ -18,6 +20,11 @@ function EscapePod() {
         configureShadows({ scene })
     }, [scene])
     
+
+    const texture = useTexture(image, (texture) => {
+        texture.colorSpace = SRGBColorSpace
+    })
+
     return (
         <RigidBody
             type="fixed"
@@ -41,6 +48,12 @@ function EscapePod() {
             {showLabel && 
                 <PoiLabel text="No life forms were aboard this escape pod..." position={[0, 25, 0]}/>
             }
+
+        
+        <mesh position={[-2.5, -0.7, -20]} rotation={[-Math.PI/2, 0, 1.9]}>
+            <planeGeometry args={[18, 10.6]} />
+            <meshBasicMaterial map={texture} transparent />
+        </mesh>
             
         </RigidBody>
     )

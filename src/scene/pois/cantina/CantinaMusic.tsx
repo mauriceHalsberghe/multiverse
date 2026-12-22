@@ -7,7 +7,7 @@ import { isPlayer } from '../../../utils/isPlayer'
 
 const REF = 50
 const MAX = 80
-const ZONE_RADIUS = 120
+const ZONE_RADIUS = 60
 
 export default function CantinaMusic() {
     const audio = useRef<THREE.PositionalAudio>(null)

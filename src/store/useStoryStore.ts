@@ -28,7 +28,7 @@ export type ActiveDialogue = {
     speaker: string
     lines: string[]
     image?: string
-    audio?: string
+    audio?: string | string[]
     onClose?: () => void
 }
 
@@ -57,6 +57,7 @@ type StoryState = {
     discoveredVaporizers: string[]
 
     activeDialogue: ActiveDialogue | null
+    dialogueLine: number
     itemToast: ItemToast | null
     finalePlaying: boolean
 }
@@ -82,6 +83,7 @@ type StoryActions = {
     discoverVaporizer: (id: string) => void
 
     openDialogue: (dialogue: ActiveDialogue) => void
+    advanceDialogue: () => void
     closeDialogue: () => void
     showItemToast: (toast: ItemToast) => void
     clearItemToast: () => void
@@ -113,6 +115,7 @@ const initialState: StoryState = {
     jawaLosses: 0,
     discoveredVaporizers: [],
     activeDialogue: null,
+    dialogueLine: 0,
     itemToast: null,
     finalePlaying: false,
 }
@@ -247,7 +250,17 @@ export const useStoryStore = create<StoryStore>()(
                         : { discoveredVaporizers: [...s.discoveredVaporizers, id] }
                 ),
 
-            openDialogue: (dialogue) => set({ activeDialogue: dialogue }),
+            openDialogue: (dialogue) => set({ activeDialogue: dialogue, dialogueLine: 0 }),
+            // Shows the next line, or closes the dialogue after the last one
+            advanceDialogue: () => {
+                const { activeDialogue, dialogueLine, closeDialogue } = get()
+                if (!activeDialogue) return
+                if (dialogueLine < activeDialogue.lines.length - 1) {
+                    set({ dialogueLine: dialogueLine + 1 })
+                } else {
+                    closeDialogue()
+                }
+            },
             closeDialogue: () => {
                 const dialogue = get().activeDialogue
                 if (!dialogue) return

@@ -15,9 +15,11 @@ function Homestead() {
             <PoiLabel text="Lars Homestead" position={[10, 19.9, -30]} />
 
             <House />
-            <Tower position={[-20, 2.65, -30]} />
-            <Tower position={[45, 0.6, -32]} />
-            <Tower position={[30, 1.9, 0]} />
+            <Tower position={[-20, 2.1, -30]} />
+            <Tower position={[45, 2.1, -32]} />
+            <Tower position={[30, 2.1, 0]} />
+            <Tower position={[60, 2.1, 10]} />
+            <Tower position={[-15, 2.1, 30]} />
 
             <Barrel position={[-6, 4.9, -14]} />
             <Barrel position={[-5, 4.9, -17]} />

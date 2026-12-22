@@ -1,6 +1,7 @@
 import { LANDMARKS } from "../../../utils/landmarks"
 import Barrel from "../../props/Barrel"
 import Crate from "../../props/Crate"
+import Tower from "../homestead/Tower"
 import PoiLabel from "../PoiLabel"
 import Cafe from "./Cafe"
 import House1 from "./House1"
@@ -10,7 +11,7 @@ import House4 from "./House4"
 import WattosShop from "./WattosShop"
 
 const POSITION = LANDMARKS.mos_espa.position
-const ROTATION: [number, number, number] = [0, -1.5, 0]
+const ROTATION: [number, number, number] = [0, -1.2, 0]
 
 function MosEspa() {
     
@@ -26,13 +27,20 @@ function MosEspa() {
 
             <PoiLabel text="Mos Espa" position={[65 , 18 , 20]} />
 
-            <Barrel position={[15, 1.2 , 18]}/>
-            <Barrel position={[12, 1.2 , 17]}/>
-            <Barrel position={[34, 1.2 , 20]}/>
-            <Barrel position={[17, 1.2 , -50]}/>
+            <Barrel position={[15, 2 , 18]}/>
+            <Barrel position={[12, 2 , 17]}/>
+            <Barrel position={[34, 2 , 20]}/>
+            <Barrel position={[17, 2 , -50]}/>
+            <Barrel position={[-56, 2 , -14]}/>
 
-            <Crate position={[48, 0.5, -22]} rotation={[0, -0.25, 0]}/>
-            <Crate position={[44, 0.5, -24]} rotation={[0, 0, 0]}/>
+            <Crate position={[48, 2, -22]} rotation={[0, -0.25, 0]}/>
+            <Crate position={[44, 2, -24]} rotation={[0, 0, 0]}/>
+            <Crate position={[12, 2, 38]} rotation={[0, 0, 0]}/>
+
+            <Crate position={[-50, 2, -12]} rotation={[0, 0, 0]}/>
+
+            <Tower position={[90, 0.2, -40]} />
+            <Tower position={[110, 0.2, -20]} />
         </group>
     )
 }

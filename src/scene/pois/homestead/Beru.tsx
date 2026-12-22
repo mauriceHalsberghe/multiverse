@@ -1,7 +1,7 @@
 import StoryNPC from '../StoryNPC'
 import { useStoryStore } from '../../../store/useStoryStore'
 
-const POSITION: [number, number, number] = [5, 2.1, -12]
+const POSITION: [number, number, number] = [5, 1.85, -12]
 const ROTATION: [number, number, number] = [0, 3, 0]
 
 function talkToBeru() {
@@ -23,7 +23,7 @@ function talkToBeru() {
                 'There you are. The droid your uncle bought ran off overnight.',
                 "If anything's broken, he says take it to Watto in Mos Espa.",
             ],
-            audio: '/audio/beru/beru_intro.mp3',
+            audio: ['/audio/beru/beru_intro_1.mp3', '/audio/beru/beru_intro_2.mp3'],
             onClose: () => advanceTo('find_r2'),
         })
         return

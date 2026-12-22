@@ -121,7 +121,7 @@ function App() {
             {started && gameMode === 'explore' &&
                 <InventoryHUD />
             }
-            {/* Every game mode, so items won in a minigame are announced right away */}
+
             {started &&
                 <ItemToast />
             }

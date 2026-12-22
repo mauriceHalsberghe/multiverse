@@ -1,0 +1,23 @@
+import { LANDMARKS } from "../../../utils/landmarks"
+import Graffiti from "../../props/Graffiti"
+import Gate from "./Gate"
+import Palace from "./Palace"
+import graffitiImage from '../../../assets/graffiti/graffiti_6.png'
+
+
+const POSITION = LANDMARKS.jabbas_palace.position
+const ROTATION: [number, number, number] = [0, 0, 0]
+
+function JabbasPalace() {
+    return (
+        <group position={POSITION} rotation={ROTATION}>
+            <Palace />
+            <Gate />
+
+            <Graffiti position={[58, 6, 8.75]} rotateY={2.51} image={graffitiImage} scale={[12, 9]}/>
+        </group>
+    )
+}
+
+export default JabbasPalace
+

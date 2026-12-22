@@ -6,8 +6,8 @@ import Graffiti from "../../props/Graffiti"
 import graffitiImage from '../../../assets/graffiti/graffiti_5.png'
 
 const MODEL_PATH = '/models/obi_wans_hut.glb'
-const POSITION: [number, number, number] = [0, -1.25, 0]
-const ROTATION: [number, number, number] = [0, 3, 0]
+const POSITION: [number, number, number] = [0, -0.25, 0]
+const ROTATION: [number, number, number] = [0, 3.5, 0]
 
 function Hut() {
     const { scene } = useGLTF(MODEL_PATH)

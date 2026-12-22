@@ -3,8 +3,8 @@ import * as THREE from 'three'
 import { Shrub } from './Shrub'
 import { DESERT_SCALE } from '../../utils/constants'
 
-const COUNT = 100
-const AREA_SIZE = 700
+const COUNT = 30
+const AREA_SIZE = 300
 const MIN_SHRUB_SCALE = 0.9
 const MAX_SHRUB_SCALE = 1.2
 

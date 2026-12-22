@@ -22,6 +22,7 @@ import useFollowCamera from './camera/useFollowCamera'
 import EngineSuika from './minigame/engine-suika/EngineSuika'
 import JawaCamp from './pois/jawa-camp/JawaCamp'
 import ObiWansHut from './pois/obi-wans-hut/ObiWansHut'
+import JabbasPalace from './pois/jabbas-palace/JabbasPalace'
 
 type ExperienceProps = {
     orbitControlsEnabled: boolean
@@ -31,7 +32,7 @@ type ExperienceProps = {
 function Experience({ orbitControlsEnabled, debugEnabled }: ExperienceProps) {
 
     const vehiclePosition = useRef(new THREE.Vector3(0, 2, 0))
-    const { scene: groundScene } = useGLTF('/models/desert_floor.glb')
+    const { scene: groundScene } = useGLTF('/models/desert_floor_flat.glb')
     const playerBody = useRef<RapierRigidBody>(null!)
     const gameMode = useGameStore((state) => state.gameMode)
     const currentFov = useRef<number | null>(null)
@@ -70,6 +71,7 @@ function Experience({ orbitControlsEnabled, debugEnabled }: ExperienceProps) {
                     <MosEspa />
                     <JawaCamp />
                     <ObiWansHut />
+                    <JabbasPalace />
 
                     {/* Small landmarks */}
                     <R2Unit />

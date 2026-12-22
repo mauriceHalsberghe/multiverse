@@ -1,36 +1,53 @@
 import { useStoryStore } from '../../../store/useStoryStore'
 import StoryNPC from '../StoryNPC'
 
-const POSITION: [number, number, number] = [9, -1, -10]
-const ROTATION: [number, number, number] = [0, 3.5, 0]
+const POSITION: [number, number, number] = [4, -0.05, -15]
+const ROTATION: [number, number, number] = [0, 4, 0]
 
 function talkToObiWan() {
-    const { step, openDialogue, advanceTo } = useStoryStore.getState()
+    const { chapter, step, openDialogue, advanceTo, hasDisc } = useStoryStore.getState()
 
-
-    if (step === 'talk_beru') {
+    if (chapter >= 2) {
         openDialogue({
-            speaker: 'Aunt Beru',
+            speaker: 'Obi-Wan Kenobi',
+            lines: ["The disc is safely away, thanks to you. May the Force be with you."],
+            audio: '/audio/obi_wan/obi_wan_epilogue.mp3',
+        })
+        return
+    }
+
+    if (!hasDisc) {
+        openDialogue({
+            speaker: 'Old Ben',
+            lines: ["You're far from home, kid. These dunes aren't safe after dark."],
+            audio: '/audio/obi_wan/obi_wan_ben.mp3',
+        })
+        return
+    }
+
+    if (step === 'visit_ben') {
+        openDialogue({
+            speaker: 'Obi-Wan Kenobi',
             lines: [
-                'There you are. The droid your uncle bought ran off overnight.',
-                "If anything's broken, he says take it to Watto in Mos Espa.",
+                "Now that's a voice I hoped I'd never hear in trouble. This disc must leave Tatooine, and not on any ship the Empire can search.",
+                "Go to Mos Eisley and find a smuggler. But be careful who you ask."
             ],
-            audio: '/audio/beru/beru_intro.mp3',
-            onClose: () => advanceTo('find_r2'),
+            audio: ['/audio/obi_wan/obi_wan_intro_1.mp3', '/audio/obi_wan/obi_wan_intro_2.mp3',],
+            onClose: () => advanceTo('find_han'),
         })
         return
     }
 
     openDialogue({
-        speaker: 'Aunt Beru',
+        speaker: 'Obi-Wan Kenobi',
         lines: [
-            step === 'find_r2'
-                ? "Still no sign of that droid? Don't come back until you've found it."
-                : "Your uncle's waiting on that droid. Watto in Mos Espa is your best bet for parts.",
+            step === 'find_han'
+                ? "Find the smuggler in Mos Eisley. And be careful who you ask."
+                : "So you've found your smuggler. Do what he needs, and keep that disc out of sight.",
         ],
-        audio: step === 'find_r2'
-            ? '/audio/beru/beru_find_r2.mp3'
-            : '/audio/beru/beru_reminder.mp3',
+        audio: step === 'find_han'
+            ? '/audio/obi_wan/obi_wan_find_han.mp3' 
+            : '/audio/obi_wan/obi_wan_reminder.mp3',
     })
 }
 

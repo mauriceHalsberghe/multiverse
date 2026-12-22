@@ -4,7 +4,7 @@ import { configureShadows } from "../../../utils/configureShadows"
 import { useEffect } from "react"
 
 const MODEL_PATH = '/models/mos_espa/house1.glb'
-const POSITION: [number, number, number] = [10, -1.4, 25]
+const POSITION: [number, number, number] = [10, -0.1, 25]
 const ROTATION: [number, number, number] = [0, 0, 0]
 
 function House1() {

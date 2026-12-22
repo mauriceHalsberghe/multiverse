@@ -4,8 +4,8 @@ import { DESERT_SCALE } from '../../utils/constants'
 import { configureShadows } from '../../utils/configureShadows'
 import { useEffect } from 'react'
 
-const MODEL_PATH_1 = '/models/desert_wall.glb'
-const MODEL_PATH_2 = '/models/desert_wall_top.glb'
+const MODEL_PATH_1 = '/models/desert_wall_2.glb'
+const MODEL_PATH_2 = '/models/desert_wall_top_2.glb'
 
 function Wall() {
     const { scene: wallScene } = useGLTF(MODEL_PATH_1)

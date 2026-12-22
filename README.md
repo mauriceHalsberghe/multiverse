@@ -67,6 +67,12 @@ npm run dev
 - [R2-D2](https://freesound.org/people/mik300z/sounds/103525/?)
 - [CD insert](https://freesound.org/people/Zappa_Was_God/sounds/99792/?)
 
+#### Voices of Watto, Obi-Wan Kenobi, Han Solo:
+[101SoundBoards](https://www.101soundboards.com/tts) 
+
+#### Voice of Bero:
+[ElevenLabs](https://elevenlabs.io/app/speech-synthesis/text-to-speech)
+
 ### Other Assets:
 
 - [Star Jedi Font](https://www.fontspace.com/star-jedi-font-f9641)

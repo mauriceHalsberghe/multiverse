@@ -7,7 +7,7 @@ import { useEffect } from "react"
 
 
 const MODEL_PATH = '/models/mos_espa/house4.glb'
-const POSITION: [number, number, number] = [55, -1.7, -35]
+const POSITION: [number, number, number] = [55, -0.2, -35]
 const ROTATION: [number, number, number] = [0, -0.3, 0]
 
 function House4() {

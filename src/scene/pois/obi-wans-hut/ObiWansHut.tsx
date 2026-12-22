@@ -1,4 +1,5 @@
 import { LANDMARKS } from "../../../utils/landmarks"
+import Barrel from "../../props/Barrel"
 import Tower from "../homestead/Tower"
 import Hut from "./Hut"
 import ObiWan from "./ObiWan"
@@ -13,9 +14,12 @@ function ObiWansHut() {
         <group position={POSITION} rotation={ROTATION}>
 
             <Hut />
-            <Tower position={[25, -0.5, -15]} />
+            <Tower position={[-42, 0, -12]} />
 
             <ObiWan />
+
+            <Barrel position={[-24, 2, 3]} />
+            <Barrel position={[-25, 2, 6]} />
 
         </group>
     )
