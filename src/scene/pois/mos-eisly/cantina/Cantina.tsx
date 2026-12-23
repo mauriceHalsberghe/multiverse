@@ -1,22 +1,21 @@
 import { useGLTF } from '@react-three/drei'
 import { CuboidCollider, CylinderCollider, RigidBody,  } from '@react-three/rapier'
 import * as THREE from 'three'
-import PoiLabel from '../PoiLabel'
 import CantinaMusic from './CantinaMusic'
-import Barrel from '../../props/Barrel'
 
-import graffitiImage from '../../../assets/graffiti/graffiti_1.png'
-import Graffiti from '../../props/Graffiti'
-import Crate from '../../props/Crate'
+import graffitiImage from '../../../../assets/graffiti/graffiti_1.png'
 import { useFrame } from '@react-three/fiber'
 import { useEffect, useRef } from 'react'
-import { configureShadows } from '../../../utils/configureShadows'
-import { LANDMARKS } from '../../../utils/landmarks'
+import { configureShadows } from '../../../../utils/configureShadows'
+import Barrel from '../../../props/Barrel'
+import Crate from '../../../props/Crate'
+import PoiLabel from '../../PoiLabel'
+import Graffiti from '../../../props/Graffiti'
 
 const MODEL_PATH = '/models/cantina.glb'
 
-const POSITION = LANDMARKS.cantina.position
-const ROTATION: [number, number, number] = [0, THREE.MathUtils.degToRad(100), 0]
+const POSITION: [number, number, number] = [-10.5, 0, 13]
+const ROTATION: [number, number, number] = [0, -3, 0]
 
 function Cantina() {
     const { scene } = useGLTF(MODEL_PATH)

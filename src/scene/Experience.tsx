@@ -8,7 +8,6 @@ import Desert from './world/Desert'
 import { Suspense } from 'react'
 import Homestead from './pois/homestead/Homestead'
 import SarlaccPit from './pois/sarlacc-pit/SarlaccPit'
-import Cantina from './pois/cantina/Cantina'
 import R2Unit from './props/R2Unit'
 import EscapePod from './props/EscapePod'
 import { useGLTF } from '@react-three/drei'
@@ -23,6 +22,8 @@ import EngineSuika from './minigame/engine-suika/EngineSuika'
 import JawaCamp from './pois/jawa-camp/JawaCamp'
 import ObiWansHut from './pois/obi-wans-hut/ObiWansHut'
 import JabbasPalace from './pois/jabbas-palace/JabbasPalace'
+import MosEisley from './pois/mos-eisly/MosEisley'
+import TieFighter from './props/TieFighter'
 
 type ExperienceProps = {
     orbitControlsEnabled: boolean
@@ -67,8 +68,8 @@ function Experience({ orbitControlsEnabled, debugEnabled }: ExperienceProps) {
                     {/* POI's */}
                     <Homestead />
                     <SarlaccPit />
-                    <Cantina />
                     <MosEspa />
+                    <MosEisley />
                     <JawaCamp />
                     <ObiWansHut />
                     <JabbasPalace />
@@ -76,6 +77,8 @@ function Experience({ orbitControlsEnabled, debugEnabled }: ExperienceProps) {
                     {/* Small landmarks */}
                     <R2Unit />
                     <EscapePod />
+                    <TieFighter />
+
                     <ShrubScatter vehiclePosition={vehiclePosition} ground={groundScene} />
                 </group>
 

@@ -4,8 +4,8 @@ import { configureShadows } from '../../../utils/configureShadows'
 import { useEffect } from 'react'
 
 const MODEL_PATH = '/models/jabbas_palace/jabbas_door.glb'
-const POSITION: [number, number, number] = [0, 0, -9.5]
-const ROTATION: [number, number, number] = [0, 0, 0]
+const POSITION: [number, number, number] = [33, 0, -6]
+const ROTATION: [number, number, number] = [0, -0.5, 0]
 
 function Gate() {
     const { scene } = useGLTF(MODEL_PATH)

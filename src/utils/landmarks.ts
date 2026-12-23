@@ -2,7 +2,6 @@ type position = [number,number, number]
 
 export type Landmark = {
     position: position
-    // Where the name goes on the minimap, if the visual centre differs from `position`
     minimapPosition?: position
     label: string
     type: 'poi' | 'story' | 'vaporizer'
@@ -17,37 +16,37 @@ export const LANDMARKS = {
     },
     r2:
     {
-        position: [-15, 0, -90],
+        position: [-5, 0, -60],
         label: 'R2 Unit',
         type: 'story'
     },
     mos_espa:
     {
-        position: [75, 0, -75],
+        position: [80, 0, -62],
         label: 'Mos Espa',
         type: 'poi'
     },
     jawa_camp:
     {
-        position: [-80, 0, -70],
+        position: [-30, 0, -105],
         label: 'Jawa Camp',
         type: 'poi'
     },
-    cantina:
+    mos_eisley:
     {
-        position: [-130, -0.1, -10],
-        label: 'Cantina',
+        position: [-140, -0.1, -20],
+        label: 'Mos Eisley',
         type: 'poi'
     },
     sarlacc:
     {
-        position: [117, -5.8, 71],
+        position: [117, -5.8, 70],
         label: 'Sarlacc Pit',
         type: 'poi'
     },
     escape_pod:
     {
-        position: [15, 0.4, -150],
+        position: [40, 0.4, -140],
         label: 'Escape Pod',
         type: 'poi'
     },
@@ -62,5 +61,11 @@ export const LANDMARKS = {
         position: [10, 0, 120],
         label: "Jabba's Palace",
         type: 'poi'
-    }
+    },
+    tie_fighter:
+    {
+        position: [-25, 4, 90],
+        label: "Broken Tie-Fighter",
+        type: 'poi'
+    },
 } as const satisfies Record<string, Landmark>

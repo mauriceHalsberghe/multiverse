@@ -11,7 +11,7 @@ import House4 from "./House4"
 import WattosShop from "./WattosShop"
 
 const POSITION = LANDMARKS.mos_espa.position
-const ROTATION: [number, number, number] = [0, -1.2, 0]
+const ROTATION: [number, number, number] = [0, -1.1, 0]
 
 function MosEspa() {
     
@@ -20,7 +20,7 @@ function MosEspa() {
         <group position={POSITION} rotation={ROTATION}>
             <WattosShop />
             <House1 /> 
-            <House2 />
+            <House2 position={[68, 0, -35]} />
             <House3 />
             <House4 />
             <Cafe />
@@ -31,16 +31,16 @@ function MosEspa() {
             <Barrel position={[12, 2 , 17]}/>
             <Barrel position={[34, 2 , 20]}/>
             <Barrel position={[17, 2 , -50]}/>
-            <Barrel position={[-56, 2 , -14]}/>
+            <Barrel position={[-36, 2 , -21]}/>
 
-            <Crate position={[48, 2, -22]} rotation={[0, -0.25, 0]}/>
-            <Crate position={[44, 2, -24]} rotation={[0, 0, 0]}/>
+            <Crate position={[54, 2, -27 ]} rotation={[0, -0.25, 0]}/>
+            <Crate position={[50, 2, -24]} rotation={[0, 0, 0]}/>
             <Crate position={[12, 2, 38]} rotation={[0, 0, 0]}/>
 
-            <Crate position={[-50, 2, -12]} rotation={[0, 0, 0]}/>
+            <Crate position={[-40, 2, -24]} rotation={[0, 0, 0]}/>
 
-            <Tower position={[90, 0.2, -40]} />
-            <Tower position={[110, 0.2, -20]} />
+            <Tower position={[90, 0.2, -30]} />
+            <Tower position={[105, 0.2, -15]} />
         </group>
     )
 }
