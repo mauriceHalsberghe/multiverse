@@ -1,13 +1,13 @@
-import { useStoryStore } from '../../../store/useStoryStore'
+import { isStepAtLeast, useStoryStore } from '../../../store/useStoryStore'
 import StoryNPC from '../StoryNPC'
 
 const POSITION: [number, number, number] = [4, -0.05, -15]
 const ROTATION: [number, number, number] = [0, 4, 0]
 
 function talkToObiWan() {
-    const { chapter, step, openDialogue, advanceTo, hasDisc } = useStoryStore.getState()
+    const { step, openDialogue, advanceTo } = useStoryStore.getState()
 
-    if (chapter >= 2) {
+    if (step === 'epilogue') {
         openDialogue({
             speaker: 'Obi-Wan Kenobi',
             lines: ["The disc is safely away, thanks to you. May the Force be with you."],
@@ -16,7 +16,7 @@ function talkToObiWan() {
         return
     }
 
-    if (!hasDisc) {
+    if (!isStepAtLeast(step, 'visit_ben')) {
         openDialogue({
             speaker: 'Old Ben',
             lines: ["You're far from home, kid. These dunes aren't safe after dark."],

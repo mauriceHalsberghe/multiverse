@@ -1,13 +1,12 @@
-import { useEffect, } from "react"
+import { useEffect } from "react"
 import { useAnimations, useGLTF } from "@react-three/drei"
 import { BallCollider, CylinderCollider, RigidBody } from "@react-three/rapier"
 import * as THREE from "three"
 import PoiLabel from "../PoiLabel"
-import { useGameStore } from "../../../store/useGameStore"
-import { isPlayer } from "../../../utils/isPlayer"
 import { useUIStore } from "../../../store/useUIStore"
 import { useStoryStore } from "../../../store/useStoryStore"
 import { configureShadows } from "../../../utils/configureShadows"
+import { useInteractable } from "../../../utils/useInteractable"
 
 const INTERACT_ID = "watto"
 const MODEL_PATH = "/models/mos_espa/watto.glb"
@@ -35,31 +34,15 @@ function Watto() {
     const { scene, animations } = useGLTF(MODEL_PATH)
     const { actions, names } = useAnimations(animations, scene)
 
-    const isWattoNearby = useUIStore((s) => s.isWattoNearby)
-    const setIsWattoNearby = useUIStore((s) => s.setIsWattoNearby)
-    const isMobile = useUIStore((s) => s.isMobile)
-    const gameMode = useGameStore((s) => s.gameMode)
     const needsChip = useStoryStore((s) => s.step === 'get_chip')
 
-    const labelDesktop = needsChip ? 'Press E to talk with Watto' : 'Press E to gamble with Watto'
-    const labelMobile = needsChip ? 'Talk' : 'Gamble'
-
-    useEffect(() => {
-        return () => setIsWattoNearby(false)
-    }, [setIsWattoNearby])
-
-    useEffect(() => {
-        if (!isWattoNearby) return
-
-        useUIStore.getState().setActiveInteract({
-            id: INTERACT_ID,
-            labelDesktop,
-            labelMobile,
-            action: interactWithWatto,
-        })
-
-        return () => useUIStore.getState().clearActiveInteract(INTERACT_ID)
-    }, [isWattoNearby, labelDesktop, labelMobile])
+    const { prompt, sensorProps } = useInteractable({
+        id: INTERACT_ID,
+        promptDesktop: needsChip ? 'Press E to talk with Watto' : 'Press E to gamble with Watto',
+        promptMobile: needsChip ? 'Press Talk to talk with Watto' : 'Press Gamble to gamble with Watto',
+        buttonLabel: needsChip ? 'Talk' : 'Gamble',
+        onInteract: interactWithWatto,
+    })
 
     useEffect(() => {
         configureShadows({scene})
@@ -89,22 +72,9 @@ function Watto() {
         >
             <primitive object={scene} />
 
-            {isWattoNearby && gameMode === 'explore' && (
-                <PoiLabel text={isMobile ? `Press ${labelMobile} to ${labelMobile.toLowerCase()} with Watto` : labelDesktop} position={[0, 8, 0]}/>
-            )}
+            {prompt && <PoiLabel text={prompt} position={[0, 8, 0]} />}
 
-            <BallCollider
-                args={[10]}
-                sensor
-                onIntersectionEnter={(payload) => {
-                    if (!isPlayer(payload)) return
-                    setIsWattoNearby(true)
-                }}
-                onIntersectionExit={(payload) => {
-                    if (!isPlayer(payload)) return
-                    setIsWattoNearby(false)
-                }}
-            />
+            <BallCollider args={[10]} {...sensorProps} />
 
             <CylinderCollider args={[2 , 1]} position={[0, 3, 0]}/>
         </RigidBody>

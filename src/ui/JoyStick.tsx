@@ -1,9 +1,9 @@
 import { Joystick } from 'react-joystick-component'
 import { setJoystickInput } from '../scene/vehicle/useVehicleControls'
-import { useUIStore } from '../store/useUIStore'
+import { selectActiveInteract, useUIStore } from '../store/useUIStore'
 
 function JoyStick() {
-    const activeInteract = useUIStore((state) => state.activeInteract)    
+    const activeInteract = useUIStore(selectActiveInteract)
 
     const handleMove = ({ x, y }: { x: number | null; y: number | null }) => {
         setJoystickInput(x, y)
@@ -29,7 +29,7 @@ function JoyStick() {
                     type="button"
                     onClick={activeInteract.action}
                 >
-                    {activeInteract.labelMobile}
+                    {activeInteract.label}
                 </button>
             )}
 

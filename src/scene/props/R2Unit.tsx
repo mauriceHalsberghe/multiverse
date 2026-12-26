@@ -11,12 +11,10 @@ import R2HologramBrokenUrl from '../../audio/r2d2_hologram_broken.mp3'
 import leiaImage from '../../assets/leia.webp'
 import leiaBrokenImage from '../../assets/leia_broken.webp'
 import SandPile from './SandPile'
-import { isPlayer } from '../../utils/isPlayer'
 import { configureShadows } from '../../utils/configureShadows'
 import { LANDMARKS } from '../../utils/landmarks'
 import { useStoryStore } from '../../store/useStoryStore'
-import { useUIStore } from '../../store/useUIStore'
-import { useGameStore } from '../../store/useGameStore'
+import { useInteractable } from '../../utils/useInteractable'
 import { Hologram } from './Hologram'
 
 const INTERACT_ID = 'r2d2'
@@ -41,9 +39,9 @@ function showDiscMessage() {
 }
 
 function interactWithDroid() {
-    const { chapter, step, chipInstalled, openDialogue, advanceTo } = useStoryStore.getState()
+    const { step, chipInstalled, openDialogue, advanceTo } = useStoryStore.getState()
 
-    if (chapter >= 2) return
+    if (step === 'epilogue') return
 
     if (step === 'find_r2') {
         openDialogue({
@@ -78,10 +76,7 @@ function interactWithDroid() {
 
 function R2Unit() {
     const { scene, animations } = useGLTF(MODEL_PATH)
-    const [nearby, setNearby] = useState(false)
-    const isMobile = useUIStore((s) => s.isMobile)
-    const gameMode = useGameStore((s) => s.gameMode)
-    const chapter = useStoryStore((s) => s.chapter)
+    const storyComplete = useStoryStore((s) => s.step === 'epilogue')
 
     const canInspect = useStoryStore((s) => s.step !== 'talk_beru')
     const canInstall = useStoryStore((s) => s.step === 'return_r2' && !s.chipInstalled)
@@ -103,8 +98,7 @@ function R2Unit() {
 
     const startAction = () => {
         const action = actions["Rotate_head"]
-        setNearby(true)
-        
+
         if (action && !action.isRunning()) {
             action.reset().setLoop(THREE.LoopOnce, 1)
             action.play()
@@ -116,71 +110,74 @@ function R2Unit() {
 
     useEffect(() => () => window.clearTimeout(sequenceTimeout.current), [])
 
-    useEffect(() => {
-        if (!nearby || !canInspect || busy) return
+    // Plays a sound and calls onDone when it has finished
+    const playSound = (audio: THREE.PositionalAudio | null, onDone: () => void) => {
+        if (audio && !audio.isPlaying) audio.play()
 
-        // Plays a sound and calls onDone when it has finished
-        const playSound = (audio: THREE.PositionalAudio | null, onDone: () => void) => {
-            if (audio && !audio.isPlaying) audio.play()
+        setBusy(true)
+        sequenceTimeout.current = window.setTimeout(() => {
+            setBusy(false)
+            onDone()
+        }, (audio?.buffer?.duration ?? 4) * 1000)
+    }
 
-            setBusy(true)
-            sequenceTimeout.current = window.setTimeout(() => {
-                setBusy(false)
-                onDone()
-            }, (audio?.buffer?.duration ?? 4) * 1000)
-        }
-
-        // Shows the hologram for as long as its sound lasts
-        const playHologram = (type: 'broken' | 'message', onDone: () => void) => {
-            setHologram(type)
-            playSound(type === 'broken' ? hologramBrokenSound.current : hologramSound.current, () => {
-                setHologram(null)
-                onDone()
-            })
-        }
-
-        const installNewChip = () => {
-            useStoryStore.getState().installChip()
-            playSound(insertSound.current, () => playHologram('message', showDiscMessage))
-        }
-
-        useUIStore.getState().setActiveInteract({
-            id: INTERACT_ID,
-            labelDesktop: canInstall ? 'Press E to install new memory chip' : 'Press E to inspect droid',
-            labelMobile: canInstall ? 'Install' : 'Inspect',
-            action: () => {
-                if (canInstall) {
-                    installNewChip()
-                    return
-                }
-
-                const { step, chipInstalled } = useStoryStore.getState()
-
-                if (step === 'find_r2') {
-                    playHologram('broken', interactWithDroid)
-                    return
-                }
-
-                // Chip is in but the disc was never picked up (e.g. reload during the message)
-                if (step === 'return_r2') {
-                    playHologram('message', showDiscMessage)
-                    return
-                }
-
-                const sparks = sparksSound.current
-                if (!chipInstalled && sparks && !sparks.isPlaying) {
-                    sparks.play()
-                }
-                interactWithDroid()
-            },
+    // Shows the hologram for as long as its sound lasts
+    const playHologram = (type: 'broken' | 'message', onDone: () => void) => {
+        setHologram(type)
+        playSound(type === 'broken' ? hologramBrokenSound.current : hologramSound.current, () => {
+            setHologram(null)
+            onDone()
         })
+    }
 
-        return () => useUIStore.getState().clearActiveInteract(INTERACT_ID)
-    }, [nearby, canInspect, canInstall, busy])
+    const installNewChip = () => {
+        useStoryStore.getState().installChip()
+        playSound(insertSound.current, () => playHologram('message', showDiscMessage))
+    }
 
-    let label = isMobile ? 'Press Inspect to inspect droid' : 'Press E to inspect droid'
-    if (canInstall) label = isMobile ? 'Press Install to install new memory chip' : 'Press E to install new memory chip'
-    if (chapter >= 2) label = "These are not the droids you're looking for..."
+    let promptDesktop = 'Press E to inspect droid'
+    let promptMobile = 'Press Inspect to inspect droid'
+    if (canInstall) {
+        promptDesktop = 'Press E to install new memory chip'
+        promptMobile = 'Press Install to install new memory chip'
+    }
+    if (storyComplete) {
+        promptDesktop = promptMobile = "These are not the droids you're looking for..."
+    }
+
+    const { prompt, sensorProps } = useInteractable({
+        id: INTERACT_ID,
+        promptDesktop,
+        promptMobile,
+        buttonLabel: canInstall ? 'Install' : 'Inspect',
+        enabled: canInspect && !busy,
+        onEnter: startAction,
+        onInteract: () => {
+            if (canInstall) {
+                installNewChip()
+                return
+            }
+
+            const { step, chipInstalled } = useStoryStore.getState()
+
+            if (step === 'find_r2') {
+                playHologram('broken', interactWithDroid)
+                return
+            }
+
+            // Chip is in but the disc was never picked up (e.g. reload during the message)
+            if (step === 'return_r2') {
+                playHologram('message', showDiscMessage)
+                return
+            }
+
+            const sparks = sparksSound.current
+            if (!chipInstalled && sparks && !sparks.isPlaying) {
+                sparks.play()
+            }
+            interactWithDroid()
+        },
+    })
 
     return (
         <>
@@ -193,16 +190,7 @@ function R2Unit() {
             >
 
                 <CapsuleCollider args={[1, 2]} position={[0, 2, 0]}/>
-                <BallCollider
-                    args={[20]}
-                    sensor
-                    onIntersectionEnter={(payload) => {
-                        if (isPlayer(payload)) startAction()
-                    }}
-                    onIntersectionExit={(payload) => {
-                        if (isPlayer(payload)) setNearby(false)
-                    }}
-                />
+                <BallCollider args={[20]} {...sensorProps} />
 
                 <PositionalAudio
                     ref={sound}
@@ -246,9 +234,7 @@ function R2Unit() {
 
                 <SandPile position={[0, -0.25, 0]} scale={0.5} rotation={[-0.4, 1, 0]} />
 
-                {nearby && canInspect && !busy && gameMode === 'explore' &&
-                    <PoiLabel text={label} position={[0, 8, 0]}/>
-                }
+                {prompt && <PoiLabel text={prompt} position={[0, 8, 0]} />}
 
                 <primitive object={scene} />
             </RigidBody>

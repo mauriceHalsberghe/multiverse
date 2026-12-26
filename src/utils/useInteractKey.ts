@@ -2,12 +2,12 @@ import { useEffect } from "react"
 import { useGameStore } from "../store/useGameStore"
 import { useStoryStore } from "../store/useStoryStore"
 import { useTransitionStore } from "../store/useTransitionStore"
-import { useUIStore } from "../store/useUIStore"
+import { selectActiveInteract, useUIStore } from "../store/useUIStore"
 
 // A dialogue can only be advanced by E after it has been open this long
 const DIALOGUE_ADVANCE_DELAY_MS = 150
 
-// Single global E-key listener. It fires the current activeInteract, or advances the open dialogue card,
+// Single global E-key listener. It fires the active interactable, or advances the open dialogue card,
 // so one press can only ever trigger one action.
 export function useInteractKey() {
     useEffect(() => {
@@ -27,7 +27,7 @@ export function useInteractKey() {
             if (gameMode !== 'explore' || !started || controlsOpen) return
             if (useTransitionStore.getState().active) return
 
-            // While a dialogue is open, E only advances it (closing after the last line) and never re-triggers activeInteract
+            // While a dialogue is open, E only advances it (closing after the last line) and never re-triggers the interactable
             if (useStoryStore.getState().activeDialogue) {
                 if (performance.now() - dialogueOpenedAt >= DIALOGUE_ADVANCE_DELAY_MS) {
                     useStoryStore.getState().advanceDialogue()
@@ -35,7 +35,7 @@ export function useInteractKey() {
                 return
             }
 
-            useUIStore.getState().activeInteract?.action()
+            selectActiveInteract(useUIStore.getState())?.action()
         }
 
         window.addEventListener('keydown', onKeyDown)

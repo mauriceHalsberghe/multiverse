@@ -1,11 +1,10 @@
 import { useGLTF } from "@react-three/drei";
 import { BallCollider, CuboidCollider, RigidBody } from "@react-three/rapier";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 import * as THREE from 'three'
 import PoiLabel from "../PoiLabel";
-import { isPlayer } from "../../../utils/isPlayer";
 import { useStoryStore, type CargoId } from "../../../store/useStoryStore";
-import { useUIStore } from "../../../store/useUIStore";
+import { useInteractable } from "../../../utils/useInteractable";
 
 const MODEL_PATH = '/models/cargo_crate.glb'
 
@@ -16,32 +15,25 @@ type CrateProps = {
     scale?: number;
 }
 
-function CargoCrate({ id, position, scale = 1, rotation = [0, 0, 0] }: CrateProps) {
+// Unmounts the crate when it's collected, so it starts fresh if the cargo is lost and it comes back
+function CargoCrate(props: CrateProps) {
+    const collected = useStoryStore((s) => s.cargoFound.includes(props.id))
+    return collected ? null : <Crate {...props} />
+}
+
+function Crate({ id, position, scale = 1, rotation = [0, 0, 0] }: CrateProps) {
 
     const { scene } = useGLTF(MODEL_PATH)
-    const [nearby, setNearby] = useState(false)
-    const isMobile = useUIStore((s) => s.isMobile)
-    const collected = useStoryStore((s) => s.cargoFound.includes(id))
     const questActive = useStoryStore((s) => s.step === 'find_cargo')
 
-    const canCollect = nearby && questActive && !collected
-
-    useEffect(() => {
-        if (!canCollect) return
-
-        const interactId = `cargo-${id}`
-        useUIStore.getState().setActiveInteract({
-            id: interactId,
-            labelDesktop: 'Press E to collect cargo crate',
-            labelMobile: 'Collect',
-            action: () => {
-                setNearby(false)
-                useStoryStore.getState().collectCargo(id)
-            },
-        })
-
-        return () => useUIStore.getState().clearActiveInteract(interactId)
-    }, [canCollect, id])
+    const { prompt, sensorProps } = useInteractable({
+        id: `cargo-${id}`,
+        promptDesktop: 'Press E to collect cargo crate',
+        promptMobile: 'Collect cargo crate',
+        buttonLabel: 'Collect',
+        enabled: questActive,
+        onInteract: () => useStoryStore.getState().collectCargo(id),
+    })
 
     const crate = useMemo(() => {
         const clone = scene.clone(true)
@@ -53,8 +45,6 @@ function CargoCrate({ id, position, scale = 1, rotation = [0, 0, 0] }: CrateProp
         })
         return clone
     }, [scene])
-
-    if (collected) return null
 
     return (
         <RigidBody
@@ -71,22 +61,11 @@ function CargoCrate({ id, position, scale = 1, rotation = [0, 0, 0] }: CrateProp
             <BallCollider
                 args={[4]}
                 position={[0, 0.85, 0]}
-                sensor
                 mass={0}
-                onIntersectionEnter={(payload) => {
-                    if (isPlayer(payload)) setNearby(true)
-                }}
-                onIntersectionExit={(payload) => {
-                    if (isPlayer(payload)) setNearby(false)
-                }}
+                {...sensorProps}
             />
 
-            {canCollect && (
-                <PoiLabel
-                    text={isMobile ? 'Collect cargo crate' : 'Press E to collect cargo crate'}
-                    position={[0, 0.85, 0]}
-                />
-            )}
+            {prompt && <PoiLabel text={prompt} position={[0, 0.85, 0]} />}
         </RigidBody>
     );
 }

@@ -6,7 +6,6 @@ const STORY_COMPLETE_MS = 5000
 
 function ObjectiveHUD () {
 
-    const chapter = useStoryStore((state) => state.chapter)
     const step = useStoryStore((state) => state.step)
 
     const cargoFound = useStoryStore((state) => state.cargoFound)
@@ -26,9 +25,9 @@ function ObjectiveHUD () {
         return () => window.clearTimeout(timeout)
     }, [showStoryComplete, transitionActive])
 
-    if (chapter >= 2 && !showStoryComplete) return null
+    if (step === 'epilogue' && !showStoryComplete) return null
 
-    const title = getObjectiveText({ chapter, step, cargoFound })
+    const title = getObjectiveText({ step, cargoFound })
 
     return (
         <section className="objective-hud">

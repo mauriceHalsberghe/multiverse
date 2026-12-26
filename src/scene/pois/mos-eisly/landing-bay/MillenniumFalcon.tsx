@@ -2,14 +2,13 @@ import { useGLTF } from '@react-three/drei'
 import { useFrame } from '@react-three/fiber'
 import { BallCollider, RigidBody } from '@react-three/rapier'
 import gsap from 'gsap'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import * as THREE from 'three'
 
 import { useStoryStore } from '../../../../store/useStoryStore'
 import { useTransitionStore } from '../../../../store/useTransitionStore'
-import { useUIStore } from '../../../../store/useUIStore'
 import { configureShadows } from '../../../../utils/configureShadows'
-import { isPlayer } from '../../../../utils/isPlayer'
+import { useInteractable } from '../../../../utils/useInteractable'
 import PoiLabel from '../../PoiLabel'
 
 const MODEL_PATH = '/models/falcon.glb'
@@ -57,30 +56,22 @@ function MillenniumFalcon() {
     const { scene } = useGLTF(MODEL_PATH)
     const parked = useRef<THREE.Group>(null)
     const ship = useRef<THREE.Group>(null)
-    const [nearby, setNearby] = useState(false)
 
-    const isMobile = useUIStore((s) => s.isMobile)
     const step = useStoryStore((s) => s.step)
     const finalePlaying = useStoryStore((s) => s.finalePlaying)
 
-    const canGiveDisc = nearby && step === 'board_falcon' && !finalePlaying
+    const { prompt, sensorProps } = useInteractable({
+        id: INTERACT_ID,
+        promptDesktop: 'Press E to hand over the data disc',
+        promptMobile: 'Hand over the data disc',
+        buttonLabel: 'Give disc',
+        enabled: step === 'board_falcon' && !finalePlaying,
+        onInteract: giveDisc,
+    })
 
     useEffect(() => {
         configureShadows({ scene })
     }, [scene])
-
-    useEffect(() => {
-        if (!canGiveDisc) return
-
-        useUIStore.getState().setActiveInteract({
-            id: INTERACT_ID,
-            labelDesktop: 'Press E to hand over the data disc',
-            labelMobile: 'Give disc',
-            action: giveDisc,
-        })
-
-        return () => useUIStore.getState().clearActiveInteract(INTERACT_ID)
-    }, [canGiveDisc])
 
     // Takeoff: lift off, hover, turn, then shoot into the sky (the nose points along +z)
     useEffect(() => {
@@ -128,24 +119,10 @@ function MillenniumFalcon() {
             </group>
 
             <RigidBody type="fixed" colliders={false}>
-                <BallCollider
-                    args={[INTERACT_RADIUS]}
-                    sensor
-                    onIntersectionEnter={(payload) => {
-                        if (isPlayer(payload)) setNearby(true)
-                    }}
-                    onIntersectionExit={(payload) => {
-                        if (isPlayer(payload)) setNearby(false)
-                    }}
-                />
+                <BallCollider args={[INTERACT_RADIUS]} {...sensorProps} />
             </RigidBody>
 
-            {canGiveDisc && (
-                <PoiLabel
-                    text={isMobile ? 'Hand over the data disc' : 'Press E to hand over the data disc'}
-                    position={[0, 3, 0]}
-                />
-            )}
+            {prompt && <PoiLabel text={prompt} position={[0, 3, 0]} />}
         </group>
     )
 }

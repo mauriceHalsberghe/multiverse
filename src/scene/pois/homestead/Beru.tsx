@@ -5,9 +5,9 @@ const POSITION: [number, number, number] = [5, 1.85, -12]
 const ROTATION: [number, number, number] = [0, 3, 0]
 
 function talkToBeru() {
-    const { chapter, step, openDialogue, advanceTo } = useStoryStore.getState()
+    const { step, openDialogue, advanceTo } = useStoryStore.getState()
 
-    if (chapter >= 2) {
+    if (step === 'epilogue') {
         openDialogue({
             speaker: 'Aunt Beru',
             lines: ["There's food on the porch. Whatever you did out there, I'm glad you did it."],

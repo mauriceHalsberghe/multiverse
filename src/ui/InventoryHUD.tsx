@@ -1,15 +1,18 @@
-import { CARGO_IDS, useStoryStore } from "../store/useStoryStore"
+import { CARGO_IDS, isStepAtLeast, useStoryStore } from "../store/useStoryStore"
 import memoryChipImage from "../assets/inventory/memory_chip.webp"
 import dataDiscImage from "../assets/inventory/data_disc.webp"
 import intakeVentImage from "../assets/inventory/intake_vent.webp"
 import cargoCrateImage from "../assets/inventory/cargo_crate.webp"
 
 function InventoryHUD() {
-    const hasChip = useStoryStore((state) => state.hasChip)
-    const hasDisc = useStoryStore((state) => state.hasDisc)
-    const hasVent = useStoryStore((state) => state.hasVent)
+    const step = useStoryStore((state) => state.step)
+    const chipInstalled = useStoryStore((state) => state.chipInstalled)
     const cargoCount = useStoryStore((state) => state.cargoFound.length)
-    const jabbaSettled = useStoryStore((state) => state.jabbaSettled)
+
+    const hasChip = step === 'return_r2' && !chipInstalled
+    const hasDisc = isStepAtLeast(step, 'visit_ben') && step !== 'epilogue'
+    const hasVent = step === 'return_vent'
+    const hasCargo = cargoCount > 0 && !isStepAtLeast(step, 'board_falcon')
 
     const items = [
         { id: 'chip', label: 'Memory Chip', owned: hasChip, image: memoryChipImage },
@@ -18,7 +21,7 @@ function InventoryHUD() {
         {
             id: 'cargo',
             label: `Cargo ${cargoCount}/${CARGO_IDS.length}`,
-            owned: cargoCount > 0 && !jabbaSettled,
+            owned: hasCargo,
             image: cargoCrateImage,
         },
     ].filter((item) => item.owned)

@@ -2,53 +2,33 @@ import { create } from 'zustand'
 import { useGameStore } from './useGameStore'
 import { useTransitionStore } from './useTransitionStore'
 
-export type ActiveInteract = {
+export type Interactable = {
     id: string
-    labelDesktop: string
-    labelMobile: string
+    label: string
     action: () => void
 }
 
 type UIStore = {
     isMobile: boolean
-    isGraffitiNearby: boolean
-    isWattoNearby: boolean
-    isJawaNearby: boolean
-    graffitiSprayRequestCount: number
     setIsMobile: (isMobile: boolean) => void
-    setIsGraffitiNearby: (isNearby: boolean) => void
-    setIsWattoNearby: (isNearby: boolean) => void
-    setIsJawaNearby: (isNearby: boolean) => void
-    requestGraffitiSpray: () => void
     requestWattosChanceCubes: () => void
     requestJawasJunkMerge: () => void
 
-    activeInteract: ActiveInteract | null
-    setActiveInteract: (interact: ActiveInteract) => void
-    clearActiveInteract: (id: string) => void
+    // Everything the player can interact with right now, the last one entered is the active one.
+    // Filled by useInteractable
+    interactables: Interactable[]
+    setInteractable: (interactable: Interactable) => void
+    removeInteractable: (id: string) => void
 }
 
-export const useUIStore = create<UIStore>((set, get) => ({
+export const selectActiveInteract = (state: UIStore) => state.interactables.at(-1)
+
+export const useUIStore = create<UIStore>((set) => ({
     isMobile: false,
 
-    isGraffitiNearby: false,
-    isWattoNearby: false,
-    isJawaNearby: false,
-
-    graffitiSprayRequestCount: 0,
-
     setIsMobile: (isMobile) => set({ isMobile }),
-    setIsGraffitiNearby: (isNearby) => set({ isGraffitiNearby: isNearby }),
-    setIsWattoNearby: (isNearby) => set({ isWattoNearby: isNearby }),
-    setIsJawaNearby: (isNearby) => set({ isJawaNearby: isNearby }),
-
-    requestGraffitiSpray: () => set((state) => ({
-        graffitiSprayRequestCount: state.graffitiSprayRequestCount + 1,
-    })),
 
     requestWattosChanceCubes: () => {
-        if (!get().isWattoNearby) return
-
         if (useGameStore.getState().gameMode !== 'explore') return
 
         useTransitionStore.getState().play(() => {
@@ -57,8 +37,6 @@ export const useUIStore = create<UIStore>((set, get) => ({
     },
 
     requestJawasJunkMerge: () => {
-        if (!get().isJawaNearby) return
-
         if (useGameStore.getState().gameMode !== 'explore') return
 
         useTransitionStore.getState().play(() => {
@@ -66,10 +44,16 @@ export const useUIStore = create<UIStore>((set, get) => ({
         })
     },
 
-    activeInteract: null,
-    setActiveInteract: (interact) => set({ activeInteract: interact }),
+    interactables: [],
 
-    clearActiveInteract: (id) => set((state) => (
-        state.activeInteract?.id === id ? { activeInteract: null } : state
-    )),
+    // Updates in place when the id is already in the list, so it doesn't become active again
+    setInteractable: (interactable) => set(({ interactables }) => ({
+        interactables: interactables.some(({ id }) => id === interactable.id)
+            ? interactables.map((item) => item.id === interactable.id ? interactable : item)
+            : [...interactables, interactable],
+    })),
+
+    removeInteractable: (id) => set(({ interactables }) => ({
+        interactables: interactables.filter((item) => item.id !== id),
+    })),
 }))

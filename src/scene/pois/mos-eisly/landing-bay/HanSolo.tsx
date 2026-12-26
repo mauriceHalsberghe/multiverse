@@ -7,7 +7,7 @@ const ROTATION: [number, number, number] = [0, 0.5, 0]
 const AUDIO_PATH = '/audio/han_solo/'
 
 function talkToHan() {
-    const { step, hasVent, openDialogue, meetHan, deliverVent } =useStoryStore.getState()
+    const { step, openDialogue, meetHan, deliverVent } = useStoryStore.getState()
 
     if (!isStepAtLeast(step, 'find_han')) {
         openDialogue({
@@ -43,7 +43,7 @@ function talkToHan() {
         return
     }
 
-    if (step === 'return_vent' && hasVent) {
+    if (step === 'return_vent') {
         openDialogue({
             speaker: 'Han Solo',
             lines: [

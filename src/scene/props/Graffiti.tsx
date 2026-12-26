@@ -1,12 +1,11 @@
 import { PositionalAudio, useTexture } from '@react-three/drei'
-import { Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import { Suspense, useRef, useState } from 'react';
 import { DoubleSide, SRGBColorSpace } from 'three'
-import { isPlayer } from '../../utils/isPlayer';
 import { BallCollider } from '@react-three/rapier';
 import PoiLabel from '../pois/PoiLabel';
 import * as THREE from 'three';
 import GraffitiAudioUrl from '../../audio/spray_paint.mp3';
-import { useUIStore } from '../../store/useUIStore';
+import { useInteractable } from '../../utils/useInteractable';
 
 type GraffitiProps = {
     position: [number, number, number]
@@ -39,36 +38,22 @@ function GraffitiImage({ image, position, rotateY, scale }: GraffitiImageProps) 
 }
 
 function Graffiti({position, scale, colliderPosition = position, colliderScale = 15, rotateY = 0, image}: GraffitiProps) {
-    const isMobile = useUIStore((state) => state.isMobile)
-    const setIsGraffitiNearby = useUIStore((state) => state.setIsGraffitiNearby)
-    const [isGraffitiNearby, setIsGraffitiNearbyLocal] = useState(false);
     const [showGraffiti, setShowGraffiti] = useState(false);
     const sound = useRef<THREE.PositionalAudio>(null)
-    const interactId = `graffiti-${position.join(',')}`
 
-    const sprayGraffiti = useCallback(() => {
-        if (!isGraffitiNearby || showGraffiti) return
-        setShowGraffiti(true)
-        setIsGraffitiNearbyLocal(false)
-        setIsGraffitiNearby(false)
-        useUIStore.getState().clearActiveInteract(interactId)
-        if (sound.current && !sound.current.isPlaying) {
-            sound.current.play()
-        }
-    }, [isGraffitiNearby, setIsGraffitiNearby, showGraffiti, interactId])
-
-    const sprayRef = useRef(sprayGraffiti)
-    useEffect(() => {
-        sprayRef.current = sprayGraffiti
-    }, [sprayGraffiti])
-
-    useEffect(() => {
-        return () => {
-            setIsGraffitiNearby(false)
-            useUIStore.getState().clearActiveInteract(interactId)
-        }
-    }, [setIsGraffitiNearby, interactId])
-
+    const { prompt, sensorProps } = useInteractable({
+        id: `graffiti-${image}-${position.join(',')}`,
+        promptDesktop: 'Press E to spray graffiti',
+        promptMobile: 'Press Spray to spray graffiti',
+        buttonLabel: 'Spray',
+        enabled: !showGraffiti,
+        onInteract: () => {
+            setShowGraffiti(true)
+            if (sound.current && !sound.current.isPlaying) {
+                sound.current.play()
+            }
+        },
+    })
 
     return (
         <group >
@@ -76,26 +61,7 @@ function Graffiti({position, scale, colliderPosition = position, colliderScale =
             <BallCollider
                 args={[colliderScale]} 
                 position={colliderPosition} 
-                sensor 
-                onIntersectionEnter={(payload) => {
-                    if (isPlayer(payload) && !showGraffiti) {
-                        setIsGraffitiNearbyLocal(true)
-                        setIsGraffitiNearby(true)
-                        useUIStore.getState().setActiveInteract({
-                            id: interactId,
-                            labelDesktop: 'Press E to spray graffiti',
-                            labelMobile: 'Spray',
-                            action: () => sprayRef.current(),
-                        })
-                    }
-                }}
-                onIntersectionExit={(payload) => {
-                    if (isPlayer(payload)) {
-                        setIsGraffitiNearbyLocal(false)
-                        setIsGraffitiNearby(false)
-                        useUIStore.getState().clearActiveInteract(interactId)
-                    }
-                }}
+                {...sensorProps}
             />
 
             <PositionalAudio
@@ -106,9 +72,7 @@ function Graffiti({position, scale, colliderPosition = position, colliderScale =
                 autoplay={false}
             />
 
-            {isGraffitiNearby && !showGraffiti &&
-                <PoiLabel text={isMobile ? 'Press Spray to spray graffiti' : 'Press E to spray graffiti'} position={position} />
-            }
+            {prompt && <PoiLabel text={prompt} position={position} />}
 
             {showGraffiti &&
                 <Suspense fallback={null}>

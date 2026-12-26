@@ -42,15 +42,9 @@ export type ItemToast = {
 }
 
 type StoryState = {
-    chapter: number
     step: StoryStep
-
-    hasChip: boolean
     chipInstalled: boolean
-    hasDisc: boolean
-    hasVent: boolean
     cargoFound: CargoId[]
-    jabbaSettled: boolean
     hasSpeederBoost: boolean
 
     activeDialogue: ActiveDialogue | null
@@ -92,14 +86,9 @@ export type StoryStore = StoryState & StoryActions
 const STORY_VERSION = 2
 
 const initialState: StoryState = {
-    chapter: 1,
     step: 'talk_beru',
-    hasChip: false,
     chipInstalled: false,
-    hasDisc: false,
-    hasVent: false,
     cargoFound: [],
-    jabbaSettled: false,
     hasSpeederBoost: false,
     activeDialogue: null,
     dialogueLine: 0,
@@ -120,10 +109,8 @@ export const isStepAtLeast = (current: StoryStep, step: StoryStep) =>
     STEP_ORDER.indexOf(current) >= STEP_ORDER.indexOf(step)
 
 export const getObjectiveText = (
-    state: Pick<StoryState, 'chapter' | 'step'> & Partial<Pick<StoryState, 'cargoFound'>>,
+    state: Pick<StoryState, 'step'> & Partial<Pick<StoryState, 'cargoFound'>>,
 ): string => {
-    if (state.chapter >= 2) return 'Story complete. Explore Tatooine or head back to the Homestead'
-
     switch (state.step) {
         case 'talk_beru': return 'I. Talk to Aunt Beru at the Homestead'
         case 'find_r2': return 'II. Find the runaway droid'
@@ -150,19 +137,18 @@ export const useStoryStore = create<StoryStore>()(
 
             grantChip: () => {
                 if (get().step !== 'get_chip') return
-                set({ hasChip: true, step: 'return_r2', itemToast: { title: 'Memory Chip acquired', image: memoryChipImage } })
+                set({ step: 'return_r2', itemToast: { title: 'Memory Chip acquired', image: memoryChipImage } })
             },
 
             installChip: () => {
-                const { hasChip, chipInstalled } = get()
-                if (!hasChip || chipInstalled) return
-                set({ hasChip: false, chipInstalled: true })
+                if (get().step !== 'return_r2') return
+                set({ chipInstalled: true })
             },
 
             ejectDisc: () => {
-                const { chipInstalled, hasDisc } = get()
-                if (!chipInstalled || hasDisc) return
-                set({ hasDisc: true, step: 'visit_ben', itemToast: { title: 'Data Disc acquired', image: dataDiscImage } })
+                const { step, chipInstalled } = get()
+                if (step !== 'return_r2' || !chipInstalled) return
+                set({ step: 'visit_ben', itemToast: { title: 'Data Disc acquired', image: dataDiscImage } })
             },
 
             meetHan: () => {
@@ -171,19 +157,13 @@ export const useStoryStore = create<StoryStore>()(
             },
 
             grantVent: () => {
-                const { step, hasVent } = get()
-                if (step !== 'get_vent' || hasVent) return
-                set({
-                    hasVent: true,
-                    step: 'return_vent',
-                    itemToast: { title: 'Intake Vent acquired', image: intakeVentImage },
-                })
+                if (get().step !== 'get_vent') return
+                set({ step: 'return_vent', itemToast: { title: 'Intake Vent acquired', image: intakeVentImage } })
             },
 
             deliverVent: () => {
-                const { step, hasVent } = get()
-                if (step !== 'return_vent' || !hasVent) return
-                set({ hasVent: false, step: 'visit_jabba' })
+                if (get().step !== 'return_vent') return
+                set({ step: 'visit_jabba' })
             },
 
             collectCargo: (id) => {
@@ -208,22 +188,21 @@ export const useStoryStore = create<StoryStore>()(
             },
 
             settleJabba: () => {
-                const { step, jabbaSettled } = get()
-                if (step !== 'return_cargo' || jabbaSettled) return
-                set({ jabbaSettled: true, step: 'board_falcon' })
+                if (get().step !== 'return_cargo') return
+                set({ step: 'board_falcon' })
             },
 
             // Starts the finale. The disc only leaves the inventory in completeChapter1,
             // so a reload during the finale doesn't lose it (finalePlaying isn't saved).
             handOverDisc: () => {
-                const { step, hasDisc, finalePlaying } = get()
-                if (step !== 'board_falcon' || !hasDisc || finalePlaying) return
+                const { step, finalePlaying } = get()
+                if (step !== 'board_falcon' || finalePlaying) return
                 set({ finalePlaying: true })
             },
 
             completeChapter1: () => {
                 if (get().step !== 'board_falcon') return
-                set({ hasDisc: false, chapter: 2, step: 'epilogue', finalePlaying: false, showStoryComplete: true })
+                set({ step: 'epilogue', finalePlaying: false, showStoryComplete: true })
             },
 
             unlockSpeederBoost: () => set({ hasSpeederBoost: true }),
@@ -268,14 +247,9 @@ export const useStoryStore = create<StoryStore>()(
                 return { ...initialState, ...keep }
             },
             partialize: (state) => ({
-                chapter: state.chapter,
                 step: state.step,
-                hasChip: state.hasChip,
                 chipInstalled: state.chipInstalled,
-                hasDisc: state.hasDisc,
-                hasVent: state.hasVent,
                 cargoFound: state.cargoFound,
-                jabbaSettled: state.jabbaSettled,
                 hasSpeederBoost: state.hasSpeederBoost,
             }),
         }
