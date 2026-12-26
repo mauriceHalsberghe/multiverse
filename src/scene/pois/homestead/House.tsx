@@ -1,7 +1,7 @@
 import { useGLTF } from '@react-three/drei'
 import { CuboidCollider, CylinderCollider, RigidBody,  } from '@react-three/rapier'
 import * as THREE from 'three'
-import graffitiImage from '../../../assets/graffiti/graffiti_4.png'
+import graffitiImage from '../../../assets/graffiti/graffiti_4.webp'
 import Graffiti from '../../props/Graffiti'
 import { configureShadows } from '../../../utils/configureShadows'
 import { useEffect } from 'react'

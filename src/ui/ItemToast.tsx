@@ -1,7 +1,6 @@
 import { useEffect } from "react"
 import { useStoryStore } from "../store/useStoryStore"
 
-// Slide in (0.4s) + on screen (5s) + slide out (0.4s), matches .item-toast in story.css
 const TOAST_DURATION_MS = 5800
 
 function ItemToast() {

@@ -71,6 +71,7 @@
     text-transform: uppercase;
     font-size: 1.25rem;
     cursor: pointer;
+    pointer-events: auto;
 }
 
 .inventory-hud {
@@ -182,6 +183,32 @@
 @media (max-width: 700px) {
     .wattos-chance-cubes ~ .objective-hud h2,
     .jawas-junk-merge ~ .objective-hud h2 {
-        margin: 0 5rem;
+        margin-top: 4rem;
+    }
+
+
+    .inventory-hud {
+        left: 0.5rem;
+        bottom: 0.5rem;
+
+        h2 {
+            display: none;
+        }
+
+    }
+
+    .inventory-hud__item {
+        min-width: auto;
+        span {
+            display: none;
+        }
+
+        img {
+            margin: 0;
+        }
+    }
+
+    .item-toast {
+        top: 7rem;
     }
 }

@@ -3,7 +3,7 @@ import { CuboidCollider, CylinderCollider, RigidBody } from "@react-three/rapier
 import { configureShadows } from "../../../utils/configureShadows"
 import { useEffect } from "react"
 import Graffiti from "../../props/Graffiti"
-import GraffitiImage from '../../../assets/graffiti/graffiti_7.png'
+import GraffitiImage from '../../../assets/graffiti/graffiti_7.webp'
 
 const MODEL_PATH = '/models/mos_espa/house1.glb'
 const POSITION: [number, number, number] = [10, -0.1, 25]

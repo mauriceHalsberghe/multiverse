@@ -2,7 +2,7 @@ import { LANDMARKS } from "../../../utils/landmarks"
 import Graffiti from "../../props/Graffiti"
 import Gate from "./Gate"
 import Palace from "./Palace"
-import graffitiImage from '../../../assets/graffiti/graffiti_6.png'
+import graffitiImage from '../../../assets/graffiti/graffiti_6.webp'
 import BibFortuna from "./BibFortuna"
 
 

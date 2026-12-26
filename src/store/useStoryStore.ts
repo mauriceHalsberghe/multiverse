@@ -136,7 +136,7 @@ export const getObjectiveText = (
         case 'visit_jabba': return "IX. Settle Han's business at Jabba's Palace"
         case 'find_cargo': return `IX. Find Jabba's lost cargo near the Sarlacc Pit (${state.cargoFound?.length ?? 0}/${CARGO_IDS.length})`
         case 'return_cargo': return "IX. Bring the cargo back to Jabba's Palace"
-        case 'board_falcon': return 'X. Give the data disc to Han at the Falcon'
+        case 'board_falcon': return 'X. Give the data disc to Han in the Falcon'
         case 'epilogue': return 'Story complete. Explore Tatooine or head back to the Homestead'
     }
 }

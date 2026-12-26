@@ -1,4 +1,5 @@
 import { useJawasJunkMergeStore } from "../store/useJawasJunkMergeStore"
+import { useIsMobile } from "../utils/useIsMobile"
 import JawasJunkMergeResult from "./JawasJunkMergeResult"
 
 import logo from '../assets/jawas_junk_merge.webp'
@@ -10,6 +11,8 @@ function JawasJunkMergeUI() {
     const score = useJawasJunkMergeStore((state) => state.score)
     const bestScore = useJawasJunkMergeStore((state) => state.bestScore)
     const gameOver = useJawasJunkMergeStore((s) => s.phase === 'gameOver')
+
+    const isMobile = useIsMobile()
 
     const requestClose = useJawasJunkMergeStore((state) => state.requestClose)
     
@@ -26,12 +29,12 @@ function JawasJunkMergeUI() {
 
             <section className="wattos-chance-cubes__stats">
                 <div className="stat">
-                    <span className="stat__label">Current score</span>
+                    <span className="stat__label">{isMobile ? 'Score' : 'Current score'}</span>
                     <span className="stat__value">{score}</span>
                 </div>
 
                 <div className="stat">
-                    <span className="stat__label">Best score</span>
+                    <span className="stat__label">{isMobile ? 'Best' : 'Best score'}</span>
                     <span className="stat__value">{bestScore}</span>
                 </div>
             </section>

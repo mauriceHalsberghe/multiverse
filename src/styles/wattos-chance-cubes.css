@@ -61,6 +61,7 @@
     width: 5rem;
     height: 5rem;
     border: var(--color-brown-dark) 5px solid;
+    z-index: 1000;
 }
 
 .wattos-chance-cubes__header {

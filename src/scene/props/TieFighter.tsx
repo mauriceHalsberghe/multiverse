@@ -5,7 +5,7 @@ import SandPile from './SandPile'
 import { LANDMARKS } from '../../utils/landmarks'
 import { CuboidCollider, RigidBody } from '@react-three/rapier'
 import Graffiti from './Graffiti'
-import GraffitiImage from '../../assets/graffiti/graffiti_3.png'
+import GraffitiImage from '../../assets/graffiti/graffiti_3.webp'
 
 const MODEL_PATH = '/models/tiefighter.glb'
 

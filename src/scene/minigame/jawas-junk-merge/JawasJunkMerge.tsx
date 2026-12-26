@@ -2,20 +2,20 @@ import { useCallback, useEffect, useRef } from "react";
 import * as THREE from 'three'
 import { Html } from "@react-three/drei";
 import Frame from "./environment/Frame";
-import { FRAME_WORLD_POSITION, SPAWN_Y } from "./environment/frameBounds";
+import { CAMERA_DISTANCE, FRAME_WORLD_POSITION, SPAWN_Y } from "./environment/frameBounds";
 import JunkPiece from "./junk-piece/JunkPiece";
 import useJawasJunkMergeInput from "./useJawasJunkMergeInput";
 import { useJawasJunkMergeStore } from "../../../store/useJawasJunkMergeStore";
 import { useGameStore } from "../../../store/useGameStore";
 import useMinigameCamera from "../../camera/useMinigameCamera";
 import JunkPiecePreview from "./junk-piece/JunkPiecePreview";
-import useJawasJunkMergeMouse from "./useJawasJunkMergeMouse";
+import useJawasJunkMergePointer from "./useJawasJunkMergePointer";
 import GameOverLine from "./environment/GameOverLine";
 import DropTube from "./environment/DropTube";
 import Background from "./environment/Background";
 
 const FRAME_CENTER_Y = 8.5
-const CAMERA_VIEW_OFFSET = [0, FRAME_CENTER_Y, 60] as const
+const CAMERA_VIEW_OFFSET = [0, FRAME_CENTER_Y, CAMERA_DISTANCE] as const
 const CAMERA_LOOK_OFFSET = [0, FRAME_CENTER_Y, 0] as const
 
 function MergeScorePopup({ id, points, position }: { id: number; points: number; position: [number, number, number] }) {
@@ -52,7 +52,7 @@ function JawasJunkMerge({ orbitControlsEnabled, debugEnabled }: { orbitControlsE
     const previewVisible = useJawasJunkMergeStore((s) => s.previewVisible)
 
     useJawasJunkMergeInput(gameMode === 'jawas-junk-merge', dropPiece, (direction) => moveDrop(direction))
-    useJawasJunkMergeMouse(gameMode === 'jawas-junk-merge', moveDrop)
+    useJawasJunkMergePointer(gameMode === 'jawas-junk-merge', moveDrop, dropPiece)
 
     const handleClosed = useCallback(() => {
         setClosing(false)

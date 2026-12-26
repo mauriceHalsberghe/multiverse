@@ -3,7 +3,7 @@ import { CuboidCollider, CylinderCollider, RigidBody,  } from '@react-three/rapi
 import * as THREE from 'three'
 import CantinaMusic from './CantinaMusic'
 
-import graffitiImage from '../../../../assets/graffiti/graffiti_1.png'
+import graffitiImage from '../../../../assets/graffiti/graffiti_1.webp'
 import { useFrame } from '@react-three/fiber'
 import { useEffect, useRef } from 'react'
 import { configureShadows } from '../../../../utils/configureShadows'

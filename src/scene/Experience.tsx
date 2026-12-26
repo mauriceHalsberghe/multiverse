@@ -20,6 +20,7 @@ import { useStoryStore } from '../store/useStoryStore'
 import AsciiEasterEgg from './easter-eggs/AsciiEasterEgg'
 import useFollowCamera from './camera/useFollowCamera'
 import JawasJunkMerge from './minigame/jawas-junk-merge/JawasJunkMerge'
+import { CAMERA_DISTANCE, CAMERA_MIN_FOV, FRAME_OUTER_HALF_WIDTH } from './minigame/jawas-junk-merge/environment/frameBounds'
 import JawaCamp from './pois/jawa-camp/JawaCamp'
 import ObiWansHut from './pois/obi-wans-hut/ObiWansHut'
 import JabbasPalace from './pois/jabbas-palace/JabbasPalace'
@@ -29,6 +30,12 @@ import TieFighter from './props/TieFighter'
 type ExperienceProps = {
     orbitControlsEnabled: boolean
     debugEnabled: boolean
+}
+
+// Widens the view on narrow (portrait) screens so the whole frame stays visible
+function getJunkMergeFov(aspect: number) {
+    const fovToFitWidth = 2 * Math.atan(FRAME_OUTER_HALF_WIDTH / CAMERA_DISTANCE / aspect)
+    return Math.max(CAMERA_MIN_FOV, THREE.MathUtils.radToDeg(fovToFitWidth))
 }
 
 function Experience({ orbitControlsEnabled, debugEnabled }: ExperienceProps) {
@@ -48,7 +55,7 @@ function Experience({ orbitControlsEnabled, debugEnabled }: ExperienceProps) {
         const camera = state.camera
         if (!(camera instanceof THREE.PerspectiveCamera)) return
 
-        const fov = gameMode === 'jawas-junk-merge' ? 20 : 50
+        const fov = gameMode === 'jawas-junk-merge' ? getJunkMergeFov(state.size.width / state.size.height) : 50
         if (currentFov.current === fov) return
 
         camera.fov = fov
