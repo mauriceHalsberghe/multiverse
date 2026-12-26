@@ -1,8 +1,6 @@
 import { useEffect } from "react"
-import { useStoryStore } from "../store/useStoryStore"
+import { DEFAULT_VOICE_VOLUME, useStoryStore } from "../store/useStoryStore"
 import { useUIStore } from "../store/useUIStore"
-
-const VOICE_VOLUME = 0.3
 
 function DialogueCard() {
     const dialogue = useStoryStore((state) => state.activeDialogue)
@@ -18,7 +16,8 @@ function DialogueCard() {
         if (!clip) return
 
         const audio = new Audio(clip)
-        audio.volume = VOICE_VOLUME
+        // The browser throws an error outside 0-1
+        audio.volume = Math.min(1, Math.max(0, dialogue?.volume ?? DEFAULT_VOICE_VOLUME))
         audio.play().catch(() => {})
 
         return () => audio.pause()

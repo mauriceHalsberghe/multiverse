@@ -4,7 +4,7 @@ export type Landmark = {
     position: position
     minimapPosition?: position
     label: string
-    type: 'poi' | 'story' | 'vaporizer'
+    type: 'poi' | 'story'
 }
 
 export const LANDMARKS = {

@@ -3,6 +3,7 @@ import { createJSONStorage, persist, type StateStorage } from 'zustand/middlewar
 import memoryChipImage from '../assets/inventory/memory_chip.webp'
 import dataDiscImage from '../assets/inventory/data_disc.webp'
 import intakeVentImage from '../assets/inventory/intake_vent.webp'
+import cargoCrateImage from '../assets/inventory/cargo_crate.webp'
 
 export const STEP_ORDER = [
     'talk_beru',
@@ -25,11 +26,13 @@ export type StoryStep = (typeof STEP_ORDER)[number]
 export const CARGO_IDS = ['crate_1', 'crate_2', 'crate_3'] as const
 export type CargoId = (typeof CARGO_IDS)[number]
 
+export const DEFAULT_VOICE_VOLUME = 0.5
+
 export type ActiveDialogue = {
     speaker: string
     lines: string[]
-    image?: string
     audio?: string | string[]
+    volume?: number
     onClose?: () => void
 }
 
@@ -45,22 +48,16 @@ type StoryState = {
     hasChip: boolean
     chipInstalled: boolean
     hasDisc: boolean
-    metHan: boolean
     hasVent: boolean
-    ventDelivered: boolean
     cargoFound: CargoId[]
     jabbaSettled: boolean
     hasSpeederBoost: boolean
-
-    wattoLosses: number
-    jawaLosses: number
-
-    discoveredVaporizers: string[]
 
     activeDialogue: ActiveDialogue | null
     dialogueLine: number
     itemToast: ItemToast | null
     finalePlaying: boolean
+    showStoryComplete: boolean
 }
 
 type StoryActions = {
@@ -70,33 +67,27 @@ type StoryActions = {
     installChip: () => void
     ejectDisc: () => void
     meetHan: () => void
-    grantVent: (pity?: boolean) => void
+    grantVent: () => void
     deliverVent: () => void
     collectCargo: (id: CargoId) => void
+    loseCargo: () => void
     settleJabba: () => void
     handOverDisc: () => void
     completeChapter1: () => void
 
     unlockSpeederBoost: () => void
-    incrementWattoLosses: () => void
-    incrementJawaLosses: () => void
-
-    discoverVaporizer: (id: string) => void
 
     openDialogue: (dialogue: ActiveDialogue) => void
+    setDialogueVolume: (volume: number) => void
     advanceDialogue: () => void
     closeDialogue: () => void
-    showItemToast: (toast: ItemToast) => void
     clearItemToast: () => void
-    setFinalePlaying: (playing: boolean) => void
+    hideStoryComplete: () => void
 
     resetStory: () => void
 }
 
 export type StoryStore = StoryState & StoryActions
-
-export const WATTO_PITY_LOSSES = 4
-export const JAWA_PITY_LOSSES = 3
 
 const STORY_VERSION = 2
 
@@ -106,19 +97,15 @@ const initialState: StoryState = {
     hasChip: false,
     chipInstalled: false,
     hasDisc: false,
-    metHan: false,
     hasVent: false,
-    ventDelivered: false,
     cargoFound: [],
     jabbaSettled: false,
     hasSpeederBoost: false,
-    wattoLosses: 0,
-    jawaLosses: 0,
-    discoveredVaporizers: [],
     activeDialogue: null,
     dialogueLine: 0,
     itemToast: null,
     finalePlaying: false,
+    showStoryComplete: false,
 }
 
 const expoMode = import.meta.env.VITE_EXPO === 'true'
@@ -149,7 +136,7 @@ export const getObjectiveText = (
         case 'visit_jabba': return "IX. Settle Han's business at Jabba's Palace"
         case 'find_cargo': return `IX. Find Jabba's lost cargo near the Sarlacc Pit (${state.cargoFound?.length ?? 0}/${CARGO_IDS.length})`
         case 'return_cargo': return "IX. Bring the cargo back to Jabba's Palace"
-        case 'board_falcon': return 'X. Return to Han in Mos Eisley'
+        case 'board_falcon': return 'X. Give the data disc to Han at the Falcon'
         case 'epilogue': return 'Story complete. Explore Tatooine or head back to the Homestead'
     }
 }
@@ -179,28 +166,24 @@ export const useStoryStore = create<StoryStore>()(
             },
 
             meetHan: () => {
-                const { step, metHan } = get()
-                if (step !== 'find_han' || metHan) return
-                set({ metHan: true, step: 'get_vent' })
+                if (get().step !== 'find_han') return
+                set({ step: 'get_vent' })
             },
 
-            grantVent: (pity = false) => {
+            grantVent: () => {
                 const { step, hasVent } = get()
                 if (step !== 'get_vent' || hasVent) return
                 set({
                     hasVent: true,
                     step: 'return_vent',
-                    itemToast: {
-                        title: pity ? 'The Jawas took pity on you: Intake Vent acquired' : 'Intake Vent acquired',
-                        image: intakeVentImage,
-                    },
+                    itemToast: { title: 'Intake Vent acquired', image: intakeVentImage },
                 })
             },
 
             deliverVent: () => {
                 const { step, hasVent } = get()
                 if (step !== 'return_vent' || !hasVent) return
-                set({ hasVent: false, ventDelivered: true, step: 'visit_jabba' })
+                set({ hasVent: false, step: 'visit_jabba' })
             },
 
             collectCargo: (id) => {
@@ -212,8 +195,16 @@ export const useStoryStore = create<StoryStore>()(
                 set({
                     cargoFound: next,
                     step: complete ? 'return_cargo' : 'find_cargo',
-                    itemToast: { title: `Jabba's Cargo ${next.length}/${CARGO_IDS.length}` },
+                    itemToast: { title: `Cargo ${next.length}/${CARGO_IDS.length}`, image: cargoCrateImage },
                 })
+            },
+
+            // Puts every crate back at the pit, also when all of them were already collected
+            loseCargo: () => {
+                const { step, cargoFound } = get()
+                if (step !== 'find_cargo' && step !== 'return_cargo') return
+                if (cargoFound.length === 0) return
+                set({ cargoFound: [], step: 'find_cargo' })
             },
 
             settleJabba: () => {
@@ -232,29 +223,14 @@ export const useStoryStore = create<StoryStore>()(
 
             completeChapter1: () => {
                 if (get().step !== 'board_falcon') return
-                set({ hasDisc: false, chapter: 2, step: 'epilogue', finalePlaying: false })
+                set({ hasDisc: false, chapter: 2, step: 'epilogue', finalePlaying: false, showStoryComplete: true })
             },
 
             unlockSpeederBoost: () => set({ hasSpeederBoost: true }),
 
-            incrementWattoLosses: () => {
-                if (get().step !== 'get_chip') return
-                set((s) => ({ wattoLosses: s.wattoLosses + 1 }))
-            },
-
-            incrementJawaLosses: () => {
-                if (get().step !== 'get_vent') return
-                set((s) => ({ jawaLosses: s.jawaLosses + 1 }))
-            },
-
-            discoverVaporizer: (id) =>
-                set((s) =>
-                    s.discoveredVaporizers.includes(id)
-                        ? s
-                        : { discoveredVaporizers: [...s.discoveredVaporizers, id] }
-                ),
-
             openDialogue: (dialogue) => set({ activeDialogue: dialogue, dialogueLine: 0 }),
+            setDialogueVolume: (volume) =>
+                set((s) => (s.activeDialogue ? { activeDialogue: { ...s.activeDialogue, volume } } : s)),
             // Shows the next line, or closes the dialogue after the last one
             advanceDialogue: () => {
                 const { activeDialogue, dialogueLine, closeDialogue } = get()
@@ -271,9 +247,8 @@ export const useStoryStore = create<StoryStore>()(
                 set({ activeDialogue: null })
                 dialogue.onClose?.()
             },
-            showItemToast: (toast) => set({ itemToast: toast }),
             clearItemToast: () => set({ itemToast: null }),
-            setFinalePlaying: (playing) => set({ finalePlaying: playing }),
+            hideStoryComplete: () => set({ showStoryComplete: false }),
 
             resetStory: () => set((s) => ({
                 ...initialState,
@@ -286,10 +261,7 @@ export const useStoryStore = create<StoryStore>()(
             storage: createJSONStorage(() => (expoMode ? noopStorage : localStorage)),
             migrate: (persisted) => {
                 const old = (persisted ?? {}) as Partial<StoryState>
-                const keep = {
-                    hasSpeederBoost: old.hasSpeederBoost ?? false,
-                    discoveredVaporizers: old.discoveredVaporizers ?? [],
-                }
+                const keep = { hasSpeederBoost: old.hasSpeederBoost ?? false }
                 if (old.step && (STEP_ORDER as readonly string[]).includes(old.step)) {
                     return { ...initialState, ...old, ...keep }
                 }
@@ -301,15 +273,10 @@ export const useStoryStore = create<StoryStore>()(
                 hasChip: state.hasChip,
                 chipInstalled: state.chipInstalled,
                 hasDisc: state.hasDisc,
-                metHan: state.metHan,
                 hasVent: state.hasVent,
-                ventDelivered: state.ventDelivered,
                 cargoFound: state.cargoFound,
                 jabbaSettled: state.jabbaSettled,
                 hasSpeederBoost: state.hasSpeederBoost,
-                wattoLosses: state.wattoLosses,
-                jawaLosses: state.jawaLosses,
-                discoveredVaporizers: state.discoveredVaporizers,
             }),
         }
     )

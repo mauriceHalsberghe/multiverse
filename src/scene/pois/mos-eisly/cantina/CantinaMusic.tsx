@@ -21,7 +21,7 @@ export default function CantinaMusic() {
         a.setRefDistance(REF)
         a.setMaxDistance(MAX)
         a.setRolloffFactor(1)
-        a.setVolume(0.5)
+        a.setVolume(0.2)
     }, [])
 
     const startMusic = () => {

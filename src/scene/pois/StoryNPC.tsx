@@ -6,6 +6,7 @@ import { isPlayer } from '../../utils/isPlayer'
 import { configureShadows } from '../../utils/configureShadows'
 import { useUIStore } from '../../store/useUIStore'
 import { useGameStore } from '../../store/useGameStore'
+import { DEFAULT_VOICE_VOLUME, useStoryStore } from '../../store/useStoryStore'
 import PoiLabel from './PoiLabel'
 
 type StoryNPCProps = {
@@ -18,6 +19,7 @@ type StoryNPCProps = {
     colliderRadius?: number
     promptText?: string
     visible?: boolean
+    voiceVolume?: number
     onInteract: () => void
     children?: ReactNode
 }
@@ -32,6 +34,7 @@ function StoryNPC({
     colliderRadius = 15,
     promptText,
     visible = true,
+    voiceVolume = DEFAULT_VOICE_VOLUME,
     onInteract,
     children,
 }: StoryNPCProps) {
@@ -56,11 +59,14 @@ function StoryNPC({
             id: interactId,
             labelDesktop: promptText ?? `Press E to talk to ${name}`,
             labelMobile: 'Talk',
-            action: onInteract,
+            action: () => {
+                onInteract()
+                useStoryStore.getState().setDialogueVolume(voiceVolume)
+            },
         })
 
         return () => useUIStore.getState().clearActiveInteract(interactId)
-    }, [active, interactId, promptText, name, onInteract])
+    }, [active, interactId, promptText, name, onInteract, voiceVolume])
 
     return (
         <RigidBody

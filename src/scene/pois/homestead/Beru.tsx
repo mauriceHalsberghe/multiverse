@@ -51,6 +51,7 @@ function Beru() {
             rotation={ROTATION}
             scale={0.08}
             colliderRadius={8}
+            voiceVolume={0.5}
             modelPath="/models/humanoid.glb"
             onInteract={talkToBeru}
         />

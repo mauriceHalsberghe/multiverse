@@ -62,8 +62,9 @@ function useVehicleDrive(
             rb.setLinvel(currentVelocity, true)
         }
 
-        // Also hold the speeder still while an NPC dialogue card is open or the player is dead
-        if (gameMode !== 'explore' || playerState === 'dead' || useStoryStore.getState().activeDialogue) {
+        // Also hold the speeder still while an NPC dialogue card is open, the player is dead or the finale plays
+        const { activeDialogue, finalePlaying } = useStoryStore.getState()
+        if (gameMode !== 'explore' || playerState === 'dead' || activeDialogue || finalePlaying) {
             const v = rb.linvel()
             rb.setLinvel({ x: 0, y: v.y, z: 0 }, true)
             rb.setAngvel({ x: 0, y: 0, z: 0 }, true)

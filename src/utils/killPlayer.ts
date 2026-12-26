@@ -6,7 +6,8 @@ const scream = new Audio('/audio/wilhelm_scream.mp3')
 scream.preload = 'auto'
 scream.volume = SCREAM_VOLUME
 
-export function killPlayer() {
+// onRespawn runs while the screen is black
+export function killPlayer(onRespawn?: () => void) {
     const { gameMode, playerState, setPlayerState } = useGameStore.getState()
     if (gameMode !== 'explore' || playerState !== 'alive') return
     if (useTransitionStore.getState().active) return
@@ -14,5 +15,8 @@ export function killPlayer() {
     setPlayerState('dead')
     scream.currentTime = 0
     scream.play().catch(() => {})
-    useTransitionStore.getState().play(() => setPlayerState('respawning'))
+    useTransitionStore.getState().play(() => {
+        setPlayerState('respawning')
+        onRespawn?.()
+    })
 }

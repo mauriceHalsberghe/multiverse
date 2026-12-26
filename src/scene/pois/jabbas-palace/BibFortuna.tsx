@@ -7,6 +7,8 @@ const ROTATION: [number, number, number] = [0, 3, 0]
 const SPEAKER = 'Bib Fortuna'
 const AUDIO_PATH = '/audio/bib_fortuna/'
 const JABBA_LAUGH = '/audio/jabba/jabba_laugh.mp3'
+// Same volume as the dialogue voices
+const JABBA_LAUGH_VOLUME = 0.3
 
 // Bib speaks Huttese, the dialogue lines are a loose English translation
 const VOICE = {
@@ -22,15 +24,12 @@ const VOICE = {
     koneka: `${AUDIO_PATH}bib_koneka.mp3`,
 }
 
-function playJabbaLaugh() {
-    const { openDialogue, settleJabba } = useStoryStore.getState()
+function finishJabbaQuest() {
+    const laugh = new Audio(JABBA_LAUGH)
+    laugh.volume = JABBA_LAUGH_VOLUME
+    laugh.play().catch(() => {})
 
-    openDialogue({
-        speaker: 'Jabba the Hutt',
-        lines: ['*A deep laugh rumbles behind the gate*'],
-        audio: JABBA_LAUGH,
-        onClose: settleJabba,
-    })
+    useStoryStore.getState().settleJabba()
 }
 
 function talkToBib() {
@@ -82,7 +81,7 @@ function talkToBib() {
                 'The hunters are called off. For now.',
             ],
             audio: [VOICE.lopezula, VOICE.chubadunaga, VOICE.amatumi],
-            onClose: playJabbaLaugh,
+            onClose: finishJabbaQuest,
         })
         return
     }
@@ -103,6 +102,7 @@ function BibFortuna() {
             rotation={ROTATION}
             scale={0.08}
             colliderRadius={8}
+            voiceVolume={0.7}
             modelPath="/models/humanoid.glb"
             onInteract={talkToBib}
         />

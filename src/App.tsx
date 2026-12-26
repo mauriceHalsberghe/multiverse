@@ -20,6 +20,7 @@ import InventoryHUD from './ui/InventoryHUD'
 import ItemToast from './ui/ItemToast'
 import Minimap from './ui/Minimap'
 import DialogueCard from './ui/DialogueCard'
+import { useStoryStore } from './store/useStoryStore'
 import ObjectiveHUD from './ui/ObjectiveHUD'
 
 function ReadySignal({ onReady }: { onReady: () => void }) {
@@ -60,7 +61,8 @@ function App() {
     const gameMode = useGameStore((state) => state.gameMode)
     const closing = useWattosChanceCubesStore((state) => state.closing)
     const jawasClosing = useJawasJunkMergeStore((state) => state.closing)
-    const showObjective = gameMode === 'explore'
+    const finalePlaying = useStoryStore((state) => state.finalePlaying)
+    const showObjective = (gameMode === 'explore' && !finalePlaying)
         || (gameMode === 'wattos-chance-cubes' && !closing)
         || (gameMode === 'jawas-junk-merge' && !jawasClosing)
     const orbitTarget: [number, number, number] = gameMode === 'jawas-junk-merge'
@@ -123,7 +125,7 @@ function App() {
             {started && showObjective &&
                 <ObjectiveHUD />
             }
-            {started && (gameMode === 'explore' || (gameMode === 'jawas-junk-merge' && !jawasClosing)) &&
+            {started && !finalePlaying && (gameMode === 'explore' || (gameMode === 'jawas-junk-merge' && !jawasClosing)) &&
                 <InventoryHUD />
             }
 
@@ -131,7 +133,7 @@ function App() {
                 <ItemToast />
             }
 
-            {started && gameMode === 'explore' && !isMobile &&
+            {started && gameMode === 'explore' && !finalePlaying && !isMobile &&
                 <Minimap />
             }
             {started && gameMode === 'explore' &&

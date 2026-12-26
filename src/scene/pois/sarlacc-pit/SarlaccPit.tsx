@@ -22,7 +22,9 @@ function SarlaccPit() {
 
         <PoiLabel text="Sarlacc Pit" position={[0, 55, 0]} />
 
-        <CargoCrate position={[-80, 25, 0]} scale={5} />
+        <CargoCrate id="crate_1" position={[30, 25, -55]} rotation={[0, 3, 0]} scale={5} />
+        <CargoCrate id="crate_2" position={[40, 25, 50]} rotation={[0, 1, 0]} scale={5} />
+        <CargoCrate id="crate_3" position={[-55, 25, 10]} rotation={[0, 2, 0]} scale={5} />
     </RigidBody>
   );
 }

@@ -6,6 +6,7 @@ import { BallCollider, RigidBody } from '@react-three/rapier'
 import { configureShadows } from '../../../utils/configureShadows';
 import { isPlayer } from '../../../utils/isPlayer';
 import { killPlayer } from '../../../utils/killPlayer';
+import { useStoryStore } from '../../../store/useStoryStore';
 
 const MODEL_PATH = '/models/sarlacc.glb'
 const SCREAM_SOUND = '/audio/sarlacc/sarlacc_scream.mp3'
@@ -57,7 +58,10 @@ function Monster({ position }: { position?: [number, number, number] }) {
         playSound(eatSound.current)
         playAttack()
         window.clearTimeout(killTimer.current)
-        killTimer.current = window.setTimeout(killPlayer, KILL_DELAY_MS)
+        killTimer.current = window.setTimeout(
+            () => killPlayer(useStoryStore.getState().loseCargo),
+            KILL_DELAY_MS
+        )
     }
 
     const stopTouching = () => {

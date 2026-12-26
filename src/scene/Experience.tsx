@@ -16,6 +16,7 @@ import Effects from './Effects'
 import MosEspa from './pois/mos-espa/MosEspa'
 import WattosChanceCubes from './minigame/wattos-chance-cubes/WattosChanceCubes'
 import { useGameStore } from '../store/useGameStore'
+import { useStoryStore } from '../store/useStoryStore'
 import AsciiEasterEgg from './easter-eggs/AsciiEasterEgg'
 import useFollowCamera from './camera/useFollowCamera'
 import JawasJunkMerge from './minigame/jawas-junk-merge/JawasJunkMerge'
@@ -38,7 +39,10 @@ function Experience({ orbitControlsEnabled, debugEnabled }: ExperienceProps) {
     const gameMode = useGameStore((state) => state.gameMode)
     const currentFov = useRef<number | null>(null)
 
-    useFollowCamera(!orbitControlsEnabled && gameMode === 'explore', playerBody)
+    // The Falcon controls the camera during the finale
+    const finalePlaying = useStoryStore((state) => state.finalePlaying)
+
+    useFollowCamera(!orbitControlsEnabled && gameMode === 'explore' && !finalePlaying, playerBody)
 
     useFrame((state) => {
         const camera = state.camera
