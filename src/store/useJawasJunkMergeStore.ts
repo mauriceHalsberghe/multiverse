@@ -1,12 +1,15 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { useTransitionStore } from './useTransitionStore'
+import { useStoryStore } from './useStoryStore'
 import { migrateStorageKey } from '../utils/migrateStorageKey'
 import { PIECE_LEVELS, randomDropLevel, type JunkPieceLevel } from '../scene/minigame/jawas-junk-merge/junk-piece/pieceLevels'
 import type { MergeRequest } from '../scene/minigame/jawas-junk-merge/junk-piece/mergeRules'
 import { DROP_DELAY_MS, FRAME_CEILING_Y, FRAME_FLOOR_Y, FRAME_INNER_HALF_WIDTH, FRAME_WORLD_POSITION, MOVE_STEP, SPAWN_Y } from '../scene/minigame/jawas-junk-merge/environment/frameBounds'
 import { MAX_LEVEL_MERGE_BONUS, pointsForMerge } from '../scene/minigame/jawas-junk-merge/junk-piece/scoring'
 
+
+const INTAKE_VENT_LEVEL = 7
 
 type Position = [number, number, number]
 
@@ -172,6 +175,9 @@ export const useJawasJunkMergeStore = create<JawasJunkMergeStore>()(
                     scorePopups: [...scorePopups, popup],
                     nextScorePopupId: nextScorePopupId + 1,
                 })
+
+                // grantVent only does something while the story step is get_vent
+                if (nextLevel >= INTAKE_VENT_LEVEL) useStoryStore.getState().grantVent()
             },
 
             endGame: () => {

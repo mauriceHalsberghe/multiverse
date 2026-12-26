@@ -106,13 +106,14 @@
 .inventory-hud__item {
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     min-width: 3rem;
     min-height: 3rem;
 
     img {
         height: 2.5rem;
-        width: auto;
+        width: 2.5rem;
+        object-fit: contain;
         margin-right: 1rem;
     }
 }
@@ -179,7 +180,8 @@
 }
 
 @media (max-width: 700px) {
-    .wattos-chance-cubes ~ .objective-hud h2 {
+    .wattos-chance-cubes ~ .objective-hud h2,
+    .jawas-junk-merge ~ .objective-hud h2 {
         margin: 0 5rem;
     }
 }

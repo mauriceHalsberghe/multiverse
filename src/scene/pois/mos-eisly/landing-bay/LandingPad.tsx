@@ -1,16 +1,16 @@
 import { useGLTF } from '@react-three/drei'
-import { RigidBody,  } from '@react-three/rapier'
+import { CylinderCollider, RigidBody,  } from '@react-three/rapier'
 
 import { useEffect } from 'react'
-import { configureShadows } from '../../../utils/configureShadows'
+import { configureShadows } from '../../../../utils/configureShadows'
 
 
-const MODEL_PATH = '/models/falcon.glb'
+const MODEL_PATH = '/models/landing_pad.glb'
 
-const POSITION: [number, number, number] = [4, 9.8, -39]
-const ROTATION: [number, number, number] = [0, 2, 0]
+const POSITION: [number, number, number] = [0, -2.5, 0]
+const ROTATION: [number, number, number] = [0, 0, 0]
 
-function MillenniumFalcon() {
+function LandingPad() {
     const { scene } = useGLTF(MODEL_PATH)
 
     useEffect(() => {
@@ -26,6 +26,8 @@ function MillenniumFalcon() {
             rotation={ROTATION}
             scale={3}
         >
+            <CylinderCollider args={[1, 5.5]} position={[0, 1, -1]} />
+
 
             <primitive object={scene} />
 
@@ -36,4 +38,4 @@ function MillenniumFalcon() {
 
 useGLTF.preload(MODEL_PATH)
 
-export default MillenniumFalcon
+export default LandingPad

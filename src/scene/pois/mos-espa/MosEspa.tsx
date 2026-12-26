@@ -21,7 +21,7 @@ function MosEspa() {
             <WattosShop />
             <House1 /> 
             <House2 position={[68, 0, -35]} />
-            <House3 />
+            <House3 position={[63, -0.2, 10]} rotation={[0, 0.2, 0]} />
             <House4 />
             <Cafe />
 

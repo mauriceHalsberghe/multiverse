@@ -7,6 +7,8 @@ const CAMERA_OFFSET = new THREE.Vector3(0, 20, -35)
 const CAMERA_LOOK_AHEAD = 15
 const CAMERA_LOOK_HEIGHT = 2.5
 const CAMERA_SMOOTHING = 5
+// A bigger jump than this is a respawn: cut to the player instead of flying across the map
+const CAMERA_SNAP_DISTANCE = 100
 const cameraTarget = new THREE.Vector3()
 const cameraLookTarget = new THREE.Vector3()
 const targetPosition = new THREE.Vector3()
@@ -34,7 +36,7 @@ function useFollowCamera(enabled: boolean, body: RefObject<RapierRigidBody>) {
 
         const r = rb.rotation()
         rotation.set(r.x, r.y, r.z, r.w)
-        if (initializeCamera.current) {
+        if (initializeCamera.current || cameraTarget.distanceTo(targetPosition) > CAMERA_SNAP_DISTANCE) {
             cameraTarget.copy(targetPosition)
             cameraRotation.copy(rotation)
             initializeCamera.current = false

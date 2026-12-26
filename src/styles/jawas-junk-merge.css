@@ -61,9 +61,10 @@
 }
 
 .jawas-junk-merge__logo {
-    margin-top: 1.5rem;
-    width: 320px;
-    margin-right: -4rem;
+    /* Leaves room for the objective at the top */
+    margin-top: 5rem;
+    width: 220px;
+    margin-right: -2.75rem;
 }
 
 .jawas-junk-merge__evo {
@@ -130,5 +131,16 @@
         &:nth-of-type(10) { --orbit-angle: 270deg; }
         &:nth-of-type(11) { --orbit-angle: 300deg; }
         &:nth-of-type(12) { --orbit-angle: 330deg; }
+    }
+}
+
+@media (max-width: 700px) {
+    .jawas-junk-merge__close {
+        left: auto;
+        right: 0.75rem;
+        top: 0.75rem;
+        width: 3.5rem;
+        height: 3.5rem;
+        font-size: 2rem;
     }
 }

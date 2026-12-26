@@ -2,6 +2,7 @@ import { create } from 'zustand'
 import { createJSONStorage, persist, type StateStorage } from 'zustand/middleware'
 import memoryChipImage from '../assets/inventory/memory_chip.webp'
 import dataDiscImage from '../assets/inventory/data_disc.webp'
+import intakeVentImage from '../assets/inventory/intake_vent.webp'
 
 export const STEP_ORDER = [
     'talk_beru',
@@ -189,7 +190,10 @@ export const useStoryStore = create<StoryStore>()(
                 set({
                     hasVent: true,
                     step: 'return_vent',
-                    itemToast: { title: pity ? 'The Jawas took pity on you: Intake Vent acquired' : 'Intake Vent acquired' },
+                    itemToast: {
+                        title: pity ? 'The Jawas took pity on you: Intake Vent acquired' : 'Intake Vent acquired',
+                        image: intakeVentImage,
+                    },
                 })
             },
 
@@ -280,8 +284,6 @@ export const useStoryStore = create<StoryStore>()(
             name: 'story',
             version: STORY_VERSION,
             storage: createJSONStorage(() => (expoMode ? noopStorage : localStorage)),
-            // Old saves can hold steps that no longer exist (get_coil, go_relay): restart the story,
-            // but keep the speeder boost and discovered vaporizers.
             migrate: (persisted) => {
                 const old = (persisted ?? {}) as Partial<StoryState>
                 const keep = {

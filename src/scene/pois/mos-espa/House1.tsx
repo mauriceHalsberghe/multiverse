@@ -2,6 +2,8 @@ import { useGLTF } from "@react-three/drei"
 import { CuboidCollider, CylinderCollider, RigidBody } from "@react-three/rapier"
 import { configureShadows } from "../../../utils/configureShadows"
 import { useEffect } from "react"
+import Graffiti from "../../props/Graffiti"
+import GraffitiImage from '../../../assets/graffiti/graffiti_7.png'
 
 const MODEL_PATH = '/models/mos_espa/house1.glb'
 const POSITION: [number, number, number] = [10, -0.1, 25]
@@ -29,6 +31,8 @@ function House1() {
                 <CuboidCollider args={[9, 10, 15]} position={[0, 10, 2]} rotation={[0, 1.25 ,0]}/>
                 <CuboidCollider args={[15, 10, 16]} position={[-26, 10, 10]}/>
                 <CylinderCollider args={[5, 14]} position={[-26, 5, -10]}/>
+
+                <Graffiti image={GraffitiImage} position={[20, 10, -3]} scale={[8,12]} rotateY={Math.PI} colliderPosition={[20,3,-3]}/>
 
                 
             </RigidBody>

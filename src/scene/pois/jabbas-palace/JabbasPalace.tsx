@@ -3,6 +3,7 @@ import Graffiti from "../../props/Graffiti"
 import Gate from "./Gate"
 import Palace from "./Palace"
 import graffitiImage from '../../../assets/graffiti/graffiti_6.png'
+import BibFortuna from "./BibFortuna"
 
 
 const POSITION = LANDMARKS.jabbas_palace.position
@@ -15,6 +16,8 @@ function JabbasPalace() {
             <Gate />
 
             <Graffiti position={[58, 6, 8.75]} rotateY={2.51} image={graffitiImage} scale={[12, 9]}/>
+
+            <BibFortuna />
         </group>
     )
 }

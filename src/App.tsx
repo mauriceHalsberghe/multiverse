@@ -7,6 +7,7 @@ import { useIsMobile } from './utils/useIsMobile'
 import { useGameStore } from './store/useGameStore'
 import Transition from './ui/Transition'
 import { useWattosChanceCubesStore } from './store/useWattosChanceCubesStore'
+import { useJawasJunkMergeStore } from './store/useJawasJunkMergeStore'
 import WattosChanceCubesUI from './ui/WattosChanceCubesUI'
 import { Perf } from 'r3f-perf'
 import DebugUI from './ui/DebugUI'
@@ -58,6 +59,10 @@ function App() {
     const isMobile = useIsMobile();
     const gameMode = useGameStore((state) => state.gameMode)
     const closing = useWattosChanceCubesStore((state) => state.closing)
+    const jawasClosing = useJawasJunkMergeStore((state) => state.closing)
+    const showObjective = gameMode === 'explore'
+        || (gameMode === 'wattos-chance-cubes' && !closing)
+        || (gameMode === 'jawas-junk-merge' && !jawasClosing)
     const orbitTarget: [number, number, number] = gameMode === 'jawas-junk-merge'
         ? [400, 1, 0]
         : gameMode === 'wattos-chance-cubes'
@@ -110,15 +115,15 @@ function App() {
             {gameMode === 'wattos-chance-cubes' && !closing &&
                 <WattosChanceCubesUI />
             }
-            {gameMode === 'jawas-junk-merge' && !closing &&
+            {gameMode === 'jawas-junk-merge' && !jawasClosing &&
                 <JawasJunkMergeUI />
             }
             <Transition />
 
-            {started && (gameMode === 'explore' || (gameMode === 'wattos-chance-cubes' && !closing)) &&
+            {started && showObjective &&
                 <ObjectiveHUD />
             }
-            {started && gameMode === 'explore' &&
+            {started && (gameMode === 'explore' || (gameMode === 'jawas-junk-merge' && !jawasClosing)) &&
                 <InventoryHUD />
             }
 
