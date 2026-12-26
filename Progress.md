@@ -30,11 +30,11 @@
 
 ## Minigame
 
-### Watto's Chance Cube
+### Watto's Chance Cubes
 
 Gamble with Watto, try to guess the color correct as much times possible
 
-### Jawa's Junkyard Suika
+### Jawas Junk Merge
 
 Drop and merge different junk items to earn points
 

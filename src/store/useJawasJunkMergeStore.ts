@@ -1,41 +1,42 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { useTransitionStore } from './useTransitionStore'
-import { PIECE_LEVELS, randomDropLevel, type SuikaPieceLevel } from '../scene/minigame/engine-suika/suika-piece/pieceLevels'
-import type { MergeRequest } from '../scene/minigame/engine-suika/suika-piece/mergeRules'
-import { DROP_DELAY_MS, FRAME_CEILING_Y, FRAME_FLOOR_Y, FRAME_INNER_HALF_WIDTH, FRAME_WORLD_POSITION, MOVE_STEP, SPAWN_Y } from '../scene/minigame/engine-suika/environment/frameBounds'
-import { MAX_LEVEL_MERGE_BONUS, pointsForMerge } from '../scene/minigame/engine-suika/suika-piece/scoring'
+import { migrateStorageKey } from '../utils/migrateStorageKey'
+import { PIECE_LEVELS, randomDropLevel, type JunkPieceLevel } from '../scene/minigame/jawas-junk-merge/junk-piece/pieceLevels'
+import type { MergeRequest } from '../scene/minigame/jawas-junk-merge/junk-piece/mergeRules'
+import { DROP_DELAY_MS, FRAME_CEILING_Y, FRAME_FLOOR_Y, FRAME_INNER_HALF_WIDTH, FRAME_WORLD_POSITION, MOVE_STEP, SPAWN_Y } from '../scene/minigame/jawas-junk-merge/environment/frameBounds'
+import { MAX_LEVEL_MERGE_BONUS, pointsForMerge } from '../scene/minigame/jawas-junk-merge/junk-piece/scoring'
 
 
 type Position = [number, number, number]
 
-export type SuikaPieceData = {
+export type JunkPieceData = {
     id: number
-    level: SuikaPieceLevel
+    level: JunkPieceLevel
     position: Position
     merged?: boolean
 }
 
-export type SuikaScorePopup = {
+export type JawasJunkMergeScorePopup = {
     id: number
     points: number
     position: Position
 }
 
-type SuikaStore = {
+type JawasJunkMergeStore = {
     phase: 'playing' | 'gameOver'
 
-    pieces: SuikaPieceData[]
+    pieces: JunkPieceData[]
     nextPieceId: number
-    scorePopups: SuikaScorePopup[]
+    scorePopups: JawasJunkMergeScorePopup[]
     nextScorePopupId: number
 
     previewVisible: boolean
 
     score: number
     bestScore: number
-    highestLevel: SuikaPieceLevel
-    nextLevel: SuikaPieceLevel
+    highestLevel: JunkPieceLevel
+    nextLevel: JunkPieceLevel
     dropX: number
 
     closing: boolean
@@ -55,12 +56,15 @@ type SuikaStore = {
 
 let previewTimeout: ReturnType<typeof setTimeout> | null = null
 
-function clampDropX(x: number, level: SuikaPieceLevel) {
+function clampDropX(x: number, level: JunkPieceLevel) {
     const limit = FRAME_INNER_HALF_WIDTH - PIECE_LEVELS[level - 1].radius
     return Math.max(-limit, Math.min(limit, x))
 }
 
-export const useSuikaStore = create<SuikaStore>()(
+const STORAGE_KEY = 'jawas-junk-merge'
+migrateStorageKey('engine-suika', STORAGE_KEY)
+
+export const useJawasJunkMergeStore = create<JawasJunkMergeStore>()(
     
     persist(
         
@@ -164,7 +168,7 @@ export const useSuikaStore = create<SuikaStore>()(
                     nextPieceId: nextPieceId + 1,
                     score: newScore,
                     bestScore: Math.max(bestScore, newScore),
-                    highestLevel: Math.max(highestLevel, nextLevel) as SuikaPieceLevel,
+                    highestLevel: Math.max(highestLevel, nextLevel) as JunkPieceLevel,
                     scorePopups: [...scorePopups, popup],
                     nextScorePopupId: nextScorePopupId + 1,
                 })
@@ -201,7 +205,7 @@ export const useSuikaStore = create<SuikaStore>()(
             },
         }),
         {
-            name: 'engine-suika',
+            name: STORAGE_KEY,
             partialize: (state) => ({ bestScore: state.bestScore }),
         }
     )

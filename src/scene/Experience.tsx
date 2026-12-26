@@ -14,11 +14,11 @@ import { useGLTF } from '@react-three/drei'
 import ShrubScatter from './props/ShrubScatter'
 import Effects from './Effects'
 import MosEspa from './pois/mos-espa/MosEspa'
-import WattoChanceCube from './minigame/watto-chance-cube/WattoChanceCube'
+import WattosChanceCubes from './minigame/wattos-chance-cubes/WattosChanceCubes'
 import { useGameStore } from '../store/useGameStore'
 import AsciiEasterEgg from './easter-eggs/AsciiEasterEgg'
 import useFollowCamera from './camera/useFollowCamera'
-import EngineSuika from './minigame/engine-suika/EngineSuika'
+import JawasJunkMerge from './minigame/jawas-junk-merge/JawasJunkMerge'
 import JawaCamp from './pois/jawa-camp/JawaCamp'
 import ObiWansHut from './pois/obi-wans-hut/ObiWansHut'
 import JabbasPalace from './pois/jabbas-palace/JabbasPalace'
@@ -44,7 +44,7 @@ function Experience({ orbitControlsEnabled, debugEnabled }: ExperienceProps) {
         const camera = state.camera
         if (!(camera instanceof THREE.PerspectiveCamera)) return
 
-        const fov = gameMode === 'suika' ? 20 : 50
+        const fov = gameMode === 'jawas-junk-merge' ? 20 : 50
         if (currentFov.current === fov) return
 
         camera.fov = fov
@@ -56,7 +56,7 @@ function Experience({ orbitControlsEnabled, debugEnabled }: ExperienceProps) {
         <Suspense fallback={null}>
             <Physics debug={debugEnabled} timeStep='vary'>
 
-                <group visible={gameMode !== 'dice'}>
+                <group visible={gameMode !== 'wattos-chance-cubes'}>
                     
                     <Desert />
                     
@@ -82,15 +82,15 @@ function Experience({ orbitControlsEnabled, debugEnabled }: ExperienceProps) {
                     <ShrubScatter vehiclePosition={vehiclePosition} ground={groundScene} />
                 </group>
 
-                {gameMode === 'dice' && <WattoChanceCube orbitControlsEnabled={orbitControlsEnabled} />}
+                {gameMode === 'wattos-chance-cubes' && <WattosChanceCubes orbitControlsEnabled={orbitControlsEnabled} />}
 
-                {gameMode === 'suika' && <EngineSuika orbitControlsEnabled={orbitControlsEnabled} debugEnabled={debugEnabled} />}
+                {gameMode === 'jawas-junk-merge' && <JawasJunkMerge orbitControlsEnabled={orbitControlsEnabled} debugEnabled={debugEnabled} />}
                 
             </Physics>
 
             <Lighting
                 target={vehiclePosition}
-                diceMode={gameMode === 'dice'}
+                chanceCubesMode={gameMode === 'wattos-chance-cubes'}
                 debugEnabled={debugEnabled}
             />
 

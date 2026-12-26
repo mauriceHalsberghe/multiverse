@@ -7,7 +7,7 @@ A droid ran away from the farm overnight. The message hidden inside him is why. 
 ## Rules
 
 - The player is never named. NPCs say "kid" or "you" and never talk about "Luke" in third person.
-- No interiors, except the two minigames (Watto's Chance Cube, Jawa's Junkyard). Jabba's Palace is only seen from the gate, and the Falcon stands in an open-air docking bay.
+- No interiors, except the two minigames (Watto's Chance Cubes, Jawas Junk Merge). Jabba's Palace is only seen from the gate, and the Falcon stands in an open-air docking bay.
 - NPCs stand outside their buildings. Press E to talk: a card with 1-2 lines of text.
 - R2 stays where he is found. He does not ride along.
 - Gates are soft: after a few failed attempts, the NPC takes pity and gives the item.
@@ -26,7 +26,7 @@ A droid ran away from the farm overnight. The message hidden inside him is why. 
   - Press E: the droid sparks and can't play anything. His memory chip is cracked.
   - Objective: *Find a new memory chip. Try Watto in Mos Espa.*
 - [ ] **3. Watto, Mos Espa** (item: memory chip)
-  - Play the Chance Cube. Guess 3 colors correctly in a row and he hands over the chip.
+  - Play Watto's Chance Cubes. Guess 3 colors correctly in a row and he hands over the chip.
   - Objective: *Bring the chip back to the droid.*
 - [ ] **4. R2 Unit again** (item: data disc)
   - Install the chip. R2 plays a recording of Leia: "Help me, Obi-Wan Kenobi. You're my only hope." Then he ejects a data disc.
@@ -41,7 +41,7 @@ A droid ran away from the farm overnight. The message hidden inside him is why. 
   - Han stands outside the Cantina while the band plays (Chewie optional beside him). He'll take the disc, no questions asked, but the Falcon's intake vent is broken. He needs a new one, and maybe the Jawas want to trade.
   - Objective: *Get an intake vent from the Jawas.*
 - [ ] **7. Jawa Sandcrawler** (item: intake vent)
-  - Play Junkyard and reach level 7 (Intake vent). The Jawas trade it, and it goes into the inventory.
+  - Play Jawas Junk Merge and reach level 7 (Intake vent). The Jawas trade it, and it goes into the inventory.
   - Bonus: reach level 11 (Complete podracer engine) for a permanent speeder boost.
   - Objective: *Bring the intake vent to Han in Mos Eisley.*
 - [ ] **8. Han again, Mos Eisley**

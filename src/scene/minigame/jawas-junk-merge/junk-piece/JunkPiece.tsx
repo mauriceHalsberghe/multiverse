@@ -1,5 +1,5 @@
 import { BallCollider, RapierCollider, RapierRigidBody, RigidBody } from "@react-three/rapier";
-import { PIECE_LEVELS, type SuikaPieceLevel } from "./pieceLevels";
+import { PIECE_LEVELS, type JunkPieceLevel } from "./pieceLevels";
 import { readMerge, type MergeRequest } from "./mergeRules";
 import { useRef } from "react";
 import * as THREE from 'three'
@@ -7,10 +7,10 @@ import { useFrame } from "@react-three/fiber";
 import { FRAME_CEILING_Y, FRAME_FLOOR_Y, FRAME_INNER_HALF_WIDTH, FRAME_WORLD_POSITION } from "../environment/frameBounds";
 import { usePieceModel } from "./usePieceModel";
 
-type SuikaPieceProps = {
+type JunkPieceProps = {
     id: number;
     position: [number, number, number];
-    level: SuikaPieceLevel;
+    level: JunkPieceLevel;
     merged?: boolean;
     onMerge: (merge: MergeRequest) => void;
     onEscape: (id: number) => void;
@@ -21,7 +21,7 @@ const MAX_GROW_DELTA = 1 / 30
 const MAX_SPEED = 25
 const ESCAPE_MARGIN = 1
 
-function SuikaPiece({ id, position, level, merged = false, onMerge, onEscape }: SuikaPieceProps) {
+function JunkPiece({ id, position, level, merged = false, onMerge, onEscape }: JunkPieceProps) {
 
     const { radius } = PIECE_LEVELS[level - 1]
     const bodyRef = useRef<RapierRigidBody>(null)
@@ -91,4 +91,4 @@ function SuikaPiece({ id, position, level, merged = false, onMerge, onEscape }: 
     )
 }
 
-export default SuikaPiece;
+export default JunkPiece;

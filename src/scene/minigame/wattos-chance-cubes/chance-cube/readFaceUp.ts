@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import type { FaceResult } from '../../../../store/useDiceStore'
+import type { FaceResult } from '../../../../store/useWattosChanceCubesStore'
 
 type Face = FaceResult & { normal: THREE.Vector3 }
 

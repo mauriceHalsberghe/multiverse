@@ -4,15 +4,15 @@ import { useFrame, useThree } from '@react-three/fiber'
 import Sky from './world/Sky'
 import { useQualityStore } from '../store/useQualityStore'
 
-const DICE_SCENE_TARGET = new THREE.Vector3(500, 0, 0)
+const CHANCE_CUBES_SCENE_TARGET = new THREE.Vector3(500, 0, 0)
 
 type LightingProps = {
     target: RefObject<THREE.Vector3>
-    diceMode: boolean
+    chanceCubesMode: boolean
     debugEnabled?: boolean
 }
 
-function Lighting({target, diceMode, debugEnabled = false }: LightingProps) {
+function Lighting({target, chanceCubesMode, debugEnabled = false }: LightingProps) {
 
     const light = useRef<THREE.DirectionalLight>(null!)
     const helper = useRef<THREE.DirectionalLightHelper | null>(null)
@@ -36,7 +36,7 @@ function Lighting({target, diceMode, debugEnabled = false }: LightingProps) {
     }, [debugEnabled, scene])
 
     useFrame(() => {
-        const activeTarget = diceMode ? DICE_SCENE_TARGET : target.current
+        const activeTarget = chanceCubesMode ? CHANCE_CUBES_SCENE_TARGET : target.current
         light.current.position.set(activeTarget.x - 15, activeTarget.y + 50, activeTarget.z - 20)
         light.current.target.position.copy(activeTarget)
         light.current.target.updateMatrixWorld()

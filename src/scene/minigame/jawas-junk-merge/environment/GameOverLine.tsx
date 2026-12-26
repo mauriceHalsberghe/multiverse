@@ -3,7 +3,7 @@
     import { FRAME_INNER_HALF_WIDTH } from './frameBounds'
     import { useEffect, useRef } from 'react'
     import { useFrame } from '@react-three/fiber'
-import { useSuikaStore } from '../../../../store/useSuikaStore'
+import { useJawasJunkMergeStore } from '../../../../store/useJawasJunkMergeStore'
 
     const LINE_Y = 10
     const GAME_OVER_DELAY_MS = 500
@@ -11,8 +11,8 @@ import { useSuikaStore } from '../../../../store/useSuikaStore'
     function GameOverLine() {
         const { world } = useRapier()
 
-        const phase = useSuikaStore((s) => s.phase)
-        const endGame = useSuikaStore((s) => s.endGame)
+        const phase = useJawasJunkMergeStore((s) => s.phase)
+        const endGame = useJawasJunkMergeStore((s) => s.endGame)
 
         const inLine = useRef(new Map<number, { since: number; pieceId: number }>())
 
@@ -37,7 +37,7 @@ import { useSuikaStore } from '../../../../store/useSuikaStore'
                 inLine.current.has(handle)
             ) return
 
-            const isActivePiece = useSuikaStore.getState().pieces.some((piece) => piece.id === userData.pieceId)
+            const isActivePiece = useJawasJunkMergeStore.getState().pieces.some((piece) => piece.id === userData.pieceId)
             if (!isActivePiece) return
 
             inLine.current.set(handle, { since: performance.now(), pieceId: userData.pieceId })
@@ -63,7 +63,7 @@ import { useSuikaStore } from '../../../../store/useSuikaStore'
                     typeof body.userData !== 'object' ||
                     !('pieceId' in body.userData) ||
                     body.userData.pieceId !== pieceId ||
-                    !useSuikaStore.getState().pieces.some((piece) => piece.id === pieceId)
+                    !useJawasJunkMergeStore.getState().pieces.some((piece) => piece.id === pieceId)
                 ) {
                     inLine.current.delete(handle)
                     return

@@ -1,14 +1,14 @@
 import { useEffect, useState } from "react";
-import { useDiceStore } from "../store/useDiceStore";
+import { useWattosChanceCubesStore } from "../store/useWattosChanceCubesStore";
 
 
-function ChanceCubeResult() {
+function WattosChanceCubesResult() {
 
-    const showResult = useDiceStore((s) => s.showResult)
-    const lastWon = useDiceStore((s) => s.lastWon)
-    const lostStreak = useDiceStore((s) => s.lostStreak)
-    const dismissResult = useDiceStore((s) => s.dismissResult)
-    const requestClose = useDiceStore((s) => s.requestClose)
+    const showResult = useWattosChanceCubesStore((s) => s.showResult)
+    const lastWon = useWattosChanceCubesStore((s) => s.lastWon)
+    const lostStreak = useWattosChanceCubesStore((s) => s.lostStreak)
+    const dismissResult = useWattosChanceCubesStore((s) => s.dismissResult)
+    const requestClose = useWattosChanceCubesStore((s) => s.requestClose)
 
     const [mounted, setMounted] = useState(showResult)
 
@@ -35,15 +35,15 @@ function ChanceCubeResult() {
 
     if (lastWon) {
         return (
-            <div className={`dicegame__toast ${closingClass}`} role="status">
+            <div className={`wattos-chance-cubes__toast ${closingClass}`} role="status">
                 <h2>Correct!</h2>
             </div>
         )
     }
 
     return (
-        <div className={`dicegame__backdrop ${closingClass}`}>
-            <div className="dicegame__modal" role="dialog" aria-modal="true">
+        <div className={`wattos-chance-cubes__backdrop ${closingClass}`}>
+            <div className="wattos-chance-cubes__modal" role="dialog" aria-modal="true">
 
                 <h2>You lost!</h2>
 
@@ -52,9 +52,9 @@ function ChanceCubeResult() {
                     <p>Streak: {lostStreak}</p>
                 }
 
-                <div className="dicegame__modal-buttons">
-                    <button className="button dicegame__modal-button" onClick={requestClose}>Exit</button>
-                    <button className="button dicegame__modal-button dicegame__modal-button--primary" onClick={dismissResult} autoFocus>
+                <div className="wattos-chance-cubes__modal-buttons">
+                    <button className="button wattos-chance-cubes__modal-button" onClick={requestClose}>Exit</button>
+                    <button className="button wattos-chance-cubes__modal-button wattos-chance-cubes__modal-button--primary" onClick={dismissResult} autoFocus>
                         Again!
                     </button>
                 </div>
@@ -64,4 +64,4 @@ function ChanceCubeResult() {
     )
 }
 
-export default ChanceCubeResult;
+export default WattosChanceCubesResult;

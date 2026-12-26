@@ -1,6 +1,6 @@
 import { useEffect } from "react"
 
-function useSuikaInput(enabled: boolean, onDrop: () => void, onMove: (amount: number) => void) {
+function useJawasJunkMergeInput(enabled: boolean, onDrop: () => void, onMove: (amount: number) => void) {
     useEffect(() => {
 
         if (!enabled) return
@@ -18,4 +18,4 @@ function useSuikaInput(enabled: boolean, onDrop: () => void, onMove: (amount: nu
     }, [enabled, onDrop, onMove])
 }
 
-export default useSuikaInput
+export default useJawasJunkMergeInput

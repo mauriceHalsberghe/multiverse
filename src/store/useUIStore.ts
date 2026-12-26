@@ -20,8 +20,8 @@ type UIStore = {
     setIsWattoNearby: (isNearby: boolean) => void
     setIsJawaNearby: (isNearby: boolean) => void
     requestGraffitiSpray: () => void
-    requestWattoGamble: () => void
-    requestEngineSuika: () => void
+    requestWattosChanceCubes: () => void
+    requestJawasJunkMerge: () => void
 
     activeInteract: ActiveInteract | null
     setActiveInteract: (interact: ActiveInteract) => void
@@ -46,23 +46,23 @@ export const useUIStore = create<UIStore>((set, get) => ({
         graffitiSprayRequestCount: state.graffitiSprayRequestCount + 1,
     })),
 
-    requestWattoGamble: () => {
+    requestWattosChanceCubes: () => {
         if (!get().isWattoNearby) return
 
         if (useGameStore.getState().gameMode !== 'explore') return
 
         useTransitionStore.getState().play(() => {
-            useGameStore.getState().setGameMode('dice')
+            useGameStore.getState().setGameMode('wattos-chance-cubes')
         })
     },
 
-    requestEngineSuika: () => {
+    requestJawasJunkMerge: () => {
         if (!get().isJawaNearby) return
 
         if (useGameStore.getState().gameMode !== 'explore') return
 
         useTransitionStore.getState().play(() => {
-            useGameStore.getState().setGameMode('suika')
+            useGameStore.getState().setGameMode('jawas-junk-merge')
         })
     },
 

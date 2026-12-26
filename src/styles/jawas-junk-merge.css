@@ -1,4 +1,4 @@
-.suikagame {
+.jawas-junk-merge {
     position: absolute;
     left: 0;
     top: 0;
@@ -13,19 +13,19 @@
     font-family: sans-serif;
 }
 
-.suika-score-popup {
+.jawas-junk-merge-score-popup {
     color: #ffe477;
     font: bold 2rem 'Business', sans-serif;
     text-shadow: 0 2px 4px #000, 0 0 10px #d58118;
-    animation: suika-score-float 900ms ease-out forwards;
+    animation: jawas-junk-merge-score-float 900ms ease-out forwards;
 }
 
-.suika-score-popup--max {
+.jawas-junk-merge-score-popup--max {
     color: #ff9077;
     font-size: 4rem;
 }
 
-@keyframes suika-score-float {
+@keyframes jawas-junk-merge-score-float {
     from {
         opacity: 1;
         transform: translateY(0) scale(0.8);
@@ -37,7 +37,7 @@
     }
 }
 
-.suikagame__close {
+.jawas-junk-merge__close {
     position: absolute;
     left: 2rem;
     top: 2rem;
@@ -51,7 +51,7 @@
     border: var(--color-brown-dark) 5px solid;
 }
 
-.suikagame__header {
+.jawas-junk-merge__header {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -60,13 +60,13 @@
     }
 }
 
-.suikagame__logo {
+.jawas-junk-merge__logo {
     margin-top: 1.5rem;
     width: 320px;
     margin-right: -4rem;
 }
 
-.suikagame__evo {
+.jawas-junk-merge__evo {
     --evo-size: min(500px, 43vw);
 
     position: absolute;
@@ -81,7 +81,7 @@
         width: var(--evo-size);
     }
 
-    .suikagame__evo-tag {
+    .jawas-junk-merge__evo-tag {
         --orbit-radius:     min((var(--evo-size) + 120px) / 3.2, 43vw);
     
         position: absolute;

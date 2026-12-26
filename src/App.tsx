@@ -6,14 +6,14 @@ import JoyStick from './ui/JoyStick'
 import { useIsMobile } from './utils/useIsMobile'
 import { useGameStore } from './store/useGameStore'
 import Transition from './ui/Transition'
-import { useDiceStore } from './store/useDiceStore'
-import ChanceCubeUI from './ui/ChanceCubeUI'
+import { useWattosChanceCubesStore } from './store/useWattosChanceCubesStore'
+import WattosChanceCubesUI from './ui/WattosChanceCubesUI'
 import { Perf } from 'r3f-perf'
 import DebugUI from './ui/DebugUI'
 import Loader from './ui/Loader'
 import StartScreen from './ui/StartScreen'
 import ControlsOverlay from './ui/ControlsOverlay'
-import EngineSuikaUI from './ui/EngineSuikaUI'
+import JawasJunkMergeUI from './ui/JawasJunkMergeUI'
 import { useInteractKey } from './utils/useInteractKey'
 import InventoryHUD from './ui/InventoryHUD'
 import ItemToast from './ui/ItemToast'
@@ -57,10 +57,10 @@ function App() {
     
     const isMobile = useIsMobile();
     const gameMode = useGameStore((state) => state.gameMode)
-    const closing = useDiceStore((state) => state.closing)
-    const orbitTarget: [number, number, number] = gameMode === 'suika'
+    const closing = useWattosChanceCubesStore((state) => state.closing)
+    const orbitTarget: [number, number, number] = gameMode === 'jawas-junk-merge'
         ? [400, 1, 0]
-        : gameMode === 'dice'
+        : gameMode === 'wattos-chance-cubes'
             ? [500, 0, -0.5]
             : [0, 1, 0]
 
@@ -107,15 +107,15 @@ function App() {
             }
 
 
-            {gameMode === 'dice' && !closing &&
-                <ChanceCubeUI />
+            {gameMode === 'wattos-chance-cubes' && !closing &&
+                <WattosChanceCubesUI />
             }
-            {gameMode === 'suika' && !closing &&
-                <EngineSuikaUI />
+            {gameMode === 'jawas-junk-merge' && !closing &&
+                <JawasJunkMergeUI />
             }
             <Transition />
 
-            {started && (gameMode === 'explore' || (gameMode === 'dice' && !closing)) &&
+            {started && (gameMode === 'explore' || (gameMode === 'wattos-chance-cubes' && !closing)) &&
                 <ObjectiveHUD />
             }
             {started && gameMode === 'explore' &&

@@ -1,13 +1,13 @@
 import { useEffect } from "react"
 import { useThree } from "@react-three/fiber"
 import * as THREE from "three"
-import { useSuikaStore } from "../../../store/useSuikaStore"
+import { useJawasJunkMergeStore } from "../../../store/useJawasJunkMergeStore"
 import { FRAME_WORLD_POSITION, MOVE_STEP } from "./environment/frameBounds"
 
 const PLAY_PLANE = new THREE.Plane(new THREE.Vector3(0, 0, 1), -FRAME_WORLD_POSITION[2])
 const MAX_STEPS_PER_EVENT = 200
 
-function useSuikaMouse(enabled: boolean, onMove: (direction: number) => void) {
+function useJawasJunkMergeMouse(enabled: boolean, onMove: (direction: number) => void) {
     const camera = useThree((s) => s.camera)
     const domElement = useThree((s) => s.gl.domElement)
 
@@ -31,13 +31,13 @@ function useSuikaMouse(enabled: boolean, onMove: (direction: number) => void) {
             const targetX = hit.x - FRAME_WORLD_POSITION[0]
 
             for (let i = 0; i < MAX_STEPS_PER_EVENT; i++) {
-                const before = useSuikaStore.getState().dropX
+                const before = useJawasJunkMergeStore.getState().dropX
                 const diff = targetX - before
                 if (Math.abs(diff) < MOVE_STEP / 2) break
 
                 onMove(Math.sign(diff))
 
-                const after = useSuikaStore.getState().dropX
+                const after = useJawasJunkMergeStore.getState().dropX
                 if (after === before) break
                 if (Math.sign(targetX - after) !== Math.sign(diff)) break
             }
@@ -48,4 +48,4 @@ function useSuikaMouse(enabled: boolean, onMove: (direction: number) => void) {
     }, [enabled, camera, domElement, onMove])
 }
 
-export default useSuikaMouse
+export default useJawasJunkMergeMouse

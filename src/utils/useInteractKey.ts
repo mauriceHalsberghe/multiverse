@@ -22,7 +22,7 @@ export function useInteractKey() {
         const onKeyDown = (event: KeyboardEvent) => {
             if (event.code !== 'KeyE' || event.repeat) return
 
-            // Never while a minigame (E drops pieces in the Junkyard) or a transition is running
+            // Never while a minigame (E drops pieces in Jawas Junk Merge) or a transition is running
             const { gameMode, started, controlsOpen } = useGameStore.getState()
             if (gameMode !== 'explore' || !started || controlsOpen) return
             if (useTransitionStore.getState().active) return

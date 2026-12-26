@@ -16,19 +16,19 @@ const ROTATION: [number, number, number] = [0, 2.2, 0]
 
 function interactWithWatto() {
     const { step, openDialogue } = useStoryStore.getState()
-    const { requestWattoGamble } = useUIStore.getState()
+    const { requestWattosChanceCubes } = useUIStore.getState()
 
     if (step === 'get_chip') {
         openDialogue({
             speaker: 'Watto',
             lines: ["A memory chip? Get a score of three in a row on the cube and it's yours."],
             audio: '/audio/watto/watto_get_chip.mp3',
-            onClose: requestWattoGamble,
+            onClose: requestWattosChanceCubes,
         })
         return
     }
 
-    requestWattoGamble()
+    requestWattosChanceCubes()
 }
 
 function Watto() {

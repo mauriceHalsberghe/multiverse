@@ -34,9 +34,9 @@ function JawaInteraction() {
         setIsJawaNearby(true)
         useUIStore.getState().setActiveInteract({
             id: INTERACT_ID,
-            labelDesktop: "Press E to play Jawa's Junkyard",
+            labelDesktop: "Press E to play Jawas Junk Merge",
             labelMobile: 'Play',
-            action: () => useUIStore.getState().requestEngineSuika(),
+            action: () => useUIStore.getState().requestJawasJunkMerge(),
         })
 
         if (sound.current && !sound.current.isPlaying) {
@@ -50,7 +50,7 @@ function JawaInteraction() {
             <>
                 {isJawaNearby && gameMode === 'explore' && (
                     <PoiLabel
-                        text={isMobile ? "Press Play to play Jawa's Junkyard" : "Press E to play Jawa's Junkyard"}
+                        text={isMobile ? "Press Play to play Jawas Junk Merge" : "Press E to play Jawas Junk Merge"}
                         position={[0, 18, 0]}
                     />
                 )}

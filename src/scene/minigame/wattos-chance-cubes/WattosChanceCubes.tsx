@@ -7,39 +7,39 @@ import WattoEasterEgg from "../../easter-eggs/WattoEasterEgg";
 import DiceTray from "./environment/DiceTray";
 import Workbench from "./environment/Workbench";
 import Cogwheels from "../../props/Cogwheels";
-import ChanceCubeLogo from "./environment/ChanceCubeLogo";
-import { useDiceStore } from "../../../store/useDiceStore";
+import WattosChanceCubesLogo from "./environment/WattosChanceCubesLogo";
+import { useWattosChanceCubesStore } from "../../../store/useWattosChanceCubesStore";
 import Credits from "../../props/Credits";
 import useMinigameCamera from "../../camera/useMinigameCamera";
 
 const POSITION: [number, number, number] = [500, 0, 0]
 const CAMERA_VIEW_OFFSET = [0, 20, 14] as const
 
-function WattoChanceCube ({ orbitControlsEnabled }: { orbitControlsEnabled: boolean }) {
+function WattosChanceCubes ({ orbitControlsEnabled }: { orbitControlsEnabled: boolean }) {
     const trayRef = useRef<THREE.Group>(null)
 
-    const closing = useDiceStore((state) => state.closing)
-    const setClosing = useDiceStore((state) => state.setClosing)
+    const closing = useWattosChanceCubesStore((state) => state.closing)
+    const setClosing = useWattosChanceCubesStore((state) => state.setClosing)
     const setGameMode = useGameStore((s) => s.setGameMode)
 
     const gameMode = useGameStore((s) => s.gameMode)
     
     useEffect(() => {
         const onKey = (e: KeyboardEvent) => {
-                if (e.code === "Escape") useDiceStore.getState().requestClose()
+                if (e.code === "Escape") useWattosChanceCubesStore.getState().requestClose()
             }
         window.addEventListener("keydown", onKey)
         return () => window.removeEventListener("keydown", onKey)
     }, [])
     
     const handleClosed = useCallback(() => {
-        useDiceStore.setState({ phase: "idle", showResult: false })
+        useWattosChanceCubesStore.setState({ phase: "idle", showResult: false })
         setClosing(false)
         setGameMode("explore")
     }, [setClosing, setGameMode])
 
     useMinigameCamera(
-        gameMode === 'dice',
+        gameMode === 'wattos-chance-cubes',
         trayRef,
         closing,
         handleClosed,
@@ -54,7 +54,7 @@ function WattoChanceCube ({ orbitControlsEnabled }: { orbitControlsEnabled: bool
             </group>
             <ChanceCube />
             <Workbench />
-            <ChanceCubeLogo />
+            <WattosChanceCubesLogo />
 
             <WattoVoice />
             <WattoEasterEgg />
@@ -65,4 +65,4 @@ function WattoChanceCube ({ orbitControlsEnabled }: { orbitControlsEnabled: bool
     )
 }
 
-export default WattoChanceCube;
+export default WattosChanceCubes;

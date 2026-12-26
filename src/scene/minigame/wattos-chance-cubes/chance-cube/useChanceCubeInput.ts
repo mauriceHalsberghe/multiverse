@@ -1,12 +1,12 @@
 import { useEffect } from 'react'
 import { RapierRigidBody } from '@react-three/rapier'
-import { useDiceStore } from '../../../../store/useDiceStore'
+import { useWattosChanceCubesStore } from '../../../../store/useWattosChanceCubesStore'
 
 export function useChanceCubeInput(bodyRef: React.RefObject<RapierRigidBody | null>) {
     useEffect(() => {
 
         
-        return useDiceStore.subscribe((state, prev) => {
+        return useWattosChanceCubesStore.subscribe((state, prev) => {
             if (state.rollId === prev.rollId) return
 
             bodyRef.current?.applyImpulse(

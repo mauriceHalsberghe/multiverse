@@ -1,6 +1,6 @@
 import { useGLTF } from "@react-three/drei"
 
-export type SuikaPieceLevel = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11
+export type JunkPieceLevel = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11
 
 export const PIECE_LEVELS = [ 
     { radius: 0.5 },
@@ -22,7 +22,7 @@ PIECE_LEVELS.forEach((_, i) => useGLTF.preload(pieceModelPath(i + 1)))
 
 export const MAX_LEVEL = PIECE_LEVELS.length
 
-const DROP_LEVELS: SuikaPieceLevel[] = [1, 1, 1, 2, 2, 2, 3, 3, 4]
+const DROP_LEVELS: JunkPieceLevel[] = [1, 1, 1, 2, 2, 2, 3, 3, 4]
 
 export const randomDropLevel = () =>
     DROP_LEVELS[Math.floor(Math.random() * DROP_LEVELS.length)]

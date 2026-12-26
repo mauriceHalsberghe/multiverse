@@ -5,7 +5,7 @@ import { readFaceUp } from './readFaceUp'
 import { configureShadows } from '../../../../utils/configureShadows'
 import { useChanceCubePhysics } from './useChanceCubePhysics'
 import { useChanceCubeInput } from './useChanceCubeInput'
-import { useDiceStore } from '../../../../store/useDiceStore'
+import { useWattosChanceCubesStore } from '../../../../store/useWattosChanceCubesStore'
 import { playHitSound } from './hitSound'
 
 const MODEL_PATH = '/models/mos_espa/chance_cube.glb'
@@ -36,9 +36,9 @@ function ChanceCube() {
             restitution={0.2}
             onCollisionEnter={playHitSound}
             onSleep={() => {
-                if (useDiceStore.getState().phase !== 'rolling') return
+                if (useWattosChanceCubesStore.getState().phase !== 'rolling') return
                 const face = readFaceUp(scene)
-                useDiceStore.getState().finishRoll(face)
+                useWattosChanceCubesStore.getState().finishRoll(face)
             }}
                     >
             <primitive object={scene} />

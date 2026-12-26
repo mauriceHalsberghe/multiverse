@@ -1,12 +1,12 @@
-import { PIECE_LEVELS, type SuikaPieceLevel } from "./pieceLevels";
+import { PIECE_LEVELS, type JunkPieceLevel } from "./pieceLevels";
 import { usePieceModel } from "./usePieceModel";
 
-type SuikaPiecePreviewProps = {
+type JunkPiecePreviewProps = {
     position: [number, number, number];
-    level: SuikaPieceLevel;
+    level: JunkPieceLevel;
 };
 
-function SuikaPiecePreview({ position, level }: SuikaPiecePreviewProps) {
+function JunkPiecePreview({ position, level }: JunkPiecePreviewProps) {
     const { radius } = PIECE_LEVELS[level - 1]
     const model = usePieceModel(level)
 
@@ -20,4 +20,4 @@ function SuikaPiecePreview({ position, level }: SuikaPiecePreviewProps) {
     )
 }
 
-export default SuikaPiecePreview;
+export default JunkPiecePreview;

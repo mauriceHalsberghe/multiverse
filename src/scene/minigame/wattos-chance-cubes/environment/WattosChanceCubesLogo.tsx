@@ -1,5 +1,5 @@
 import { useTexture } from '@react-three/drei'
-import logo from '../../../../assets/watto_chance_cube.webp'
+import logo from '../../../../assets/wattos_chance_cubes.webp'
 import { SRGBColorSpace } from 'three'
 import { useUIStore } from '../../../../store/useUIStore'
 
@@ -11,7 +11,7 @@ const POSITION_MOBILE: [number, number, number] = [0, 2, -10.5]
 const SCALE : [number, number] = [19, 6]
 const SCALE__MOBILE : [number, number] = [12.5, 4]
 
-function ChanceCubeLogo() {
+function WattosChanceCubesLogo() {
     const isMobile = useUIStore((state) => state.isMobile)
 
     const texture = useTexture(logo, (texture) => {
@@ -26,4 +26,4 @@ function ChanceCubeLogo() {
     )
 }
 
-export default ChanceCubeLogo
+export default WattosChanceCubesLogo

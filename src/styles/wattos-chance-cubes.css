@@ -33,7 +33,7 @@
 }
 
 
-.dicegame {
+.wattos-chance-cubes {
     position: absolute;
     left: 0;
     top: 0;
@@ -49,7 +49,7 @@
     font-family: sans-serif;
 }
 
-.dicegame__close {
+.wattos-chance-cubes__close {
     position: absolute;
     left: 2rem;
     top: 2rem;
@@ -63,13 +63,13 @@
     border: var(--color-brown-dark) 5px solid;
 }
 
-.dicegame__header {
+.wattos-chance-cubes__header {
     h1 {
         display: none;
     }
 }
 
-.dicegame__stats {
+.wattos-chance-cubes__stats {
     position: absolute;
     left: clamp(1rem, -12rem + 20.8vw, 10vw);
     top: 50%;
@@ -100,7 +100,7 @@
     line-height: 4rem;
 }
 
-.dicegame__history {
+.wattos-chance-cubes__history {
     position: absolute;
     right: 10vw;
     top: 50%;
@@ -119,7 +119,7 @@
     box-shadow: var(--shadow-standard);
 }
 
-.dicegame__buttons {
+.wattos-chance-cubes__buttons {
     display: flex;
     gap: 2rem;
     position: absolute;
@@ -141,14 +141,14 @@
     background-color: #3f3fab;
 }
 
-.dicegame__toast {
+.wattos-chance-cubes__toast {
     position: absolute;
     bottom: 50%;
-    animation: dicegame-pop-in 250ms ease;
+    animation: wattos-chance-cubes-pop-in 250ms ease;
     pointer-events: none;
 
     &.is-closing {
-        animation: dicegame-fade-out 200ms ease forwards;
+        animation: wattos-chance-cubes-fade-out 200ms ease forwards;
     }
 
     h2 {
@@ -167,7 +167,7 @@
                 drop-shadow(0 0 8px rgba(255, 193, 57, 0.35));
     }
 }
-.dicegame__backdrop {
+.wattos-chance-cubes__backdrop {
     position: absolute;
     inset: 0;
     z-index: 100;
@@ -177,14 +177,14 @@
 
     background: rgba(0, 0, 0, 0.5);
     backdrop-filter: blur(4px);
-    animation: dicegame-fade-in 200ms ease;
+    animation: wattos-chance-cubes-fade-in 200ms ease;
 
     &.is-closing {
-        animation: dicegame-fade-out 200ms ease forwards;
+        animation: wattos-chance-cubes-fade-out 200ms ease forwards;
     }
 }
 
-.dicegame__modal {
+.wattos-chance-cubes__modal {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -198,7 +198,7 @@
         var(--shadow-standard),
         0 20px 60px rgba(0, 0, 0, 0.5);
     text-align: center;
-    animation: dicegame-pop-in 200ms ease;
+    animation: wattos-chance-cubes-pop-in 200ms ease;
 
     h2 {
         margin: 0;
@@ -220,20 +220,20 @@
     }
 }
 
-.dicegame__modal-buttons {
+.wattos-chance-cubes__modal-buttons {
     display: flex;
     gap: 1.5rem;
     margin-top: 1rem;
 }
 
-.dicegame__modal-button {
+.wattos-chance-cubes__modal-button {
     padding: 0.8rem 2.5rem;
     font-size: 1.8rem;
     background-color: var(--color-brown-dark);
     border: var(--color-brown-darker) 6px solid;
 }
 
-.dicegame__modal-button--primary {
+.wattos-chance-cubes__modal-button--primary {
     background: var(--color-gold);
     border: 2px solid #a55d07;
     color: #783205;
@@ -251,7 +251,7 @@
 
 @media (max-width: 700px) {
 
-    .dicegame__close {
+    .wattos-chance-cubes__close {
         left: auto;
         right: 0.75rem;
         top: 0.75rem;
@@ -260,7 +260,7 @@
         font-size: 2rem;
     }
     
-    .dicegame__history {
+    .wattos-chance-cubes__history {
         right: 0.5rem;
         gap: 0.25rem;
     }
@@ -271,7 +271,7 @@
         border-width: 5px;
     }
 
-    .dicegame__stats {
+    .wattos-chance-cubes__stats {
         left: 50%;
         transform: translateX(-50%);
         top: auto;
@@ -306,7 +306,7 @@
         font-size: 3rem;
     }
 
-    .dicegame__buttons {
+    .wattos-chance-cubes__buttons {
         gap: 1rem;
         bottom: 1rem;
     }
@@ -316,7 +316,7 @@
         width: 10rem;
     }
 
-    .dicegame__modal {
+    .wattos-chance-cubes__modal {
         min-width: 90vw;
         padding: 3rem 0;
 
@@ -329,27 +329,27 @@
         }
     }
 
-    .dicegame__modal-buttons {
+    .wattos-chance-cubes__modal-buttons {
         gap: 0.5rem;
     }
 
-    .dicegame__modal-button {
+    .wattos-chance-cubes__modal-button {
         font-size: 1.5rem;
         padding: 0.5rem 2rem;
     }
 }
 
-@keyframes dicegame-fade-in {
+@keyframes wattos-chance-cubes-fade-in {
     from { opacity: 0; }
     to   { opacity: 1; }
 }
 
-@keyframes dicegame-pop-in {
+@keyframes wattos-chance-cubes-pop-in {
     from { opacity: 0; transform: scale(0.9) }
     to   { opacity: 1; transform: scale(1) }
 }
 
-@keyframes dicegame-fade-out {
+@keyframes wattos-chance-cubes-fade-out {
     from { opacity: 1; }
     to   { opacity: 0; }
 }

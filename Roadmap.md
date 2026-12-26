@@ -16,16 +16,16 @@ Before adding story features, note the existing structure and world coordinates:
 - **Existing Story-Relevant POIs & Props**:
   - `src/scene/pois/homestead/Homestead.tsx` & `House.tsx` (around `[-10, -1.9, 50]`)
   - `src/scene/props/R2Unit.tsx` (at `[-80, 1.75, -100]`, currently plays `Rotate_head` animation + `R2D2.mp3` and shows a `PoiLabel` on sensor enter)
-  - `src/scene/pois/mos-espa/MosEspa.tsx` (`[135, -0.6, -150]`) & `Watto.tsx` (handles `E` key + `isWattoNearby` to launch `'dice'` mode)
-  - `src/scene/pois/jawa-camp/JawaCamp.tsx` (`[-140, 0, 180]`) & `JawaInteraction.tsx` (handles `E` key + `isJawaNearby` to launch `'suika'` mode)
+  - `src/scene/pois/mos-espa/MosEspa.tsx` (`[135, -0.6, -150]`) & `Watto.tsx` (handles `E` key + `isWattoNearby` to launch `'wattos-chance-cubes'` mode)
+  - `src/scene/pois/jawa-camp/JawaCamp.tsx` (`[-140, 0, 180]`) & `JawaInteraction.tsx` (handles `E` key + `isJawaNearby` to launch `'jawas-junk-merge'` mode)
   - `src/scene/pois/cantina/Cantina.tsx` (`[-240, 1, -80]`)
   - `src/scene/pois/sarlacc-pit/SarlaccPit.tsx` (`[162, -5.5, 162]`)
   - `src/scene/props/EscapePod.tsx` (`[-25, -1, -200]`)
 - **Existing Stores & UI**:
-  - `src/store/useGameStore.ts` (`gameMode: 'explore' | 'dice' | 'suika'`, `started`, `controlsOpen`)
+  - `src/store/useGameStore.ts` (`gameMode: 'explore' | 'wattos-chance-cubes' | 'jawas-junk-merge'`, `started`, `controlsOpen`)
   - `src/store/useUIStore.ts` (`isWattoNearby`, `isJawaNearby`, `isGraffitiNearby`, `isMobile`)
-  - `src/store/useDiceStore.ts` (tracks `streak`, `bestStreak`, `lastWon`, `showResult`)
-  - `src/store/useSuikaStore.ts` (tracks `highestLevel`, `phase`, `score`, `bestScore`)
+  - `src/store/useWattosChanceCubesStore.ts` (tracks `streak`, `bestStreak`, `lastWon`, `showResult`)
+  - `src/store/useJawasJunkMergeStore.ts` (tracks `highestLevel`, `phase`, `score`, `bestScore`)
   - `src/ui/JoyStick.tsx` (mobile action buttons)
   - `src/assets/hilt.png` (used by the lightsaber in `src/ui/Loader.tsx`, not part of the story)
   - `public/models/vaporizer.glb` (already present in public models)
@@ -43,7 +43,7 @@ Before adding story features, note the existing structure and world coordinates:
 Build the shared state and UI layer first so every NPC, minigame, and landmark plugs into one consistent system.
 
 ### Step 1.1 — Create `src/store/useStoryStore.ts`
-Create a persisted Zustand store (matching `useDiceStore.ts` / `useSuikaStore.ts` patterns) to track progression:
+Create a persisted Zustand store (matching `useWattosChanceCubesStore.ts` / `useJawasJunkMergeStore.ts` patterns) to track progression:
 
 - **Core state**:
   - `chapter: number` (starts at `1`; set to `2` after the Falcon leaves)
@@ -74,10 +74,10 @@ Create a persisted Zustand store (matching `useDiceStore.ts` / `useSuikaStore.ts
     - `ventDelivered: boolean`
     - `cargoFound: string[]` (ids of the collected crates, max 3)
     - `jabbaSettled: boolean`
-    - `hasSpeederBoost: boolean` (unlocked via Jawa Junkyard level 11 bonus)
+    - `hasSpeederBoost: boolean` (unlocked via Jawas Junk Merge level 11 bonus)
   - **Soft-gate counters** (Rule: *"after a few failed attempts, the NPC takes pity and gives the item"*):
-    - `wattoLosses: number` (incremented on Chance Cube loss; grant `hasChip` at e.g. 3–5 losses if not already owned)
-    - `jawaLosses: number` (incremented on Junkyard game over below level 7; grant `hasVent` at e.g. 2–3 failed runs if not already owned)
+    - `wattoLosses: number` (incremented on Watto's Chance Cubes loss; grant `hasChip` at e.g. 3–5 losses if not already owned)
+    - `jawaLosses: number` (incremented on Jawas Junk Merge game over below level 7; grant `hasVent` at e.g. 2–3 failed runs if not already owned)
   - **Dialogue & notification UI state** (or keep transient UI state in `useUIStore.ts`):
     - `activeDialogue: { speaker: string; lines: string[]; image?: string; onClose?: () => void } | null`
     - `itemToast: { title: string; image?: string } | null`
@@ -91,7 +91,7 @@ Create a persisted Zustand store (matching `useDiceStore.ts` / `useSuikaStore.ts
   - Intake vent only when `step === 'get_vent'` (after Han asked for it).
   - Cargo crates only when `step === 'find_cargo'` (after the talk at Jabba's gate).
   - Loss counters (`wattoLosses`, `jawaLosses`) also only count on those steps.
-  - Otherwise a player who plays the Junkyard first would get the vent before the chip and the objective line would break. Before the step, the minigames are just free play.
+  - Otherwise a player who plays Jawas Junk Merge first would get the vent before the chip and the objective line would break. Before the step, the minigames are just free play.
 - **Each `grant*()` action sets the next `step` itself.** Don't advance the step from a UI button such as "Exit": a player who leaves the minigame some other way would get stuck.
 - **Persistence & expo mode**:
   - Persist with `zustand/middleware` `persist` (name e.g. `'story'`), but **skip persistence (or reset on start) when `VITE_EXPO === 'true'`**, so the next expo visitor doesn't start halfway through Act 2.
@@ -110,7 +110,7 @@ Right now `Watto.tsx`, `JawaInteraction.tsx`, and `Graffiti.tsx` each wire their
 4. Keep `PoiLabel.tsx` showing the `Press E to ...` prompt in 3D space above the active NPC/object.
 5. Migrate the existing `Watto.tsx`, `JawaInteraction.tsx` and `Graffiti.tsx` `keydown` listeners to this system, so a single E press can never fire two actions (e.g. Graffiti + an NPC when colliders overlap).
 6. **E-key conflicts to guard against**:
-   - `useSuikaInput.ts` uses `KeyE` to drop pieces, so the global handler must ignore E unless `gameMode === 'explore'`, and also while `useTransitionStore` is active (otherwise the E press that opens the Junkyard can also count during the transition).
+   - `useJawasJunkMergeInput.ts` uses `KeyE` to drop pieces, so the global handler must ignore E unless `gameMode === 'explore'`, and also while `useTransitionStore` is active (otherwise the E press that opens Jawas Junk Merge can also count during the transition).
    - The E press that **opens** a dialogue card must not also **close** it on the same press. Ignore `event.repeat`, and only accept a close after the card has been open for ~150 ms (or handle open and close in one handler with a single branch).
    - While a dialogue is open, E closes or advances the card instead of re-triggering `activeInteract`.
 
@@ -196,25 +196,25 @@ Because Rule #2 & #3 state *"No interiors, except the two minigames"* and *"NPCs
 
 ---
 
-## Phase 4: Repairing the Droid (Chance Cube & R2 Return)
+## Phase 4: Repairing the Droid (Watto's Chance Cubes & R2 Return)
 
-### Step 4.1 — Checkpoint 3: Watto & Chance Cube (Memory Chip)
-- **Files**: `src/store/useDiceStore.ts`, `src/ui/ChanceCubeUI.tsx`, `src/ui/ChanceCubeResult.tsx`, `src/scene/pois/mos-espa/Watto.tsx`, `src/scene/minigame/watto-chance-cube/WattoVoice.tsx`.
+### Step 4.1 — Checkpoint 3: Watto's Chance Cubes (Memory Chip)
+- **Files**: `src/store/useWattosChanceCubesStore.ts`, `src/ui/WattosChanceCubesUI.tsx`, `src/ui/WattosChanceCubesResult.tsx`, `src/scene/pois/mos-espa/Watto.tsx`, `src/scene/minigame/wattos-chance-cubes/WattoVoice.tsx`.
 - **What to change**:
   0. **Intro card**: when `step === 'get_chip'`, pressing E at Watto first shows a 1-line `DialogueCard` (*"A memory chip? Win three on the cube and it's yours."*), then starts the minigame on close. That way the player knows the goal before the transition.
-  1. **Win condition in `useDiceStore.ts`**:
+  1. **Win condition in `useWattosChanceCubesStore.ts`**:
      - `Story.md`: *"Guess 3 colors correctly and he hands over the chip."*
      - **Decision: 3 in a row** (`nextStreak >= 3`). It reuses the existing `streak`, matches the existing streak UI, and the soft gate covers unlucky players. (It's a 50/50 red/blue cube, so 3 in a row is ~12.5% per attempt. Most players will get the pity grant, which is fine for a story beat. Switch to "3 total correct" if playtests feel too grindy.)
      - Only when `useStoryStore.getState().step === 'get_chip'` (see the out-of-order rule in Step 1.1).
      - Call `useStoryStore.getState().grantChip()` (sets `hasChip` **and** `step = 'return_r2'` in one action).
-  2. **Soft Gate in `useDiceStore.ts`**:
+  2. **Soft Gate in `useWattosChanceCubesStore.ts`**:
      - When `won === false` and `step === 'get_chip'`, call `useStoryStore.getState().incrementWattoLosses()`.
-     - If `wattoLosses >= 4` (tunable threshold), trigger Watto's pity grant: `grantChip()`, and show a custom pity banner in `ChanceCubeResult.tsx` (*"Bah! Take the old chip and get out of my shop, kid!"*).
-     - Note: `ChanceCubeResult` already blocks re-rolling after a loss (`roll` returns early when `showResult && lastWon === false`), so the pity banner should replace that loss screen, not stack on top of it.
-  3. **UI Feedback in `ChanceCubeUI.tsx` & `ChanceCubeResult.tsx`**:
+     - If `wattoLosses >= 4` (tunable threshold), trigger Watto's pity grant: `grantChip()`, and show a custom pity banner in `WattosChanceCubesResult.tsx` (*"Bah! Take the old chip and get out of my shop, kid!"*).
+     - Note: `WattosChanceCubesResult` already blocks re-rolling after a loss (`roll` returns early when `showResult && lastWon === false`), so the pity banner should replace that loss screen, not stack on top of it.
+  3. **UI Feedback in `WattosChanceCubesUI.tsx` & `WattosChanceCubesResult.tsx`**:
      - Show a subtle goal indicator while `!hasChip` (e.g. `Goal: 3 correct guesses` or 3 chip pips).
      - When the chip is won (or gifted via pity), show a clear `"Memory Chip Acquired!"` modal with an `Exit` button that closes the minigame (`requestClose`). The step was already set to `'return_r2'` by `grantChip()` (Objective: *"Bring the chip back to the droid."*).
-  4. **Post-chip Watto**: You can still replay Chance Cube for fun/high streak, with `Watto.tsx` still accessible.
+  4. **Post-chip Watto**: You can still replay Watto's Chance Cubes for fun/high streak, with `Watto.tsx` still accessible.
 
 ### Step 4.2 — Checkpoint 4: R2 Unit Again (Leia's Recording & Data Disc)
 - **Files**: `src/scene/props/R2Unit.tsx`, `src/store/useStoryStore.ts`
@@ -271,18 +271,18 @@ New landmarks in this phase: **Obi-Wan's Hut** and **Mos Eisley** (around the Ca
     - When `step === 'get_vent'`: a short reminder about the intake vent.
   - Objective becomes *"Get an intake vent from the Jawas."*
 
-### Step 5.3 — Checkpoint 7: Jawa Sandcrawler & Junkyard (Intake Vent + Speeder Boost)
-- **Files**: `src/store/useSuikaStore.ts`, `src/ui/EngineSuikaUI.tsx`, `src/ui/EngineSuikaResult.tsx`, `src/scene/pois/jawa-camp/JawaInteraction.tsx`, `src/scene/vehicle/useVehicleDrive.ts`, `src/ui/InventoryHUD.tsx`.
-- **Note on existing labels**: Level 7 is called *"Intake vent"* in `EngineSuikaUI.tsx` and `Progress.md`, so the story item and the merge piece are the same thing. `level_7.glb` can be used to render the inventory image. Level 11 is `"Podracer Engine"`.
+### Step 5.3 — Checkpoint 7: Jawa Sandcrawler & Jawas Junk Merge (Intake Vent + Speeder Boost)
+- **Files**: `src/store/useJawasJunkMergeStore.ts`, `src/ui/JawasJunkMergeUI.tsx`, `src/ui/JawasJunkMergeResult.tsx`, `src/scene/pois/jawa-camp/JawaInteraction.tsx`, `src/scene/vehicle/useVehicleDrive.ts`, `src/ui/InventoryHUD.tsx`.
+- **Note on existing labels**: Level 7 is called *"Intake vent"* in `JawasJunkMergeUI.tsx` and `Progress.md`, so the story item and the merge piece are the same thing. `level_7.glb` can be used to render the inventory image. Level 11 is `"Podracer Engine"`.
 - **What to change**:
-  0. **Intro card**: when `step === 'get_vent'`, pressing E at the Jawas first shows *"Utinni!"* plus a 1-line goal (*"Merge scrap until you've built an intake vent."*), then starts the Junkyard.
-  1. **Level 7 Reward (`hasVent`) in `useSuikaStore.ts`**:
+  0. **Intro card**: when `step === 'get_vent'`, pressing E at the Jawas first shows *"Utinni!"* plus a 1-line goal (*"Merge scrap until you've built an intake vent."*), then starts Jawas Junk Merge.
+  1. **Level 7 Reward (`hasVent`) in `useJawasJunkMergeStore.ts`**:
      - Inside `mergePieces`, when `nextLevel >= 7` and `useStoryStore.getState().step === 'get_vent'` (see the out-of-order rule in Step 1.1):
        - Call `useStoryStore.getState().grantVent()` (`hasVent = true`, `step = 'return_vent'`).
-       - Set a flag `ventUnlockedThisRun: true` in `useSuikaStore` (reset on `restart()`) so `EngineSuikaUI.tsx` shows an in-game banner (*"Intake Vent earned! You can keep playing or exit."*).
+       - Set a flag `ventUnlockedThisRun: true` in `useJawasJunkMergeStore` (reset on `restart()`) so `JawasJunkMergeUI.tsx` shows an in-game banner (*"Intake Vent earned! You can keep playing or exit."*).
      - `nextLevel` is `null` when two level 11 pieces merge, so check for that first.
-  2. **Goal indicator**: highlight the intake vent in the evolution list in `EngineSuikaUI.tsx` while `step === 'get_vent'`.
-  3. **Soft Gate in `useSuikaStore.ts` / `EngineSuikaResult.tsx`**:
+  2. **Goal indicator**: highlight the intake vent in the evolution list in `JawasJunkMergeUI.tsx` while `step === 'get_vent'`.
+  3. **Soft Gate in `useJawasJunkMergeStore.ts` / `JawasJunkMergeResult.tsx`**:
      - In `endGame`, if `step === 'get_vent'`, call `useStoryStore.getState().incrementJawaLosses()`. The guard inside that action still checks for `'get_coil'`, so update it.
      - Also count a run when the player exits via `requestClose` mid-game on that step. Otherwise someone who keeps quitting instead of reaching game over never gets the pity vent. Don't count an exit without any dropped pieces.
      - Once `jawaLosses >= 3`, grant `hasVent` via pity: *"Utinni! The Jawas take pity on you and trade a dented intake vent anyway."*
@@ -290,7 +290,7 @@ New landmarks in this phase: **Obi-Wan's Hut** and **Mos Eisley** (around the Ca
   4. **Level 11 Bonus (`hasSpeederBoost`)**:
      - Inside `mergePieces`, when `nextLevel === 11`:
        - Call `useStoryStore.getState().unlockSpeederBoost()`.
-       - Show a `"Podracer Boost Unlocked!"` toast in `EngineSuikaUI.tsx`.
+       - Show a `"Podracer Boost Unlocked!"` toast in `JawasJunkMergeUI.tsx`.
      - In `src/scene/vehicle/useVehicleDrive.ts`:
        - Read `useStoryStore.getState().hasSpeederBoost` inside `useBeforePhysicsStep`. When `true`, increase `ACCELERATION` (e.g. `80 -> 115`) and `MAX_SPEED` (e.g. `130 -> 175`), and optionally intensify `useBoostGlow.ts` emissive intensity.
   5. **Inventory & Objective Update**:
@@ -401,13 +401,13 @@ Implement these after the Chapter 1 loop works end-to-end.
 Implement and verify one slice at a time in `npm run dev` (with `VITE_DEBUG=true` in `.env` so `DebugUI` + `OrbitControls` + hitbox view are available):
 
 1. **Milestone 1 (Foundation)**: `useStoryStore.ts`, unified `activeInteract` in `useUIStore.ts` + `JoyStick.tsx`, `ObjectiveHUD.tsx`, `DialogueCard.tsx`, `InventoryHUD.tsx`.
-   - *Verify*: Talking to a test NPC pauses speeder movement, shows 1–2 lines, updates top objective, works with both `E` and mobile tap. One E press opens the card without instantly closing it. E inside the Junkyard still only drops pieces. With `VITE_EXPO=true`, reloading starts the story from the beginning.
+   - *Verify*: Talking to a test NPC pauses speeder movement, shows 1–2 lines, updates top objective, works with both `E` and mobile tap. One E press opens the card without instantly closing it. E inside Jawas Junk Merge still only drops pieces. With `VITE_EXPO=true`, reloading starts the story from the beginning.
 2. **Milestone 2 (World & Minimap)**: `landmarks.ts`, `Minimap.tsx`, `StoryNPC.tsx`, Act 1 (`Beru.tsx` + `R2Unit.tsx` hologram).
    - *Verify*: Driving from Homestead -> R2 updates objective from *"Find the runaway droid"* to *"Find a new memory chip. Try Watto in Mos Espa."*
-3. **Milestone 3 (R2 rewrite & Chance Cube)**: `useDiceStore.ts` chip reward + soft gate, `R2Unit.tsx` chip install + Leia's recording + disc eject, new `STEP_ORDER` + save migration.
+3. **Milestone 3 (R2 rewrite & Watto's Chance Cubes)**: `useWattosChanceCubesStore.ts` chip reward + soft gate, `R2Unit.tsx` chip install + Leia's recording + disc eject, new `STEP_ORDER` + save migration.
    - *Verify*: Winning 3 in a row AND hitting the pity count both grant the chip. Installing it plays the insert sound, then Leia's message, then gives the disc. The objective becomes *"Find Obi-Wan's hut and ask for help"* and the hut appears on the minimap. An old save on a removed step (`'get_coil'`, `'go_relay'`) still loads.
-4. **Milestone 4 (Obi-Wan, Han & the Jawas)**: `BensHut.tsx` + `ObiWan.tsx`, Mos Eisley + `Han.tsx` + `HoloBounty.tsx`, `DockingBay.tsx` + `Falcon.tsx` (parked), `useSuikaStore.ts` level 7 vent + soft gate + level 11 boost.
-   - *Verify*: Hut -> Han -> Jawas -> Han. Level 7 and the pity count both grant the vent, it shows in the inventory, and it disappears when handed to Han. Level 11 visibly increases speeder top speed. **Out-of-order test**: on a fresh story, play the Junkyard to level 7 and win 3 dice rolls *before* talking to Beru. No items are granted and the objective still says "Talk to Beru".
+4. **Milestone 4 (Obi-Wan, Han & the Jawas)**: `BensHut.tsx` + `ObiWan.tsx`, Mos Eisley + `Han.tsx` + `HoloBounty.tsx`, `DockingBay.tsx` + `Falcon.tsx` (parked), `useJawasJunkMergeStore.ts` level 7 vent + soft gate + level 11 boost.
+   - *Verify*: Hut -> Han -> Jawas -> Han. Level 7 and the pity count both grant the vent, it shows in the inventory, and it disappears when handed to Han. Level 11 visibly increases speeder top speed. **Out-of-order test**: on a fresh story, play Jawas Junk Merge to level 7 and win 3 dice rolls *before* talking to Beru. No items are granted and the objective still says "Talk to Beru".
 5. **Milestone 5 (Jabba's Palace & Finale)**: `JabbasPalace.tsx` + `BibFortuna.tsx` + `LostCargo.tsx`, then `FalconFinale.tsx` + `StoryCompleteOverlay.tsx`.
    - *Verify*: Crates can be collected in any order, the counter goes 0/3 to 3/3, and progress survives a reload. Handing over the disc starts the takeoff, and the story ends on `chapter === 2`.
 6. **Milestone 6 (Epilogue & Polish)**: Homestead porch light + Beru food epilogue, then Optional Pitches & Easter Eggs, followed by `npm run build` and `npm run lint` to confirm zero TypeScript or bundle errors.

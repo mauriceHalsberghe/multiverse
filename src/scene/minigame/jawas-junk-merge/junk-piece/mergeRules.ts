@@ -1,7 +1,7 @@
 import type { CollisionEnterPayload } from "@react-three/rapier"
-import { MAX_LEVEL, type SuikaPieceLevel } from "./pieceLevels"
+import { MAX_LEVEL, type JunkPieceLevel } from "./pieceLevels"
 
-type Metadata = { pieceId: number; pieceLevel: SuikaPieceLevel }
+type Metadata = { pieceId: number; pieceLevel: JunkPieceLevel }
 
 function isMetadata(value: unknown): value is Metadata {
     return typeof value === "object" && value !== null
@@ -13,14 +13,14 @@ function isMetadata(value: unknown): value is Metadata {
 export type MergeRequest = {
     firstId: number
     secondId: number
-    nextLevel: SuikaPieceLevel | null
+    nextLevel: JunkPieceLevel | null
     worldPosition: [number, number, number]
 }
 
 export function readMerge(
     payload: CollisionEnterPayload,
     id: number,
-    level: SuikaPieceLevel,
+    level: JunkPieceLevel,
 ): MergeRequest | null {
     const thisBody = payload.target.rigidBody
     const otherBody = payload.other.rigidBody
@@ -36,7 +36,7 @@ export function readMerge(
     return {
         firstId: id,
         secondId: other.pieceId,
-        nextLevel: level >= MAX_LEVEL ? null : ((level + 1) as SuikaPieceLevel),
+        nextLevel: level >= MAX_LEVEL ? null : ((level + 1) as JunkPieceLevel),
         worldPosition: [(a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2],
     }
 }

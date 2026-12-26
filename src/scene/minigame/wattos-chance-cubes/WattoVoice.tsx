@@ -1,5 +1,5 @@
 import { useEffect } from "react"
-import { useDiceStore } from "../../../store/useDiceStore"
+import { useWattosChanceCubesStore } from "../../../store/useWattosChanceCubesStore"
 
 const BASE_PATH = "/audio/watto/"
 
@@ -70,7 +70,7 @@ function WattoVoice() {
             audio.play().catch(() => {})
         }
 
-        const unsubscribe = useDiceStore.subscribe((state, prev) => {
+        const unsubscribe = useWattosChanceCubesStore.subscribe((state, prev) => {
             if (state.lastFace === null || state.lastFace === prev.lastFace) return
             if (state.lastWonChip) {
                 play(GIVE_CHIP_CLIP)

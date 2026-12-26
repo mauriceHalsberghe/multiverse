@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { useTransitionStore } from './useTransitionStore'
+import { migrateStorageKey } from '../utils/migrateStorageKey'
 import { useStoryStore } from './useStoryStore'
 
 export type Choice = 'red' | 'blue'
@@ -10,7 +11,7 @@ export type FaceResult = {
     color: Choice
 }
 
-type DiceStore = {
+type WattosChanceCubesStore = {
     phase: 'idle' | 'rolling'
     choice: Choice | null
     rollId: number
@@ -36,7 +37,10 @@ type DiceStore = {
 
 }
 
-export const useDiceStore = create<DiceStore>()(
+const STORAGE_KEY = 'wattos-chance-cubes'
+migrateStorageKey('watto-chance-cube', STORAGE_KEY)
+
+export const useWattosChanceCubesStore = create<WattosChanceCubesStore>()(
     persist(
         (set, get) => ({
             phase: 'idle',
@@ -97,7 +101,7 @@ export const useDiceStore = create<DiceStore>()(
 
         }),
         {
-            name: 'watto-chance-cube',
+            name: STORAGE_KEY,
             partialize: (state) => ({ bestStreak: state.bestStreak }),
         }
     )
