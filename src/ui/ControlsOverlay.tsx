@@ -1,5 +1,6 @@
 import wasdImage from "../assets/controls_wasd.webp";
 import eImage from "../assets/controls_e.webp";
+import mImage from "../assets/controls_m.webp";
 import { useIsMobile } from "../utils/useIsMobile";
 import { useEffect, useState } from "react";
 import { useSettingsStore } from "../store/useSettingsStore";
@@ -66,6 +67,20 @@ function ControlsOverlay() {
                             <div className="controls__description">
                                 <h3 className="controls__item-title">
                                     Interact
+                                </h3>
+                            </div>
+                        </div>
+
+                    <div className="controls__item">
+                            <img
+                                className="controls__image"
+                                src={mImage}
+                                alt="M key"
+                            />
+
+                            <div className="controls__description">
+                                <h3 className="controls__item-title">
+                                    Minimap
                                 </h3>
                             </div>
                         </div>
