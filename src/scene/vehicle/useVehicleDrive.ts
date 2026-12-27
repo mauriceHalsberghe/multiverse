@@ -4,6 +4,7 @@ import { useBeforePhysicsStep, type RapierRigidBody } from '@react-three/rapier'
 import useVehicleControls from './useVehicleControls'
 import { useGameStore } from '../../store/useGameStore'
 import { useStoryStore } from '../../store/useStoryStore'
+import { useUIStore } from '../../store/useUIStore'
 import { playerPosition, playerRotation } from '../../utils/playerPosition'
 import { SPAWN_POSITION, SPAWN_ROTATION } from '../../utils/playerSpawn'
 
@@ -62,9 +63,10 @@ function useVehicleDrive(
             rb.setLinvel(currentVelocity, true)
         }
 
-        // Also hold the speeder still while an NPC dialogue card is open, the player is dead or the finale plays
+        // Also hold the speeder still while an NPC dialogue card or the map is open, the player is dead or the finale plays
         const { activeDialogue, finalePlaying } = useStoryStore.getState()
-        if (gameMode !== 'explore' || playerState === 'dead' || activeDialogue || finalePlaying) {
+        const { mapOpen } = useUIStore.getState()
+        if (gameMode !== 'explore' || playerState === 'dead' || activeDialogue || finalePlaying || mapOpen) {
             const v = rb.linvel()
             rb.setLinvel({ x: 0, y: v.y, z: 0 }, true)
             rb.setAngvel({ x: 0, y: 0, z: 0 }, true)

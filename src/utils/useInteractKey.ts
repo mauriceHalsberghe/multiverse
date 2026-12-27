@@ -22,10 +22,10 @@ export function useInteractKey() {
         const onKeyDown = (event: KeyboardEvent) => {
             if (event.code !== 'KeyE' || event.repeat) return
 
-            // Never while a minigame (E drops pieces in Jawas Junk Merge) or a transition is running
+            // Never while a minigame (E drops pieces in Jawas Junk Merge) or a transition is running, or behind the fullscreen map
             const { gameMode, started, controlsOpen } = useGameStore.getState()
             if (gameMode !== 'explore' || !started || controlsOpen) return
-            if (useTransitionStore.getState().active) return
+            if (useTransitionStore.getState().active || useUIStore.getState().mapOpen) return
 
             // While a dialogue is open, E only advances it (closing after the last line) and never re-triggers the interactable
             if (useStoryStore.getState().activeDialogue) {

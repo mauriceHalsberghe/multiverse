@@ -19,6 +19,7 @@ import { useInteractKey } from './utils/useInteractKey'
 import InventoryHUD from './ui/InventoryHUD'
 import ItemToast from './ui/ItemToast'
 import Minimap from './ui/Minimap'
+import FullscreenMap from './ui/FullscreenMap'
 import DialogueCard from './ui/DialogueCard'
 import { useStoryStore } from './store/useStoryStore'
 import ObjectiveHUD from './ui/ObjectiveHUD'
@@ -121,6 +122,11 @@ function App() {
                 <JawasJunkMergeUI />
             }
             <Transition />
+
+            {/* Before ObjectiveHUD, so the objective can make room for the mobile map button */}
+            {started && gameMode === 'explore' && !finalePlaying &&
+                <FullscreenMap />
+            }
 
             {started && showObjective &&
                 <ObjectiveHUD />

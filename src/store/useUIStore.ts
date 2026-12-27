@@ -11,6 +11,8 @@ export type Interactable = {
 type UIStore = {
     isMobile: boolean
     setIsMobile: (isMobile: boolean) => void
+    mapOpen: boolean
+    setMapOpen: (mapOpen: boolean) => void
     requestWattosChanceCubes: () => void
     requestJawasJunkMerge: () => void
 
@@ -27,6 +29,9 @@ export const useUIStore = create<UIStore>((set) => ({
     isMobile: false,
 
     setIsMobile: (isMobile) => set({ isMobile }),
+
+    mapOpen: false,
+    setMapOpen: (mapOpen) => set({ mapOpen }),
 
     requestWattosChanceCubes: () => {
         if (useGameStore.getState().gameMode !== 'explore') return

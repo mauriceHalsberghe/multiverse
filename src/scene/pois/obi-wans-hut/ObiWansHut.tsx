@@ -1,17 +1,21 @@
+import { isStepAtLeast, useStoryStore } from "../../../store/useStoryStore"
 import { LANDMARKS } from "../../../utils/landmarks"
 import Barrel from "../../props/Barrel"
 import Tower from "../homestead/Tower"
+import PoiLabel from "../PoiLabel"
 import Hut from "./Hut"
 import ObiWan from "./ObiWan"
 
-const POSITION = LANDMARKS.obi_wans_hut.position
+const { position: POSITION, label: LABEL, visibleFrom: VISIBLE_FROM } = LANDMARKS.obi_wans_hut
 const ROTATION: [number, number, number] = [0, 0, 0]
 
 function ObiWansHut() {
-
+    const found = useStoryStore((state) => isStepAtLeast(state.step, VISIBLE_FROM))
 
     return (
         <group position={POSITION} rotation={ROTATION}>
+
+            {found && <PoiLabel text={LABEL} position={[0, 18, 0]} />}
 
             <Hut />
             <Tower position={[-42, 0, -12]} />

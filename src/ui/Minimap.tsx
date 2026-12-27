@@ -1,11 +1,9 @@
 import { useEffect, useRef } from "react"
-import { LANDMARKS, type Landmark } from "../utils/landmarks"
+import { toPercent, WORLD_HALF_SIZE } from "../utils/mapProjection"
 import { playerPosition, playerRotation } from "../utils/playerPosition"
+import MapLandmarks from "./MapLandmarks"
 
-const WORLD_HALF_SIZE = 260
-const VIEW_HALF_SIZE = 80
-
-const toPercent = (value: number) => ((value + WORLD_HALF_SIZE) / (WORLD_HALF_SIZE * 2)) * 100
+const VIEW_HALF_SIZE = 50
 
 function Minimap() {
     const worldRef = useRef<HTMLDivElement>(null)
@@ -40,22 +38,7 @@ function Minimap() {
                 className="minimap__world"
                 style={{ width: `${(WORLD_HALF_SIZE / VIEW_HALF_SIZE) * 100}%` }}
             >
-                {Object.entries<Landmark>(LANDMARKS).map(([id, landmark]) => {
-                    const [x, , z] = landmark.minimapPosition ?? landmark.position
-
-                    return (
-                    <div
-                        key={id}
-                        className={`minimap__landmark minimap__landmark--${landmark.type}`}
-                        style={{
-                            left: `${toPercent(x)}%`,
-                            top: `${toPercent(z)}%`,
-                        }}
-                    >
-                        {landmark.label}
-                    </div>
-                    )
-                })}
+                <MapLandmarks />
             </div>
 
             <div ref={playerRef} className="minimap__player" />
