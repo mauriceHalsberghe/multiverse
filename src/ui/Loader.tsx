@@ -1,4 +1,4 @@
-import hilt from "../assets/hilt.png";
+import hilt from "../assets/hilt.webp";
 
 type LoaderProps = {
     progress: number;

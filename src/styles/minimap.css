@@ -1,0 +1,174 @@
+.minimap {
+    position: absolute;
+    left: 0.5rem;
+    top: 0.5rem;
+    z-index: 999;
+
+    width: 15rem;
+    aspect-ratio: 1;
+    box-sizing: border-box;
+
+    background-color: #C79242;
+    border: 4px solid rgb(95, 60, 37);
+    border-radius: 1rem;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.minimap__world {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    aspect-ratio: 1;
+    box-sizing: border-box;
+}
+
+.minimap__world::before {
+    content: '';
+    position: absolute;
+    left: 9.17%;
+    top: 9.3%;
+    width: 81.32%;
+    height: 81.32%;
+    background: url('../assets/map.webp') center / 100% 100% no-repeat;
+}
+
+.minimap__landmark,
+.minimap__player {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+}
+
+.minimap__landmark {
+    width: max-content;
+    padding: 0.1rem 0.4rem;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.5);
+    color: #ffffffd5;
+    font-family: sans-serif;
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    user-select: none;
+}
+
+.minimap__player {
+    left: 50%;
+    top: 50%;
+    width: 3rem;
+    height: 3rem;
+    background: url('../assets/player.svg') center / contain no-repeat;
+    border-radius: 0;
+    z-index: 1;
+
+}
+
+.fullscreen-map {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+    touch-action: none;
+}
+
+/* As high as the screen, or as wide on a portrait phone */
+.fullscreen-map__panel {
+    position: relative;
+    width: calc(100vmin - 1rem);
+    aspect-ratio: 1;
+    box-sizing: border-box;
+    background-color: #C79242;
+    border: 4px solid rgb(95, 60, 37);
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: var(--shadow-standard);
+}
+
+/* These would stick out from behind the map */
+.fullscreen-map ~ .objective-hud,
+.fullscreen-map ~ .minimap {
+    visibility: hidden;
+}
+
+/* The map image covers 81.32% of the world element, so this makes the image fill the panel exactly */
+.fullscreen-map__world {
+    width: calc(100% / 0.8132);
+    transform: translate(-50%, -50%);
+
+    .minimap__landmark {
+        font-size: clamp(0.5rem, 1.8vmin, 1.1rem);
+    }
+
+    .minimap__player {
+        width: clamp(2rem, 6vmin, 4rem);
+        height: clamp(2rem, 6vmin, 4rem);
+    }
+}
+
+/* Same look as the close button in the minigames */
+.fullscreen-map__close {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    z-index: 2;
+    width: 3.5rem;
+    height: 3.5rem;
+    padding: 0;
+    border: var(--color-brown-dark) 5px solid;
+    background-color: var(--color-brown);
+    font-family: sans-serif;
+    font-size: 2rem;
+    line-height: 0;
+}
+
+@media (max-width: 700px) {
+    .fullscreen-map__close {
+        top: 0.5rem;
+        right: 0.5rem;
+        width: 2.75rem;
+        height: 2.75rem;
+        border-width: 4px;
+        font-size: 1.5rem;
+    }
+}
+
+.map-button {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    z-index: 999;
+    width: 3rem;
+    height: 3rem;
+    box-sizing: border-box;
+    padding: 0.5rem;
+    border: 3px solid rgb(95, 60, 37);
+    border-radius: 0.75rem;
+    background-color: hsl(39, 77%, 83%);
+    color: rgb(60, 36, 20);
+    box-shadow: var(--shadow-standard);
+    touch-action: manipulation;
+
+    &:disabled {
+        opacity: 0.5;
+    }
+
+    svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linejoin: round;
+    }
+}
+
+/* Keeps the objective from sliding under the map button */
+.map-button ~ .objective-hud {
+    box-sizing: border-box;
+    padding: 0 4rem 0 0.5rem;
+}

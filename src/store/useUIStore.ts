@@ -2,56 +2,63 @@ import { create } from 'zustand'
 import { useGameStore } from './useGameStore'
 import { useTransitionStore } from './useTransitionStore'
 
-type UIStore = {
-    isMobile: boolean
-    isGraffitiNearby: boolean
-    isWattoNearby: boolean
-    isJawaNearby: boolean
-    graffitiSprayRequestCount: number
-    setIsMobile: (isMobile: boolean) => void
-    setIsGraffitiNearby: (isNearby: boolean) => void
-    setIsWattoNearby: (isNearby: boolean) => void
-    setIsJawaNearby: (isNearby: boolean) => void
-    requestGraffitiSpray: () => void
-    requestWattoGamble: () => void
-    requestEngineSuika: () => void
+export type Interactable = {
+    id: string
+    label: string
+    action: () => void
 }
 
-export const useUIStore = create<UIStore>((set, get) => ({
+type UIStore = {
+    isMobile: boolean
+    setIsMobile: (isMobile: boolean) => void
+    mapOpen: boolean
+    setMapOpen: (mapOpen: boolean) => void
+    requestWattosChanceCubes: () => void
+    requestJawasJunkMerge: () => void
+
+    // Everything the player can interact with right now, the last one entered is the active one.
+    // Filled by useInteractable
+    interactables: Interactable[]
+    setInteractable: (interactable: Interactable) => void
+    removeInteractable: (id: string) => void
+}
+
+export const selectActiveInteract = (state: UIStore) => state.interactables.at(-1)
+
+export const useUIStore = create<UIStore>((set) => ({
     isMobile: false,
 
-    isGraffitiNearby: false,
-    isWattoNearby: false,
-    isJawaNearby: false,
-
-    graffitiSprayRequestCount: 0,
-
     setIsMobile: (isMobile) => set({ isMobile }),
-    setIsGraffitiNearby: (isNearby) => set({ isGraffitiNearby: isNearby }),
-    setIsWattoNearby: (isNearby) => set({ isWattoNearby: isNearby }),
-    setIsJawaNearby: (isNearby) => set({ isJawaNearby: isNearby }),
 
-    requestGraffitiSpray: () => set((state) => ({
-        graffitiSprayRequestCount: state.graffitiSprayRequestCount + 1,
+    mapOpen: false,
+    setMapOpen: (mapOpen) => set({ mapOpen }),
+
+    requestWattosChanceCubes: () => {
+        if (useGameStore.getState().gameMode !== 'explore') return
+
+        useTransitionStore.getState().play(() => {
+            useGameStore.getState().setGameMode('wattos-chance-cubes')
+        })
+    },
+
+    requestJawasJunkMerge: () => {
+        if (useGameStore.getState().gameMode !== 'explore') return
+
+        useTransitionStore.getState().play(() => {
+            useGameStore.getState().setGameMode('jawas-junk-merge')
+        })
+    },
+
+    interactables: [],
+
+    // Updates in place when the id is already in the list, so it doesn't become active again
+    setInteractable: (interactable) => set(({ interactables }) => ({
+        interactables: interactables.some(({ id }) => id === interactable.id)
+            ? interactables.map((item) => item.id === interactable.id ? interactable : item)
+            : [...interactables, interactable],
     })),
 
-    requestWattoGamble: () => {
-        if (!get().isWattoNearby) return
-
-        if (useGameStore.getState().gameMode !== 'explore') return
-
-        useTransitionStore.getState().play(() => {
-            useGameStore.getState().setGameMode('dice')
-        })
-    },
-
-    requestEngineSuika: () => {
-        if (!get().isJawaNearby) return
-
-        if (useGameStore.getState().gameMode !== 'explore') return
-
-        useTransitionStore.getState().play(() => {
-            useGameStore.getState().setGameMode('suika')
-        })
-    },
+    removeInteractable: (id) => set(({ interactables }) => ({
+        interactables: interactables.filter((item) => item.id !== id),
+    })),
 }))

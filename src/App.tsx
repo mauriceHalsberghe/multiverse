@@ -6,14 +6,23 @@ import JoyStick from './ui/JoyStick'
 import { useIsMobile } from './utils/useIsMobile'
 import { useGameStore } from './store/useGameStore'
 import Transition from './ui/Transition'
-import { useDiceStore } from './store/useDiceStore'
-import ChanceCubeUI from './ui/ChanceCubeUI'
+import { useWattosChanceCubesStore } from './store/useWattosChanceCubesStore'
+import { useJawasJunkMergeStore } from './store/useJawasJunkMergeStore'
+import WattosChanceCubesUI from './ui/WattosChanceCubesUI'
 import { Perf } from 'r3f-perf'
 import DebugUI from './ui/DebugUI'
 import Loader from './ui/Loader'
 import StartScreen from './ui/StartScreen'
 import ControlsOverlay from './ui/ControlsOverlay'
-import EngineSuikaUI from './ui/EngineSuikaUI'
+import JawasJunkMergeUI from './ui/JawasJunkMergeUI'
+import { useInteractKey } from './utils/useInteractKey'
+import InventoryHUD from './ui/InventoryHUD'
+import ItemToast from './ui/ItemToast'
+import Minimap from './ui/Minimap'
+import FullscreenMap from './ui/FullscreenMap'
+import DialogueCard from './ui/DialogueCard'
+import { useStoryStore } from './store/useStoryStore'
+import ObjectiveHUD from './ui/ObjectiveHUD'
 
 function ReadySignal({ onReady }: { onReady: () => void }) {
     const frames = useRef(0)
@@ -25,6 +34,7 @@ function ReadySignal({ onReady }: { onReady: () => void }) {
 }
 
 function App() {
+    useInteractKey()
     const [orbitControlsEnabled, setOrbitControlsEnabled] = useState(false)
     const [hitBoxEnabled, seHitBoxEnabled] = useState(false)
     const debugEnabled = import.meta.env.DEV && import.meta.env.VITE_DEBUG === 'true'
@@ -50,10 +60,15 @@ function App() {
     
     const isMobile = useIsMobile();
     const gameMode = useGameStore((state) => state.gameMode)
-    const closing = useDiceStore((state) => state.closing)
-    const orbitTarget: [number, number, number] = gameMode === 'suika'
+    const closing = useWattosChanceCubesStore((state) => state.closing)
+    const jawasClosing = useJawasJunkMergeStore((state) => state.closing)
+    const finalePlaying = useStoryStore((state) => state.finalePlaying)
+    const showObjective = (gameMode === 'explore' && !finalePlaying)
+        || (gameMode === 'wattos-chance-cubes' && !closing)
+        || (gameMode === 'jawas-junk-merge' && !jawasClosing)
+    const orbitTarget: [number, number, number] = gameMode === 'jawas-junk-merge'
         ? [400, 1, 0]
-        : gameMode === 'dice'
+        : gameMode === 'wattos-chance-cubes'
             ? [500, 0, -0.5]
             : [0, 1, 0]
 
@@ -100,13 +115,36 @@ function App() {
             }
 
 
-            {gameMode === 'dice' && !closing &&
-                <ChanceCubeUI />
+            {gameMode === 'wattos-chance-cubes' && !closing &&
+                <WattosChanceCubesUI />
             }
-            {gameMode === 'suika' && !closing &&
-                <EngineSuikaUI />
+            {gameMode === 'jawas-junk-merge' && !jawasClosing &&
+                <JawasJunkMergeUI />
             }
             <Transition />
+
+            {/* Before ObjectiveHUD, so the objective can make room for the mobile map button */}
+            {started && gameMode === 'explore' && !finalePlaying &&
+                <FullscreenMap />
+            }
+
+            {started && showObjective &&
+                <ObjectiveHUD />
+            }
+            {started && !finalePlaying && (gameMode === 'explore' || (gameMode === 'jawas-junk-merge' && !jawasClosing)) &&
+                <InventoryHUD />
+            }
+
+            {started &&
+                <ItemToast />
+            }
+
+            {started && gameMode === 'explore' && !finalePlaying && !isMobile &&
+                <Minimap />
+            }
+            {started && gameMode === 'explore' &&
+                <DialogueCard />
+            }
 
 
             {debugEnabled && (

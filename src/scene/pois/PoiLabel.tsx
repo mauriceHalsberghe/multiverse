@@ -1,4 +1,5 @@
 import { Html } from '@react-three/drei'
+import { useStoryStore } from '../../store/useStoryStore'
 
 type PoiLabelProps = {
     text: string
@@ -6,6 +7,9 @@ type PoiLabelProps = {
 }
 
 function PoiLabel({ text, position = [0, 0, 0] }: PoiLabelProps) {
+    const finalePlaying = useStoryStore((state) => state.finalePlaying)
+    if (finalePlaying) return null
+
     return (
         <Html
             position={position}

@@ -1,9 +1,11 @@
 import PoiLabel from "../PoiLabel";
-import { CuboidCollider, RigidBody } from "@react-three/rapier";
+import { RigidBody } from "@react-three/rapier";
 import Monster from "./Monster";
 import DesertSkiff from "./DesertSkiff";
+import { LANDMARKS } from "../../../utils/landmarks";
+import CargoCrate from "./CargoCrate";
 
-const POSITION: [number, number, number] = [162, -5.5, 162];
+const POSITION = LANDMARKS.sarlacc.position
 const SCALE = 0.36;
 
 function SarlaccPit() {
@@ -18,8 +20,11 @@ function SarlaccPit() {
 
         <DesertSkiff origin={POSITION} originScale={SCALE} />
 
-        <CuboidCollider args={[55, 1, 55]} position={[0, 14.5, 0]} />
         <PoiLabel text="Sarlacc Pit" position={[0, 55, 0]} />
+
+        <CargoCrate id="crate_1" position={[30, 25, -55]} rotation={[0, 3, 0]} scale={5} />
+        <CargoCrate id="crate_2" position={[40, 25, 50]} rotation={[0, 1, 0]} scale={5} />
+        <CargoCrate id="crate_3" position={[-55, 25, 10]} rotation={[0, 2, 0]} scale={5} />
     </RigidBody>
   );
 }

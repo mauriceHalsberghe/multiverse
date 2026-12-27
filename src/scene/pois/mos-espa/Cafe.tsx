@@ -4,7 +4,7 @@ import { configureShadows } from "../../../utils/configureShadows"
 import { useEffect } from "react"
 
 const MODEL_PATH = '/models/mos_espa/cafe.glb'
-const POSITION: [number, number, number] = [-1, -0.8, -44]
+const POSITION: [number, number, number] = [-1, -0.1, -44]
 const ROTATION: [number, number, number] = [0, 0.3, 0]
 
 function Cafe() {

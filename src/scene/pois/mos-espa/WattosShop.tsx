@@ -5,8 +5,8 @@ import { configureShadows } from "../../../utils/configureShadows"
 import { useEffect } from "react"
 
 const MODEL_PATH = '/models/mos_espa/wattos_shop.glb'
-const POSITION: [number, number, number] = [-31, -0.3, -3]
-const ROTATION: [number, number, number] = [0, -1, 0]
+const POSITION: [number, number, number] = [41, -0.3, -45]
+const ROTATION: [number, number, number] = [0, 3, 0]
 
 function WattosShop() {
     const { scene } = useGLTF(MODEL_PATH)

@@ -1,14 +1,14 @@
 import { useGLTF } from "@react-three/drei"
 import { CuboidCollider, RigidBody } from "@react-three/rapier"
 import Graffiti from "../../props/Graffiti"
-import graffitiImage from '../../../assets/graffiti/graffiti_2.png'
+import graffitiImage from '../../../assets/graffiti/graffiti_2.webp'
 import { configureShadows } from "../../../utils/configureShadows"
 import { useEffect } from "react"
 
 
 const MODEL_PATH = '/models/mos_espa/house4.glb'
-const POSITION: [number, number, number] = [55, -1.7, -35]
-const ROTATION: [number, number, number] = [0, -0.3, 0]
+const POSITION: [number, number, number] = [-35, -0.2, -5]
+const ROTATION: [number, number, number] = [0, 2.1, 0]
 
 function House4() {
     const { scene } = useGLTF(MODEL_PATH)

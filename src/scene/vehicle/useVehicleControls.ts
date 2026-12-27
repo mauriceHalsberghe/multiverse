@@ -1,5 +1,6 @@
 import { useKeyboardControls } from '@react-three/drei'
 import { useGameStore } from '../../store/useGameStore'
+import { useUIStore } from '../../store/useUIStore'
 
 type VehicleControl = 'forward' | 'back' | 'left' | 'right'
 
@@ -16,6 +17,7 @@ function useVehicleControls() {
     const started = useGameStore((state) => state.started)
     const gameMode = useGameStore((state) => state.gameMode)
     const controlsOpen = useGameStore((state) => state.controlsOpen)
+    const mapOpen = useUIStore((state) => state.mapOpen)
 
 
     return () => {
@@ -28,7 +30,7 @@ function useVehicleControls() {
             return { throttle: 0, steer: 0 }
         }
 
-        if (controlsOpen) {
+        if (controlsOpen || mapOpen) {
             return { throttle: 0, steer: 0 }
         }
 

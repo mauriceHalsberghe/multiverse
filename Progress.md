@@ -17,12 +17,12 @@
 ## Landmarks
 
 - [x] Lars' Homestead
-- [ ] Mos Eisley
+- [ ] Mos Eisley (story: Han, docking bay + Millennium Falcon)
 - [x] Mos Espa
-- [ ] Jabba's Palace
+- [ ] Jabba's Palace (story: exterior + gate)
 - [x] Sandcrawler + Jawa's
 - [x] Sarlacc Pit
-- [ ] Old Ben's hut
+- [ ] Obi-Wan's hut (story)
 - [ ] Tusken Raider Camp
 - [ ] Podracing finishline
 - [x] Escape Pod
@@ -30,11 +30,11 @@
 
 ## Minigame
 
-### Watto's Chance Cube
+### Watto's Chance Cubes
 
 Gamble with Watto, try to guess the color correct as much times possible
 
-### Jawa's Junkyard Suika
+### Jawas Junk Merge
 
 Drop and merge different junk items to earn points
 
@@ -45,11 +45,11 @@ Drop and merge different junk items to earn points
 4. Pressure gauge
 5. Fuel cell cap
 6. Ancient artifact
-7. Intake vent
+7. Intake vent (story: Han needs this to repair the Falcon)
 8. Turbo Tank Wheel
 9. Turbine fan
 10. Engine cylinder
-11. Complete podracer engine
+11. Complete podracer engine (bonus: speeder boost)
 
 
 ## Easter eggs

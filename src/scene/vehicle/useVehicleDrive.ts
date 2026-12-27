@@ -3,14 +3,19 @@ import * as THREE from 'three'
 import { useBeforePhysicsStep, type RapierRigidBody } from '@react-three/rapier'
 import useVehicleControls from './useVehicleControls'
 import { useGameStore } from '../../store/useGameStore'
+import { useStoryStore } from '../../store/useStoryStore'
+import { useUIStore } from '../../store/useUIStore'
+import { playerPosition, playerRotation } from '../../utils/playerPosition'
+import { SPAWN_POSITION, SPAWN_ROTATION } from '../../utils/playerSpawn'
 
 const ACCELERATION = 80
 const MAX_SPEED = 130
 const TURN_SPEED = 2
-const HORIZONTAL_DAMPING = 2
+const HORIZONTAL_DAMPING = 1.75
 const EXTRA_FALL_GRAVITY = 9.81
 const MAX_UPWARD_SPEED = 5
 
+const spawnRotation = new THREE.Quaternion().setFromEuler(new THREE.Euler(...SPAWN_ROTATION))
 const rotation = new THREE.Quaternion()
 const yawRotation = new THREE.Quaternion()
 const up = new THREE.Vector3(0, 1, 0)
@@ -29,10 +34,25 @@ function useVehicleDrive(
         const rb = body.current
         if (!rb) return
 
+        const { gameMode, playerState, setPlayerState } = useGameStore.getState()
+
+        if (playerState === 'respawning') {
+            const [x, y, z] = SPAWN_POSITION
+            rb.setTranslation({ x, y, z }, true)
+            rb.setRotation(spawnRotation, true)
+            rb.setLinvel({ x: 0, y: 0, z: 0 }, true)
+            rb.setAngvel({ x: 0, y: 0, z: 0 }, true)
+            setPlayerState('alive')
+        }
+
         const r = rb.rotation()
         rotation.set(r.x, r.y, r.z, r.w)
         const position = rb.translation()
         vehiclePosition.current.set(position.x, position.y, position.z)
+        playerPosition.x = position.x
+        playerPosition.z = position.z
+
+        playerRotation.y = 2 * Math.atan2(r.y, r.w)
 
         const currentVelocity = rb.linvel()
         if (currentVelocity.y > MAX_UPWARD_SPEED) {
@@ -43,7 +63,10 @@ function useVehicleDrive(
             rb.setLinvel(currentVelocity, true)
         }
 
-        if (useGameStore.getState().gameMode !== 'explore') {
+        // Also hold the speeder still while an NPC dialogue card or the map is open, the player is dead or the finale plays
+        const { activeDialogue, finalePlaying } = useStoryStore.getState()
+        const { mapOpen } = useUIStore.getState()
+        if (gameMode !== 'explore' || playerState === 'dead' || activeDialogue || finalePlaying || mapOpen) {
             const v = rb.linvel()
             rb.setLinvel({ x: 0, y: v.y, z: 0 }, true)
             rb.setAngvel({ x: 0, y: 0, z: 0 }, true)

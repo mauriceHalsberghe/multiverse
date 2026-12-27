@@ -4,7 +4,7 @@ import { configureShadows } from "../../../utils/configureShadows"
 import { useEffect } from "react"
 
 const MODEL_PATH = '/models/sandcrawler.glb'
-const POSITION: [number, number, number] = [-1, 0.5, -26]
+const POSITION: [number, number, number] = [-1, -0.2, -26]
 const ROTATION: [number, number, number] = [0, 2.1, 0]
 
 function SandCrawler() {

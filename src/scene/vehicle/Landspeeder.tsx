@@ -7,9 +7,9 @@ import useEngineSound from './useEngineSound'
 import useBoostGlow from './useBoostGlow'
 import { configureShadows } from '../../utils/configureShadows'
 import { PLAYER_MAIN_COLLIDER_NAME } from '../../utils/isPlayer'
+import { SPAWN_POSITION, SPAWN_ROTATION } from '../../utils/playerSpawn'
 
 const MODEL_PATH = '/models/landspeeder.glb'
-const START_POSITION: [number, number, number] = [4, 3, 0]
 
 const ENGINE_SOUND = '/audio/hover_engine.wav'
 
@@ -36,8 +36,8 @@ function Landspeeder({ body, vehiclePosition }: LandspeederProps) {
             gravityScale={1}
             linearDamping={0}
             angularDamping={8}
-            position={START_POSITION}
-            rotation={[0, -0.25, 0]}
+            position={SPAWN_POSITION}
+            rotation={SPAWN_ROTATION}
             scale={0.9}
             mass={100}
             name='player'
@@ -45,7 +45,7 @@ function Landspeeder({ body, vehiclePosition }: LandspeederProps) {
             <CuboidCollider
                 args={[2.5, 2, 6]}
                 position={[0, 1, 0]}
-                friction={0.8}
+                friction={0.6}
                 name={PLAYER_MAIN_COLLIDER_NAME}
             />
 

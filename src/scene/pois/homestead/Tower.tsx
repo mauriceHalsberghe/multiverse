@@ -27,7 +27,7 @@ function Tower({ position }: TowerProps) {
             type="fixed"
             colliders={false}
             position={position}
-            scale={1}
+            scale={0.9}
         >   
             <CylinderCollider args={[8, 2.5]} position={[0, 8, 0]} />
             <primitive object={tower} />

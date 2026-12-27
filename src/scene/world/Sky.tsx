@@ -2,7 +2,7 @@ import { useTexture } from '@react-three/drei'
 import { useFrame } from '@react-three/fiber'
 import { useRef } from 'react'
 import * as THREE from 'three'
-const skyUrl = new URL('../../assets/sky.webp', import.meta.url).href
+const skyUrl = new URL('../../assets/sky_map.webp', import.meta.url).href
 
 function Sky() {
   const ref = useRef<THREE.Mesh>(null!)

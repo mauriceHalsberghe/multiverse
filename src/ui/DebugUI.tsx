@@ -1,4 +1,5 @@
 import { useQualityStore } from "../store/useQualityStore"
+import { useStoryStore } from "../store/useStoryStore"
 
 const QUALITY_OPTIONS = ['low', 'medium', 'high'] as const
 
@@ -13,6 +14,8 @@ function DebugUI({ orbitControlsEnabled, onToggleOrbit, hitBoxEnabled, onToggleH
 
     const quality = useQualityStore((state) => state.quality)
     const setQuality = useQualityStore((state) => state.setQuality)
+    const step = useStoryStore((state) => state.step)
+    const resetStory = useStoryStore((state) => state.resetStory)
 
     return (
         <div className="debug">
@@ -53,6 +56,14 @@ function DebugUI({ orbitControlsEnabled, onToggleOrbit, hitBoxEnabled, onToggleH
                 onClick={(e) => { onToggleHitBox(); e.currentTarget.blur() }}
             >
                 Hitboxes: {hitBoxEnabled ? 'On' : 'Off'}
+            </button>
+
+            <button
+                className="debug__button"
+                type="button"
+                onClick={(e) => { resetStory(); e.currentTarget.blur() }}
+            >
+                Reset story ({step})
             </button>
 
         </div>
