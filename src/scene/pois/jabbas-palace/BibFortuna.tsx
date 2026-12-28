@@ -7,10 +7,8 @@ const ROTATION: [number, number, number] = [0, 3, 0]
 const SPEAKER = 'Bib Fortuna'
 const AUDIO_PATH = '/audio/bib_fortuna/'
 const JABBA_LAUGH = '/audio/jabba/jabba_laugh.mp3'
-// Same volume as the dialogue voices
 const JABBA_LAUGH_VOLUME = 0.3
 
-// Bib speaks Huttese, the dialogue lines are a loose English translation
 const VOICE = {
     ropada: `${AUDIO_PATH}bib_ropada.mp3`,
     conchidumorock: `${AUDIO_PATH}bib_conchidumorock.mp3`,
@@ -100,10 +98,10 @@ function BibFortuna() {
             name="Bib Fortuna"
             position={POSITION}
             rotation={ROTATION}
-            scale={0.08}
+            scale={1.2}
             colliderRadius={8}
             voiceVolume={0.7}
-            modelPath="/models/humanoid.glb"
+            modelPath="/models/bib_fortuna.glb"
             onInteract={talkToBib}
         />
     )

@@ -1,7 +1,7 @@
 import { isStepAtLeast, useStoryStore } from "../../../../store/useStoryStore"
 import StoryNPC from "../../StoryNPC"
 
-const POSITION: [number, number, number] = [17, 0, 17]
+const POSITION: [number, number, number] = [17, 0.1, 17]
 const ROTATION: [number, number, number] = [0, 0.5, 0]
 
 const AUDIO_PATH = '/audio/han_solo/'
@@ -101,10 +101,10 @@ function HanSolo() {
             name="Han Solo"
             position={POSITION}
             rotation={ROTATION}
-            scale={0.08}
+            scale={1.25}
             colliderRadius={8}
             voiceVolume={1.2}
-            modelPath="/models/humanoid.glb"
+            modelPath="/models/han_solo.glb"
             visible={!onBoard}
             onInteract={talkToHan}
         />

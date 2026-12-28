@@ -19,8 +19,6 @@ const ROTATION: [number, number, number] = [0, 2, 0]
 const INTERACT_ID = 'falcon-data-disc'
 const INTERACT_RADIUS = 30
 
-// Finale shot, relative to the parked Falcon in world directions.
-// This is the open side of the bay, the other sides are blocked by the canyon wall and houses
 const CAMERA_OFFSET = new THREE.Vector3(65, 8, 15)
 
 const FLY_VOLUME = 0.4
@@ -31,8 +29,6 @@ flySound.volume = FLY_VOLUME
 const parkedPosition = new THREE.Vector3()
 const shipPosition = new THREE.Vector3()
 
-// Loudest after about 6 seconds, when the Falcon flies past the camera.
-// It isn't stopped after the finale, so the end fades out during the transition
 function playFlySound() {
     flySound.currentTime = 0
     flySound.play().catch(() => {})
@@ -73,7 +69,6 @@ function MillenniumFalcon() {
         configureShadows({ scene })
     }, [scene])
 
-    // Takeoff: lift off, hover, turn, then shoot into the sky (the nose points along +z)
     useEffect(() => {
         const falcon = ship.current
         if (!finalePlaying || !falcon) return
@@ -81,7 +76,6 @@ function MillenniumFalcon() {
         playFlySound()
 
         const timeline = gsap.timeline({
-            // The Falcon disappears and the camera returns while the screen is black
             onComplete: () => useTransitionStore.getState().play(
                 () => useStoryStore.getState().completeChapter1()
             ),
@@ -109,7 +103,6 @@ function MillenniumFalcon() {
         camera.lookAt(shipPosition)
     })
 
-    // Gone for good after the finale
     if (step === 'epilogue') return null
 
     return (

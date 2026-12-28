@@ -67,7 +67,7 @@ function StoryNPC({
                 <>
                     <CylinderCollider args={[1.5 * scale, 0.8 * scale]} position={[0, 1.5 * scale, 0]} />
 
-                    {prompt && <PoiLabel text={prompt} position={[0, 4 * scale, 0]} />}
+                    {prompt && <PoiLabel text={prompt} position={[0, 2, 0]} />}
 
                     <group scale={scale}>
                         <Clone object={scene} />

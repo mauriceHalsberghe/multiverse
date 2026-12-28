@@ -68,7 +68,7 @@ function ObiWan() {
             rotation={ROTATION}
             scale={1.2}
             colliderRadius={8}
-            voiceVolume={1.2}
+            voiceVolume={1.3}
             modelPath="/models/obi_wan_kenobi.glb"
             onInteract={talkToObiWan}
         />

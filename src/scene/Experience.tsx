@@ -24,7 +24,7 @@ import { CAMERA_DISTANCE, CAMERA_MIN_FOV, FRAME_OUTER_HALF_WIDTH } from './minig
 import JawaCamp from './pois/jawa-camp/JawaCamp'
 import ObiWansHut from './pois/obi-wans-hut/ObiWansHut'
 import JabbasPalace from './pois/jabbas-palace/JabbasPalace'
-import MosEisley from './pois/mos-eisly/MosEisley'
+import MosEisley from './pois/mos-eisley/MosEisley'
 import TieFighter from './props/TieFighter'
 
 type ExperienceProps = {
