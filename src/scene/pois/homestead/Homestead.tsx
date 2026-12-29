@@ -1,4 +1,4 @@
-import { LANDMARKS } from "../../../utils/landmarks";
+import { LANDMARKS } from "../../../utils/map/landmarks";
 import Barrel from "../../props/Barrel";
 import Crate from "../../props/Crate";
 import PoiLabel from "../PoiLabel";

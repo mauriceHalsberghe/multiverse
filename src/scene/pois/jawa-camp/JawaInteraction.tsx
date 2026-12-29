@@ -5,7 +5,7 @@ import { useLoader } from "@react-three/fiber"
 import { PositionalAudio } from "@react-three/drei"
 import PoiLabel from "../PoiLabel"
 import { BallCollider } from "@react-three/rapier"
-import { useInteractable } from "../../../utils/useInteractable"
+import { useInteractable } from "../../../utils/interaction/useInteractable"
 
 const INTERACT_ID = "jawa"
 const AUDIO_CLIPS = [

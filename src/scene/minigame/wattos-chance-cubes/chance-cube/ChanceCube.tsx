@@ -6,7 +6,7 @@ import { configureShadows } from '../../../../utils/configureShadows'
 import { useChanceCubePhysics } from './useChanceCubePhysics'
 import { useChanceCubeInput } from './useChanceCubeInput'
 import { useWattosChanceCubesStore } from '../../../../store/useWattosChanceCubesStore'
-import { createHitSound } from '../../../../utils/createHitSound'
+import { createHitSound } from '../../../../utils/audio/createHitSound'
 
 const MODEL_PATH = '/models/mos_espa/chance_cube.glb'
 const POSITION: [number, number, number] = [0, 3, 0]

@@ -5,7 +5,7 @@ import { useEffect } from "react"
 import Graffiti from "../../props/Graffiti"
 import graffitiImage from '../../../assets/graffiti/graffiti_5.webp'
 
-const MODEL_PATH = '/models/obi_wans_hut.glb'
+const MODEL_PATH = '/models/obi_wans_hut/obi_wans_hut.glb'
 const POSITION: [number, number, number] = [0, -0.25, 0]
 const ROTATION: [number, number, number] = [0, 3.5, 0]
 

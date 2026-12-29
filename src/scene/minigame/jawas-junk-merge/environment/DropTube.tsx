@@ -6,7 +6,7 @@ type DropTubeProps = {
     position: [number, number, number]
 }
 
-const MODEL_PATH = '/models/jawa_tube.glb'
+const MODEL_PATH = '/models/jawas/jawa_tube.glb'
 
 function DropTube({position} : DropTubeProps) {
 

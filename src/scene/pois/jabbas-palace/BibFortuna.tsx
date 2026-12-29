@@ -101,7 +101,7 @@ function BibFortuna() {
             scale={1.2}
             colliderRadius={8}
             voiceVolume={0.7}
-            modelPath="/models/bib_fortuna.glb"
+            modelPath="/models/jabbas_palace/bib_fortuna.glb"
             onInteract={talkToBib}
         />
     )

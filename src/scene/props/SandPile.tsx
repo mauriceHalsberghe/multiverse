@@ -2,7 +2,7 @@ import { useGLTF } from "@react-three/drei";
 import { useMemo } from "react";
 import * as THREE from 'three'
 
-const MODEL_PATH = '/models/sand_pile.glb'
+const MODEL_PATH = '/models/props/sand_pile.glb'
 
 type SandPileProps = {
     position: [number, number, number]

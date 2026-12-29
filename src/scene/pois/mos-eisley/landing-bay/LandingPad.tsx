@@ -1,11 +1,10 @@
 import { useGLTF } from '@react-three/drei'
 import { CylinderCollider, RigidBody,  } from '@react-three/rapier'
-
 import { useEffect } from 'react'
 import { configureShadows } from '../../../../utils/configureShadows'
 
 
-const MODEL_PATH = '/models/landing_pad.glb'
+const MODEL_PATH = '/models/mos_eisley/landing_pad.glb'
 
 const POSITION: [number, number, number] = [0, -2.5, 0]
 const ROTATION: [number, number, number] = [0, 0, 0]

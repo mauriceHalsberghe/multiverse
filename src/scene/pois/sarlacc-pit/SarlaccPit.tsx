@@ -2,7 +2,7 @@ import PoiLabel from "../PoiLabel";
 import { RigidBody } from "@react-three/rapier";
 import Monster from "./Monster";
 import DesertSkiff from "./DesertSkiff";
-import { LANDMARKS } from "../../../utils/landmarks";
+import { LANDMARKS } from "../../../utils/map/landmarks";
 import CargoCrate from "./CargoCrate";
 
 const POSITION = LANDMARKS.sarlacc.position

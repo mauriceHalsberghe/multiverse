@@ -1,13 +1,13 @@
-@import url("./loader.css");
-@import url("./start-screen.css");
+@import url("./screens/loader.css");
+@import url("./screens/start-screen.css");
 @import url("./poi-label.css");
 @import url("./joystick.css");
-@import url("./wattos-chance-cubes.css");
-@import url("./jawas-junk-merge.css");
-@import url("./transition.css");
-@import url("./controls.css");
+@import url("./minigame/wattos-chance-cubes.css");
+@import url("./minigame/jawas-junk-merge.css");
+@import url("./screens/transition.css");
+@import url("./screens/controls.css");
 @import url("./story.css");
-@import url("./minimap.css");
+@import url("./map/minimap.css");
 @import url("./debug.css");
 
 :root {

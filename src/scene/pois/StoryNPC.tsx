@@ -3,7 +3,7 @@ import { Clone, useGLTF } from '@react-three/drei'
 import { BallCollider, CylinderCollider, RigidBody } from '@react-three/rapier'
 import { useEffect } from 'react'
 import { configureShadows } from '../../utils/configureShadows'
-import { useInteractable } from '../../utils/useInteractable'
+import { useInteractable } from '../../utils/interaction/useInteractable'
 import { DEFAULT_VOICE_VOLUME, useStoryStore } from '../../store/useStoryStore'
 import PoiLabel from './PoiLabel'
 

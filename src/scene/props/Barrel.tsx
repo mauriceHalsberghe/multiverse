@@ -3,7 +3,7 @@ import { CylinderCollider, RigidBody } from "@react-three/rapier";
 import { useMemo } from "react";
 import * as THREE from 'three'
 
-const MODEL_PATH = '/models/barrel.glb'
+const MODEL_PATH = '/models/props/barrel.glb'
 
 type BarrelProps = {
     position: [number, number, number]

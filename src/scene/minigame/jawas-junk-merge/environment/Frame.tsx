@@ -5,7 +5,7 @@ import { useGLTF, useTexture } from '@react-three/drei'
 import symbolImage from "../../../../assets/minigames/jedi_logo.webp"
 import { SRGBColorSpace } from 'three'
 
-const MODEL_PATH = '/models/jawa_tray.glb'
+const MODEL_PATH = '/models/jawas/jawa_tray.glb'
 
 const POSITION: [number, number, number] = [0, 0, 0]
 const ROTATION: [number, number, number] = [0, 0, 0]

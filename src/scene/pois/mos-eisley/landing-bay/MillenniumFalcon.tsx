@@ -8,10 +8,10 @@ import * as THREE from 'three'
 import { useStoryStore } from '../../../../store/useStoryStore'
 import { useTransitionStore } from '../../../../store/useTransitionStore'
 import { configureShadows } from '../../../../utils/configureShadows'
-import { useInteractable } from '../../../../utils/useInteractable'
+import { useInteractable } from '../../../../utils/interaction/useInteractable'
 import PoiLabel from '../../PoiLabel'
 
-const MODEL_PATH = '/models/falcon.glb'
+const MODEL_PATH = '/models/mos_eisley/falcon.glb'
 
 const POSITION: [number, number, number] = [4, 9.8, -4]
 const ROTATION: [number, number, number] = [0, 2, 0]

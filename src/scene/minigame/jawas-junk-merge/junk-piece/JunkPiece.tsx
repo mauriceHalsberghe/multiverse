@@ -6,8 +6,8 @@ import * as THREE from 'three'
 import { useFrame } from "@react-three/fiber";
 import { FRAME_CEILING_Y, FRAME_FLOOR_Y, FRAME_INNER_HALF_WIDTH, FRAME_WORLD_POSITION } from "../environment/frameBounds";
 import { usePieceModel } from "./usePieceModel";
-import { createHitSound } from "../../../../utils/createHitSound";
-import useImpactSound from "../../../../utils/useImpactSound";
+import { createHitSound } from "../../../../utils/audio/createHitSound";
+import useImpactSound from "../../../../utils/audio/useImpactSound";
 
 type JunkPieceProps = {
     id: number;

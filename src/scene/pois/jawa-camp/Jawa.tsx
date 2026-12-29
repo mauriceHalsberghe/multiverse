@@ -11,7 +11,7 @@ type JawaProps = {
     interact?: boolean
 }
 
-const MODEL_PATH = '/models/jawa.glb'
+const MODEL_PATH = '/models/jawas/jawa.glb'
 
 function Jawa({ position, rotation = [0,0,0], scale, interact = false }: JawaProps) {
     const { scene } = useGLTF(MODEL_PATH)

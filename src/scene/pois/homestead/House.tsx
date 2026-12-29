@@ -6,7 +6,7 @@ import Graffiti from '../../props/Graffiti'
 import { configureShadows } from '../../../utils/configureShadows'
 import { useEffect } from 'react'
 
-const MODEL_PATH = '/models/house.glb'
+const MODEL_PATH = '/models/homestead/house.glb'
 const ROTATION: [number, number, number] = [0, THREE.MathUtils.degToRad(-20), 0]
 
 function House() {

@@ -1,4 +1,4 @@
-import { LANDMARKS } from "../../../utils/landmarks"
+import { LANDMARKS } from "../../../utils/map/landmarks"
 import Graffiti from "../../props/Graffiti"
 import Gate from "./Gate"
 import Palace from "./Palace"

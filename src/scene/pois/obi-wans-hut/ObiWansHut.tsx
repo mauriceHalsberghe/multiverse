@@ -1,5 +1,5 @@
 import { isStepAtLeast, useStoryStore } from "../../../store/useStoryStore"
-import { LANDMARKS } from "../../../utils/landmarks"
+import { LANDMARKS } from "../../../utils/map/landmarks"
 import Barrel from "../../props/Barrel"
 import Tower from "../homestead/Tower"
 import PoiLabel from "../PoiLabel"

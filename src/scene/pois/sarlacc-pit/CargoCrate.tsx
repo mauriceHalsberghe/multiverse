@@ -4,9 +4,9 @@ import { useMemo } from "react";
 import * as THREE from 'three'
 import PoiLabel from "../PoiLabel";
 import { useStoryStore, type CargoId } from "../../../store/useStoryStore";
-import { useInteractable } from "../../../utils/useInteractable";
+import { useInteractable } from "../../../utils/interaction/useInteractable";
 
-const MODEL_PATH = '/models/cargo_crate.glb'
+const MODEL_PATH = '/models/sarlacc_pit/cargo_crate.glb'
 
 type CrateProps = {
     id: CargoId

@@ -4,11 +4,11 @@ import { useGLTF, useAnimations, PositionalAudio } from '@react-three/drei'
 import { BallCollider, RigidBody } from '@react-three/rapier'
 
 import { configureShadows } from '../../../utils/configureShadows';
-import { isPlayer } from '../../../utils/isPlayer';
-import { killPlayer } from '../../../utils/killPlayer';
+import { isPlayer } from '../../../utils/player/isPlayer';
+import { killPlayer } from '../../../utils/player/killPlayer';
 import { useStoryStore } from '../../../store/useStoryStore';
 
-const MODEL_PATH = '/models/sarlacc.glb'
+const MODEL_PATH = '/models/sarlacc_pit/sarlacc.glb'
 const SCREAM_SOUND = '/audio/sarlacc/sarlacc_scream.mp3'
 const EAT_SOUND = '/audio/sarlacc/sarlacc_eat.mp3'
 const KILL_DELAY_MS = 1000

@@ -3,7 +3,7 @@ import { CuboidCollider, RigidBody } from "@react-three/rapier"
 import { configureShadows } from "../../../utils/configureShadows"
 import { useEffect } from "react"
 
-const MODEL_PATH = '/models/sandcrawler.glb'
+const MODEL_PATH = '/models/jawas/sandcrawler.glb'
 const POSITION: [number, number, number] = [-1, -0.2, -26]
 const ROTATION: [number, number, number] = [0, 2.1, 0]
 

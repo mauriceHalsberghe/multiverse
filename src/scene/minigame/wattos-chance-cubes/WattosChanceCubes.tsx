@@ -6,10 +6,10 @@ import WattoVoice from "./WattoVoice";
 import WattoEasterEgg from "../../easter-eggs/WattoEasterEgg";
 import DiceTray from "./environment/DiceTray";
 import Workbench from "./environment/Workbench";
-import Cogwheels from "../../props/Cogwheels";
+import Cogwheels from "./environment/Cogwheels";
 import WattosChanceCubesLogo from "./environment/WattosChanceCubesLogo";
 import { useWattosChanceCubesStore } from "../../../store/useWattosChanceCubesStore";
-import Credits from "../../props/Credits";
+import Credits from "./environment/Credits";
 import useMinigameCamera from "../../camera/useMinigameCamera";
 
 const POSITION: [number, number, number] = [500, 0, 0]

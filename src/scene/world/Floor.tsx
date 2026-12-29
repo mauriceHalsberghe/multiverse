@@ -4,7 +4,7 @@ import { DESERT_SCALE } from '../../utils/constants'
 import { configureShadows } from '../../utils/configureShadows'
 import { useEffect } from 'react'
 
-const MODEL_PATH = '/models/desert_floor_flat.glb'
+const MODEL_PATH = '/models/world/desert_floor_flat.glb'
 
 function Floor() {
     const { scene } = useGLTF(MODEL_PATH)

@@ -3,7 +3,7 @@ import { useGLTF } from '@react-three/drei'
 import { CylinderCollider, RigidBody } from '@react-three/rapier'
 import * as THREE from 'three'
 
-const MODEL_PATH = '/models/vaporizer.glb'
+const MODEL_PATH = '/models/homestead/vaporizer.glb'
 
 type TowerProps = {
     position: [number, number, number]

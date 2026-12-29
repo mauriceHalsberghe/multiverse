@@ -1,4 +1,4 @@
-import { LANDMARKS } from "../../../utils/landmarks"
+import { LANDMARKS } from "../../../utils/map/landmarks"
 import PoiLabel from "../PoiLabel"
 import Jawa from "./Jawa"
 import SandCrawler from "./SandCrawler"

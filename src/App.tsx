@@ -5,25 +5,26 @@ import Experience from './scene/Experience'
 import JoyStick from './ui/JoyStick'
 import { useIsMobile } from './utils/useIsMobile'
 import { useGameStore } from './store/useGameStore'
-import Transition from './ui/Transition'
 import { useWattosChanceCubesStore } from './store/useWattosChanceCubesStore'
 import { useJawasJunkMergeStore } from './store/useJawasJunkMergeStore'
-import WattosChanceCubesUI from './ui/WattosChanceCubesUI'
 import { Perf } from 'r3f-perf'
 import DebugUI from './ui/DebugUI'
-import Loader from './ui/Loader'
-import StartScreen from './ui/StartScreen'
-import ControlsOverlay from './ui/ControlsOverlay'
-import JawasJunkMergeUI from './ui/JawasJunkMergeUI'
-import { useInteractKey } from './utils/useInteractKey'
-import { useBlockShortcuts } from './utils/useBlockShortcuts'
-import InventoryHUD from './ui/InventoryHUD'
-import ItemToast from './ui/ItemToast'
-import Minimap from './ui/Minimap'
-import FullscreenMap from './ui/FullscreenMap'
-import DialogueCard from './ui/DialogueCard'
 import { useStoryStore } from './store/useStoryStore'
-import ObjectiveHUD from './ui/ObjectiveHUD'
+import StartScreen from './ui/screens/StartScreen'
+import ControlsOverlay from './ui/screens/ControlsOverlay'
+import Loader from './ui/screens/Loader'
+import WattosChanceCubesUI from './ui/minigame/WattosChanceCubesUI'
+import JawasJunkMergeUI from './ui/minigame/JawasJunkMergeUI'
+import Transition from './ui/screens/Transition'
+import FullscreenMap from './ui/map/FullscreenMap'
+import ObjectiveHUD from './ui/story/ObjectiveHUD'
+import InventoryHUD from './ui/story/InventoryHUD'
+import ItemToast from './ui/story/ItemToast'
+import Minimap from './ui/map/Minimap'
+import DialogueCard from './ui/story/DialogueCard'
+import { useInteractKey } from './utils/interaction/useInteractKey'
+import { useBlockShortcuts } from './utils/interaction/useBlockShortcuts'
+
 
 function ReadySignal({ onReady }: { onReady: () => void }) {
     const frames = useRef(0)
@@ -124,6 +125,7 @@ function App() {
             {gameMode === 'jawas-junk-merge' && !jawasClosing &&
                 <JawasJunkMergeUI />
             }
+
             <Transition />
 
             {started && gameMode === 'explore' && !finalePlaying &&

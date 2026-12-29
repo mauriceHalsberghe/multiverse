@@ -5,8 +5,8 @@ import { CAMERA_BLOCKER_NAME, CAMERA_ONLY_GROUPS } from '../../utils/collisionGr
 import { configureShadows } from '../../utils/configureShadows'
 import { useEffect } from 'react'
 
-const MODEL_PATH_1 = '/models/desert_wall_2.glb'
-const MODEL_PATH_2 = '/models/desert_wall_top_2.glb'
+const MODEL_PATH_1 = '/models/world/desert_wall_2.glb'
+const MODEL_PATH_2 = '/models/world/desert_wall_top_2.glb'
 
 function Wall() {
     const { scene: wallScene } = useGLTF(MODEL_PATH_1)

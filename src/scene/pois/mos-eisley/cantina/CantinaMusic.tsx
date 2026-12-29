@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { PositionalAudio } from '@react-three/drei'
 import { BallCollider } from '@react-three/rapier'
-import { isPlayer } from '../../../../utils/isPlayer'
+import { isPlayer } from '../../../../utils/player/isPlayer'
 
 const cantinaAudioUrl = '/audio/music/cantina_band.mp3'
 const REF = 50

@@ -8,10 +8,10 @@ import Desert from './world/Desert'
 import { Suspense } from 'react'
 import Homestead from './pois/homestead/Homestead'
 import SarlaccPit from './pois/sarlacc-pit/SarlaccPit'
-import R2Unit from './props/R2Unit'
-import EscapePod from './props/EscapePod'
+import R2Unit from './props/landmarks/R2Unit'
+import EscapePod from './props/landmarks/EscapePod'
 import { useGLTF } from '@react-three/drei'
-import ShrubScatter from './props/ShrubScatter'
+import ShrubScatter from './world/ShrubScatter'
 import Effects from './Effects'
 import MosEspa from './pois/mos-espa/MosEspa'
 import WattosChanceCubes from './minigame/wattos-chance-cubes/WattosChanceCubes'
@@ -25,7 +25,7 @@ import JawaCamp from './pois/jawa-camp/JawaCamp'
 import ObiWansHut from './pois/obi-wans-hut/ObiWansHut'
 import JabbasPalace from './pois/jabbas-palace/JabbasPalace'
 import MosEisley from './pois/mos-eisley/MosEisley'
-import TieFighter from './props/TieFighter'
+import TieFighter from './props/landmarks/TieFighter'
 
 type ExperienceProps = {
     orbitControlsEnabled: boolean
@@ -40,7 +40,7 @@ function getJunkMergeFov(aspect: number) {
 function Experience({ orbitControlsEnabled, debugEnabled }: ExperienceProps) {
 
     const vehiclePosition = useRef(new THREE.Vector3(0, 2, 0))
-    const { scene: groundScene } = useGLTF('/models/desert_floor_flat.glb')
+    const { scene: groundScene } = useGLTF('/models/world/desert_floor_flat.glb')
     const playerBody = useRef<RapierRigidBody>(null!)
     const gameMode = useGameStore((state) => state.gameMode)
     const currentFov = useRef<number | null>(null)

@@ -6,7 +6,7 @@ import PoiLabel from "../PoiLabel"
 import { useUIStore } from "../../../store/useUIStore"
 import { useStoryStore } from "../../../store/useStoryStore"
 import { configureShadows } from "../../../utils/configureShadows"
-import { useInteractable } from "../../../utils/useInteractable"
+import { useInteractable } from "../../../utils/interaction/useInteractable"
 
 const INTERACT_ID = "watto"
 const MODEL_PATH = "/models/mos_espa/watto.glb"

@@ -104,7 +104,7 @@ function HanSolo() {
             scale={1.25}
             colliderRadius={8}
             voiceVolume={1.2}
-            modelPath="/models/han_solo.glb"
+            modelPath="/models/mos_eisley/han_solo.glb"
             visible={!onBoard}
             onInteract={talkToHan}
         />

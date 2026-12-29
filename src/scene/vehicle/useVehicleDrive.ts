@@ -5,8 +5,8 @@ import useVehicleControls from './useVehicleControls'
 import { useGameStore } from '../../store/useGameStore'
 import { useStoryStore } from '../../store/useStoryStore'
 import { useUIStore } from '../../store/useUIStore'
-import { playerPosition, playerRotation } from '../../utils/playerPosition'
-import { SPAWN_POSITION, SPAWN_ROTATION } from '../../utils/playerSpawn'
+import { playerPosition, playerRotation } from '../../utils/player/playerPosition'
+import { SPAWN_POSITION, SPAWN_ROTATION } from '../../utils/player/playerSpawn'
 
 const ACCELERATION = 70
 const BOOST_ACCELERATION = 120

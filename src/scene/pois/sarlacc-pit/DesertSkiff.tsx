@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 import * as THREE from 'three'
 import { configureShadows } from "../../../utils/configureShadows";
 
-const MODEL_PATH = '/models/desert_skiff.glb';
+const MODEL_PATH = '/models/sarlacc_pit/desert_skiff.glb';
 const LOCAL_OFFSET: [number, number, number] = [0, 25, 0];
 const SKIFF_SCALE = 15;
 

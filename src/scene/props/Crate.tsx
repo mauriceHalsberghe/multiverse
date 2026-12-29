@@ -3,7 +3,7 @@ import { CuboidCollider, RigidBody } from "@react-three/rapier";
 import { useMemo } from "react";
 import * as THREE from 'three'
 
-const MODEL_PATH = '/models/crate.glb'
+const MODEL_PATH = '/models/props/crate.glb'
 
 type CrateProps = {
     position: [number, number, number]

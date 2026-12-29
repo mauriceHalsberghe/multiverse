@@ -12,7 +12,7 @@ import Crate from '../../../props/Crate'
 import PoiLabel from '../../PoiLabel'
 import Graffiti from '../../../props/Graffiti'
 
-const MODEL_PATH = '/models/cantina.glb'
+const MODEL_PATH = '/models/mos_eisley/cantina.glb'
 
 const POSITION: [number, number, number] = [-10.5, 0, 13]
 const ROTATION: [number, number, number] = [0, -3, 0]
