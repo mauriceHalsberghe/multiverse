@@ -58,6 +58,7 @@ npm run dev
 ### Textures:
 
 - [Keith Haring Graffiti](https://www.sergent-tobogo.com/tee-shirt/star-wars-haring/)
+- [Boonta Eve Graffiti](https://www.etsy.com/listing/4561482817/boonta-eve-classic-1983-poster-retro-sci)
 
 ### Audio:
 
@@ -69,7 +70,7 @@ npm run dev
 - [Minigame collisions](https://dice3d.app/)
 - [Jawa ping](https://freesound.org/people/rhodesmas/sounds/342758/)
 
-#### Voices of Obi-Wan Kenobi, Han Solo, Watto and Bib Fortuna:
+#### Voices of Obi-Wan Kenobi, Han Solo, Watto and Bib Fortuna:230468
 [101SoundBoards](https://www.101soundboards.com/tts) 
 
 #### Voice of Bero:

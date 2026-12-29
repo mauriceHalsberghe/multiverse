@@ -1,10 +1,13 @@
 import { LANDMARKS } from "../../../utils/landmarks"
+import Graffiti from "../../props/Graffiti"
 import Tower from "../homestead/Tower"
 import House2 from "../mos-espa/House2"
 import House3 from "../mos-espa/House3"
 import PoiLabel from "../PoiLabel"
 import Cantina from "./cantina/Cantina"
 import LandingBay from "./landing-bay/LandingBay"
+import graffitiImage from '../../../assets/graffiti/graffiti_9.webp'
+
 
 const POSITION = LANDMARKS.mos_eisley.position
 const ROTATION: [number, number, number] = [0, 0, 0]
@@ -26,6 +29,15 @@ function MosEisley() {
 
 
             <Tower position={[9, 0, 45]} />
+
+            <Graffiti 
+                position={[38.91, 4, -15.5]}
+                scale={[3, 4]} 
+                colliderScale={7}
+                colliderPosition={[38.91, 1, -15.5]}
+                rotateY={- Math.PI / 2}
+                image={graffitiImage}
+            />
 
         </group>
     )
