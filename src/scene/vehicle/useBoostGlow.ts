@@ -3,7 +3,6 @@ import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 import useVehicleControls from './useVehicleControls'
 
-// ignore tiny joystick offsets, so driving roughly straight counts as straight
 const INPUT_DEADZONE = 0.2
 
 function useBoostGlow(scene: THREE.Object3D) {

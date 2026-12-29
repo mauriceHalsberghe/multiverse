@@ -18,11 +18,11 @@ const ENGINE_SOUND = '/audio/effects/hover_engine.wav'
 const playBumpSound = createHitSound('/audio/effects/bump.wav')
 
 const BUMP_OPTIONS = {
-    minImpact: 6, // raise to only hear harder bumps
+    minImpact: 6,
     cooldownMs: 300,
     pitchVariation: 0.15,
     loudness: { minVolume: 0.15, maxVolume: 0.7, maxImpact: 45 },
-    ignoreVertical: true, // landing on the ground is not a bump
+    ignoreVertical: true,
 }
 
 type LandspeederProps = {

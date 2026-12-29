@@ -1,6 +1,7 @@
 import { useGLTF } from '@react-three/drei'
 import { RigidBody } from '@react-three/rapier'
 import { DESERT_SCALE } from '../../utils/constants'
+import { CAMERA_BLOCKER_NAME, CAMERA_ONLY_GROUPS } from '../../utils/collisionGroups'
 import { configureShadows } from '../../utils/configureShadows'
 import { useEffect } from 'react'
 
@@ -18,11 +19,13 @@ function Wall() {
 
     return (
         <group>
-            <RigidBody type="fixed" colliders="trimesh" scale={DESERT_SCALE}>
+            <RigidBody name={CAMERA_BLOCKER_NAME} type="fixed" colliders="trimesh" scale={DESERT_SCALE}>
                 <primitive object={wallScene} />
             </RigidBody>
 
-            <primitive object={topScene} scale={DESERT_SCALE} />
+            <RigidBody name={CAMERA_BLOCKER_NAME} type="fixed" colliders="trimesh" collisionGroups={CAMERA_ONLY_GROUPS}>
+                <primitive object={topScene} scale={DESERT_SCALE} />
+            </RigidBody>
         </group>
     )
 }

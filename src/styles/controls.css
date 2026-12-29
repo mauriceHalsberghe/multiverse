@@ -30,7 +30,7 @@
     font-family: 'Trajanus';
     letter-spacing: 5px;
     margin: 0;
-    font-size: 3rem;
+    font-size: 2.8rem;
 }
 
 .controls__item {
@@ -52,6 +52,7 @@
 
 .controls__image {
     max-width: 200px;
+    pointer-events: none;
 }
 
 .controls__description {

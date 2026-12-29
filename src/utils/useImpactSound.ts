@@ -4,11 +4,10 @@ import { useBeforePhysicsStep, type RapierRigidBody } from '@react-three/rapier'
 import type { createHitSound } from './createHitSound'
 
 type ImpactSoundOptions = {
-    minImpact: number // speed lost in the hit, softer hits stay silent
+    minImpact: number 
     cooldownMs: number
     pitch?: number
     pitchVariation?: number
-    // Makes harder hits louder: minVolume at minImpact, up to maxVolume at maxImpact
     loudness?: { minVolume: number; maxVolume: number; maxImpact: number }
     ignoreVertical?: boolean
 }
@@ -27,7 +26,6 @@ function useImpactSound(
         velocityBefore.current = { x, y, z }
     })
 
-    // The sudden change in velocity tells how hard the hit was, so rolling, scraping and settling stay silent
     return () => {
         const velocity = body.current?.linvel()
         const before = velocityBefore.current

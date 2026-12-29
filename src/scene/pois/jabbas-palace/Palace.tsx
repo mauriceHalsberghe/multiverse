@@ -1,4 +1,6 @@
 import { useGLTF } from "@react-three/drei"
+import { RigidBody } from "@react-three/rapier"
+import { CAMERA_BLOCKER_NAME, CAMERA_ONLY_GROUPS } from "../../../utils/collisionGroups"
 import { configureShadows } from "../../../utils/configureShadows"
 import { useEffect } from "react"
 
@@ -14,10 +16,17 @@ function Palace() {
     }, [scene])
 
     return (
-        <mesh position={POSITION} rotation={ROTATION} scale={1.5}>
-
+        <RigidBody
+            name={CAMERA_BLOCKER_NAME}
+            type="fixed"
+            colliders="trimesh"
+            position={POSITION}
+            rotation={ROTATION}
+            scale={1.5}
+            collisionGroups={CAMERA_ONLY_GROUPS}
+        >
             <primitive object={scene} />
-        </mesh>
+        </RigidBody>
     )
 }
 

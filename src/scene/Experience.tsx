@@ -18,7 +18,7 @@ import WattosChanceCubes from './minigame/wattos-chance-cubes/WattosChanceCubes'
 import { useGameStore } from '../store/useGameStore'
 import { useStoryStore } from '../store/useStoryStore'
 import AsciiEasterEgg from './easter-eggs/AsciiEasterEgg'
-import useFollowCamera from './camera/useFollowCamera'
+import FollowCamera from './camera/FollowCamera'
 import JawasJunkMerge from './minigame/jawas-junk-merge/JawasJunkMerge'
 import { CAMERA_DISTANCE, CAMERA_MIN_FOV, FRAME_OUTER_HALF_WIDTH } from './minigame/jawas-junk-merge/environment/frameBounds'
 import JawaCamp from './pois/jawa-camp/JawaCamp'
@@ -47,8 +47,6 @@ function Experience({ orbitControlsEnabled, debugEnabled }: ExperienceProps) {
 
     const finalePlaying = useStoryStore((state) => state.finalePlaying)
 
-    useFollowCamera(!orbitControlsEnabled && gameMode === 'explore' && !finalePlaying, playerBody)
-
     useFrame((state) => {
         const camera = state.camera
         if (!(camera instanceof THREE.PerspectiveCamera)) return
@@ -73,6 +71,11 @@ function Experience({ orbitControlsEnabled, debugEnabled }: ExperienceProps) {
                     <Landspeeder
                         body={playerBody}
                         vehiclePosition={vehiclePosition}
+                    />
+
+                    <FollowCamera
+                        enabled={!orbitControlsEnabled && gameMode === 'explore' && !finalePlaying}
+                        body={playerBody}
                     />
 
                     {/* POI's */}

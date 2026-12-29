@@ -16,6 +16,7 @@ import StartScreen from './ui/StartScreen'
 import ControlsOverlay from './ui/ControlsOverlay'
 import JawasJunkMergeUI from './ui/JawasJunkMergeUI'
 import { useInteractKey } from './utils/useInteractKey'
+import { useBlockShortcuts } from './utils/useBlockShortcuts'
 import InventoryHUD from './ui/InventoryHUD'
 import ItemToast from './ui/ItemToast'
 import Minimap from './ui/Minimap'
@@ -35,6 +36,7 @@ function ReadySignal({ onReady }: { onReady: () => void }) {
 
 function App() {
     useInteractKey()
+    useBlockShortcuts()
     const [orbitControlsEnabled, setOrbitControlsEnabled] = useState(false)
     const [hitBoxEnabled, seHitBoxEnabled] = useState(false)
     const debugEnabled = import.meta.env.DEV && import.meta.env.VITE_DEBUG === 'true'

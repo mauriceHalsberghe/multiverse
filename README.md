@@ -68,7 +68,6 @@ npm run dev
 - [Princess Leia](https://www.youtube.com/watch?v=erpfWgd-v6A)
 - [Minigame collisions](https://dice3d.app/)
 - [Jawa ping](https://freesound.org/people/rhodesmas/sounds/342758/)
-- [Collide](https://freesound.org/people/ui-hater2012/sounds/842572/)
 
 #### Voices of Obi-Wan Kenobi, Han Solo, Watto and Bib Fortuna:
 [101SoundBoards](https://www.101soundboards.com/tts) 

@@ -1,4 +1,5 @@
 import wasdImage from "../assets/controls/controls_wasd.webp";
+import shiftImage from "../assets/controls/controls_shift.webp";
 import eImage from "../assets/controls/controls_e.webp";
 import mImage from "../assets/controls/controls_m.webp";
 import { useIsMobile } from "../utils/useIsMobile";
@@ -60,6 +61,20 @@ function ControlsOverlay() {
                         <div className="controls__item">
                             <img
                                 className="controls__image"
+                                src={shiftImage}
+                                alt="Shift key"
+                            />
+
+                            <div className="controls__description">
+                                <h3 className="controls__item-title">
+                                    Boost
+                                </h3>
+                            </div>
+                        </div>
+
+                        <div className="controls__item">
+                            <img
+                                className="controls__image"
                                 src={eImage}
                                 alt="E key"
                             />
@@ -71,7 +86,7 @@ function ControlsOverlay() {
                             </div>
                         </div>
 
-                    <div className="controls__item">
+                        <div className="controls__item">
                             <img
                                 className="controls__image"
                                 src={mImage}
