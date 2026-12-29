@@ -8,17 +8,12 @@ type InteractableOptions = {
     id: string
     promptDesktop: string
     promptMobile: string
-    // Text on the mobile interact button
     buttonLabel: string
-    // Set to false while there is nothing to do here, even if the player is in the zone
     enabled?: boolean
     onInteract: () => void
     onEnter?: () => void
 }
 
-// Makes a sensor collider interactable with E or the mobile button.
-// Spread sensorProps on the collider and render prompt in a PoiLabel when it isn't null.
-// In overlapping zones only the active one gets a prompt, so the label always matches what E does.
 export function useInteractable({
     id,
     promptDesktop,
@@ -35,7 +30,6 @@ export function useInteractable({
 
     const available = nearby && enabled
 
-    // Removing is separate from setting, so a changed label or action keeps its place in the list
     useEffect(() => {
         if (!available) return
         return () => useUIStore.getState().removeInteractable(id)

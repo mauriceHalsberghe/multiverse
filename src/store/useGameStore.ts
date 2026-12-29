@@ -2,7 +2,6 @@ import { create } from 'zustand'
 
 export type GameMode = 'explore' | 'wattos-chance-cubes' | "jawas-junk-merge"
 
-// dead: frozen until the screen is black, respawning: moved to the spawn point on the next physics step
 export type PlayerState = 'alive' | 'dead' | 'respawning'
 
 type GameStore = {

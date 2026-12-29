@@ -63,7 +63,6 @@ function useVehicleDrive(
             rb.setLinvel(currentVelocity, true)
         }
 
-        // Also hold the speeder still while an NPC dialogue card or the map is open, the player is dead or the finale plays
         const { activeDialogue, finalePlaying } = useStoryStore.getState()
         const { mapOpen } = useUIStore.getState()
         if (gameMode !== 'explore' || playerState === 'dead' || activeDialogue || finalePlaying || mapOpen) {

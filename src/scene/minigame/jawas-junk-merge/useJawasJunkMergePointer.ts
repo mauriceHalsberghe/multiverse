@@ -7,7 +7,6 @@ import { FRAME_WORLD_POSITION, MOVE_STEP } from "./environment/frameBounds"
 const PLAY_PLANE = new THREE.Plane(new THREE.Vector3(0, 0, 1), -FRAME_WORLD_POSITION[2])
 const MAX_STEPS_PER_EVENT = 300
 
-// Mouse: hovering aims. Touch: press or swipe to aim, lift the finger to drop.
 function useJawasJunkMergePointer(enabled: boolean, onMove: (direction: number) => void, onDrop: () => void) {
     const camera = useThree((s) => s.camera)
     const domElement = useThree((s) => s.gl.domElement)
@@ -19,7 +18,6 @@ function useJawasJunkMergePointer(enabled: boolean, onMove: (direction: number) 
         const ndc = new THREE.Vector2()
         const hit = new THREE.Vector3()
 
-        // The finger that is currently aiming, other fingers are ignored
         let aimingPointerId: number | null = null
 
         const aimAt = (event: PointerEvent) => {
@@ -50,7 +48,6 @@ function useJawasJunkMergePointer(enabled: boolean, onMove: (direction: number) 
         const handlePointerDown = (event: PointerEvent) => {
             if (event.pointerType === "mouse" || aimingPointerId !== null) return
 
-            // Tapping a button (close, restart) should not drop a piece
             if (event.target instanceof Element && event.target.closest("button")) return
 
             aimingPointerId = event.pointerId
@@ -68,7 +65,6 @@ function useJawasJunkMergePointer(enabled: boolean, onMove: (direction: number) 
             onDrop()
         }
 
-        // The browser took over the touch (e.g. a system gesture), so don't drop
         const handlePointerCancel = (event: PointerEvent) => {
             if (event.pointerId === aimingPointerId) aimingPointerId = null
         }

@@ -11,7 +11,6 @@ import { useStoryStore } from '../../../store/useStoryStore';
 const MODEL_PATH = '/models/sarlacc.glb'
 const SCREAM_SOUND = '/audio/sarlacc/sarlacc_scream.mp3'
 const EAT_SOUND = '/audio/sarlacc/sarlacc_eat.mp3'
-// The player dies when still touching the monster after this long
 const KILL_DELAY_MS = 1000
 
 type Actions = Record<string, THREE.AnimationAction | null>

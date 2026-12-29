@@ -7,7 +7,6 @@ const ROTATION: [number, number, number] = [0, 4, 0]
 const KNOWN_NAME = 'Obi-Wan Kenobi'
 const UNKNOWN_NAME = 'Old Ben'
 
-// The player only learns who Old Ben is from Leia's message in R2
 const knowsObiWan = (step: StoryStep) => isStepAtLeast(step, 'visit_ben')
 
 function talkToObiWan() {

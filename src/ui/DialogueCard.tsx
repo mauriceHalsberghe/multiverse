@@ -8,7 +8,6 @@ function DialogueCard() {
     const lineIndex = useStoryStore((state) => state.dialogueLine)
     const isMobile = useUIStore((state) => state.isMobile)
 
-    // A single file keeps playing across lines, a list switches clip with each line
     const clipIndex = Array.isArray(dialogue?.audio) ? lineIndex : 0
 
     useEffect(() => {
@@ -16,7 +15,6 @@ function DialogueCard() {
         if (!clip) return
 
         const audio = new Audio(clip)
-        // The browser throws an error outside 0-1
         audio.volume = Math.min(1, Math.max(0, dialogue?.volume ?? DEFAULT_VOICE_VOLUME))
         audio.play().catch(() => {})
 

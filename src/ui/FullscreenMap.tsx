@@ -8,7 +8,6 @@ import MapLandmarks from "./MapLandmarks"
 function MapView({ onClose }: { onClose: () => void }) {
     const playerRef = useRef<HTMLDivElement>(null)
 
-    // The speeder stands still while the map is open, so placing the arrow once is enough
     useEffect(() => {
         const arrow = playerRef.current
         if (!arrow) return
@@ -23,7 +22,6 @@ function MapView({ onClose }: { onClose: () => void }) {
             className="fullscreen-map"
             aria-label="Map"
             onClick={(event) => {
-                // Only clicks next to the panel, not on the map itself
                 if (event.target === event.currentTarget) onClose()
             }}
         >
@@ -41,7 +39,6 @@ function MapView({ onClose }: { onClose: () => void }) {
     )
 }
 
-// Large map as high as the screen, opened with M, by clicking the minimap or with the button on mobile.
 function FullscreenMap() {
     const isMobile = useUIStore((state) => state.isMobile)
     const mapOpen = useUIStore((state) => state.mapOpen)
@@ -55,7 +52,6 @@ function FullscreenMap() {
         const onKeyDown = (event: KeyboardEvent) => {
             if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return
 
-            // key instead of code, because the M is in a different place on AZERTY
             if (event.key.toLowerCase() === 'm') {
                 setMapOpen(!useUIStore.getState().mapOpen)
             } else if (event.key === 'Escape') {

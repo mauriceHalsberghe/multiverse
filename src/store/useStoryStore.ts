@@ -179,7 +179,6 @@ export const useStoryStore = create<StoryStore>()(
                 })
             },
 
-            // Puts every crate back at the pit, also when all of them were already collected
             loseCargo: () => {
                 const { step, cargoFound } = get()
                 if (step !== 'find_cargo' && step !== 'return_cargo') return
@@ -192,8 +191,6 @@ export const useStoryStore = create<StoryStore>()(
                 set({ step: 'board_falcon' })
             },
 
-            // Starts the finale. The disc only leaves the inventory in completeChapter1,
-            // so a reload during the finale doesn't lose it (finalePlaying isn't saved).
             handOverDisc: () => {
                 const { step, finalePlaying } = get()
                 if (step !== 'board_falcon' || finalePlaying) return
@@ -210,7 +207,6 @@ export const useStoryStore = create<StoryStore>()(
             openDialogue: (dialogue) => set({ activeDialogue: dialogue, dialogueLine: 0 }),
             setDialogueVolume: (volume) =>
                 set((s) => (s.activeDialogue ? { activeDialogue: { ...s.activeDialogue, volume } } : s)),
-            // Shows the next line, or closes the dialogue after the last one
             advanceDialogue: () => {
                 const { activeDialogue, dialogueLine, closeDialogue } = get()
                 if (!activeDialogue) return

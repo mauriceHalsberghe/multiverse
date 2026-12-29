@@ -80,7 +80,7 @@ function R2Unit() {
 
     const canInspect = useStoryStore((s) => s.step !== 'talk_beru')
     const canInstall = useStoryStore((s) => s.step === 'return_r2' && !s.chipInstalled)
-    // True while a sound or hologram is playing, hides the prompt until it's done
+
     const [busy, setBusy] = useState(false)
     const [hologram, setHologram] = useState<'broken' | 'message' | null>(null)
     const sequenceTimeout = useRef<number | undefined>(undefined)
@@ -110,7 +110,6 @@ function R2Unit() {
 
     useEffect(() => () => window.clearTimeout(sequenceTimeout.current), [])
 
-    // Plays a sound and calls onDone when it has finished
     const playSound = (audio: THREE.PositionalAudio | null, onDone: () => void) => {
         if (audio && !audio.isPlaying) audio.play()
 
@@ -121,7 +120,6 @@ function R2Unit() {
         }, (audio?.buffer?.duration ?? 4) * 1000)
     }
 
-    // Shows the hologram for as long as its sound lasts
     const playHologram = (type: 'broken' | 'message', onDone: () => void) => {
         setHologram(type)
         playSound(type === 'broken' ? hologramBrokenSound.current : hologramSound.current, () => {
@@ -165,7 +163,6 @@ function R2Unit() {
                 return
             }
 
-            // Chip is in but the disc was never picked up (e.g. reload during the message)
             if (step === 'return_r2') {
                 playHologram('message', showDiscMessage)
                 return

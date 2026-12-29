@@ -123,7 +123,6 @@ function App() {
             }
             <Transition />
 
-            {/* Before ObjectiveHUD, so the objective can make room for the mobile map button */}
             {started && gameMode === 'explore' && !finalePlaying &&
                 <FullscreenMap />
             }

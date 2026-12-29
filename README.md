@@ -7,15 +7,15 @@ An interactive 3D experience built around **Tatooine**. Explore the environment,
 ## Features
 
 - Interactive 3D environment created with Blender.
-- Multiple points of interest with HTML information panels.
+- Multiple points of interest and a minimap.
 - Smooth camera animations using GSAP.
 - Physics-based minigame powered by Rapier.
 - Ambient audio and interactive sound effects.
-- [Other unique features or easter eggs.]
+- Easter eggs to try and find.
 
 ##  Live Experience
 
-**Live URL:** [Tatooine Traveler](https://tatooine-traveler.vercel.app/)
+**Live URL:** [tatooine-traveler.mauriceh.be](https://tatooine-traveler.mauriceh.be/)
 
 ## Technologies
 
@@ -46,9 +46,8 @@ npm run dev
 | Action | Control |
 |---|---|
 | Movement | [WASD / Arrow keys] |
-| Camera | [Mouse] |
-| Interact | [Left click] |
-| [Other action] | [Key / Input] |
+| Interact | E |
+| Open minimap | M |
 
 ## Credits & Assets
 
@@ -66,8 +65,9 @@ npm run dev
 - [Sarlacc Monster](https://freesound.org/people/bananplyte/sounds/452158/)
 - [R2-D2](https://freesound.org/people/mik300z/sounds/103525/?)
 - [CD insert](https://freesound.org/people/Zappa_Was_God/sounds/99792/?)
+- [Princess Leia](https://www.youtube.com/watch?v=erpfWgd-v6A)
 
-#### Voices of Watto, Obi-Wan Kenobi, Han Solo:
+#### Voices of Obi-Wan Kenobi, Han Solo, Watto and Bib Fortuna:
 [101SoundBoards](https://www.101soundboards.com/tts) 
 
 #### Voice of Bero:

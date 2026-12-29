@@ -176,7 +176,6 @@ export const useJawasJunkMergeStore = create<JawasJunkMergeStore>()(
                     nextScorePopupId: nextScorePopupId + 1,
                 })
 
-                // grantVent only does something while the story step is get_vent
                 if (nextLevel >= INTAKE_VENT_LEVEL) useStoryStore.getState().grantVent()
             },
 

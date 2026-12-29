@@ -16,14 +16,12 @@ function WattosChanceCubesResult() {
 
     const closing = mounted && !showResult
 
-    //fade out
     useEffect(() => {
         if (!closing) return
         const timer = window.setTimeout(() => setMounted(false), 200)
         return () => window.clearTimeout(timer)
     }, [closing])
 
-    //hide toast after 1s
     useEffect(() => {
         if (!showResult || !lastWon) return
         const timer = window.setTimeout(dismissResult, 1000)

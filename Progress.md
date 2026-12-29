@@ -1,8 +1,8 @@
 # Progress and Ideas
 
 ## Feedback le teach
-- [ ] Smaller map / fast-travel
-- [ ] Storyline
+- [x] Smaller map
+- [x] Storyline
 - [ ] More details to fill up map
 
 ## Gameplay
@@ -10,23 +10,23 @@
 - [x] Movement
 - [x] Effects
 - [ ] Dust trail
-- [ ] Minimap
+- [x] Minimap
 - [ ] Settings
 - [ ] Achievements
 
 ## Landmarks
 
 - [x] Lars' Homestead
-- [ ] Mos Eisley (story: Han, docking bay + Millennium Falcon)
+- [x] Mos Eisley (story: Han, docking bay + Millennium Falcon)
 - [x] Mos Espa
-- [ ] Jabba's Palace (story: exterior + gate)
+- [x] Jabba's Palace (story: exterior + gate)
 - [x] Sandcrawler + Jawa's
 - [x] Sarlacc Pit
-- [ ] Obi-Wan's hut (story)
+- [x] Obi-Wan's hut (story)
 - [ ] Tusken Raider Camp
 - [ ] Podracing finishline
 - [x] Escape Pod
-- [ ] Tie- [ ]Fighter (port or crashed)
+- [x] Tie-Fighter (crashed)
 
 ## Minigame
 
@@ -52,7 +52,7 @@ Drop and merge different junk items to earn points
 11. Complete podracer engine (bonus: speeder boost)
 
 
-## Easter eggs
+## Easter eggs ideas
 
 - [ ] Welcome to Tatooine sign
 - [ ] Speeder horn (H key)
@@ -62,5 +62,3 @@ Drop and merge different junk items to earn points
 - [ ] Class inside joke
 - [ ] Initials in the sand
 - [ ] Idle too long: tumbleweed
-
-

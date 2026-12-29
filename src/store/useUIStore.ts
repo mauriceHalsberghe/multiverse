@@ -16,8 +16,6 @@ type UIStore = {
     requestWattosChanceCubes: () => void
     requestJawasJunkMerge: () => void
 
-    // Everything the player can interact with right now, the last one entered is the active one.
-    // Filled by useInteractable
     interactables: Interactable[]
     setInteractable: (interactable: Interactable) => void
     removeInteractable: (id: string) => void
@@ -51,7 +49,6 @@ export const useUIStore = create<UIStore>((set) => ({
 
     interactables: [],
 
-    // Updates in place when the id is already in the list, so it doesn't become active again
     setInteractable: (interactable) => set(({ interactables }) => ({
         interactables: interactables.some(({ id }) => id === interactable.id)
             ? interactables.map((item) => item.id === interactable.id ? interactable : item)

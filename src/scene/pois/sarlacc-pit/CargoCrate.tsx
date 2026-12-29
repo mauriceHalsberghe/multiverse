@@ -15,7 +15,6 @@ type CrateProps = {
     scale?: number;
 }
 
-// Unmounts the crate when it's collected, so it starts fresh if the cargo is lost and it comes back
 function CargoCrate(props: CrateProps) {
     const collected = useStoryStore((s) => s.cargoFound.includes(props.id))
     return collected ? null : <Crate {...props} />

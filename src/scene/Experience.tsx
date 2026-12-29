@@ -32,7 +32,6 @@ type ExperienceProps = {
     debugEnabled: boolean
 }
 
-// Widens the view on narrow (portrait) screens so the whole frame stays visible
 function getJunkMergeFov(aspect: number) {
     const fovToFitWidth = 2 * Math.atan(FRAME_OUTER_HALF_WIDTH / CAMERA_DISTANCE / aspect)
     return Math.max(CAMERA_MIN_FOV, THREE.MathUtils.radToDeg(fovToFitWidth))
@@ -46,7 +45,6 @@ function Experience({ orbitControlsEnabled, debugEnabled }: ExperienceProps) {
     const gameMode = useGameStore((state) => state.gameMode)
     const currentFov = useRef<number | null>(null)
 
-    // The Falcon controls the camera during the finale
     const finalePlaying = useStoryStore((state) => state.finalePlaying)
 
     useFollowCamera(!orbitControlsEnabled && gameMode === 'explore' && !finalePlaying, playerBody)
@@ -110,8 +108,6 @@ function Experience({ orbitControlsEnabled, debugEnabled }: ExperienceProps) {
 
         </Suspense>
 
-        {/* Keep outside Suspense: when a minigame suspends to load its models, React runs the
-            layout effect cleanups inside the boundary, which permanently empties the EffectGroup passes */}
         <Effects />
         </>
     )

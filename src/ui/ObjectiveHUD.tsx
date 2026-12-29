@@ -13,7 +13,6 @@ function ObjectiveHUD () {
     const showStoryComplete = useStoryStore((state) => state.showStoryComplete)
     const transitionActive = useTransitionStore((state) => state.active)
 
-    // Start counting once the screen is visible again after the finale
     useEffect(() => {
         if (!showStoryComplete || transitionActive) return
 
