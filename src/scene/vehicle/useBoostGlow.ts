@@ -3,6 +3,9 @@ import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 import useVehicleControls from './useVehicleControls'
 
+// ignore tiny joystick offsets, so driving roughly straight counts as straight
+const INPUT_DEADZONE = 0.2
+
 function useBoostGlow(scene: THREE.Object3D) {
     const getControls = useVehicleControls()
     const boostCenter = useRef<THREE.Object3D | null>(null)
@@ -27,7 +30,7 @@ function useBoostGlow(scene: THREE.Object3D) {
     useFrame((_, delta) => {
         if (!boostCenter.current || !boostLeft.current || !boostRight.current) return
 
-        const { throttle, steer } = getControls()
+        const { throttle, steer, boost } = getControls()
 
         const fade = (object: THREE.Object3D, visible: boolean) => {
             object.traverse(child => {
@@ -44,9 +47,13 @@ function useBoostGlow(scene: THREE.Object3D) {
             })
         }
         
-        fade(boostCenter.current, throttle !== 0)
-        fade(boostLeft.current, steer < 0 || (throttle > 0 && steer === 0))
-        fade(boostRight.current, steer > 0 || (throttle > 0 && steer === 0))
+        const steeringLeft = steer > INPUT_DEADZONE
+        const steeringRight = steer < -INPUT_DEADZONE
+        const boostingStraight = boost && !steeringLeft && !steeringRight
+
+        fade(boostCenter.current, Math.abs(throttle) > INPUT_DEADZONE)
+        fade(boostLeft.current, steeringLeft || boostingStraight)
+        fade(boostRight.current, steeringRight || boostingStraight)
     })
 }
 

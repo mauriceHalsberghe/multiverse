@@ -93,6 +93,7 @@ function App() {
                     { name: 'back', keys: ['ArrowDown', 'KeyS', 's', 'S'] },
                     { name: 'left', keys: ['ArrowLeft', 'KeyA', 'a', 'A'] },
                     { name: 'right', keys: ['ArrowRight', 'KeyD', 'd', 'D'] },
+                    { name: 'boost', keys: ['ShiftLeft', 'ShiftRight', 'Shift'] },
                 ]}
             >
                 <Canvas shadows camera={{ fov: 50, position: [0, 6, 10] }}>

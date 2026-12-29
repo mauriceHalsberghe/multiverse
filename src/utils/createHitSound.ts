@@ -7,7 +7,6 @@ function getContext() {
     return ctx
 }
 
-// Browsers only allow audio after a user gesture, so loading waits for the first one
 function onFirstGesture(callback: () => void) {
     const events = ['pointerdown', 'keydown', 'touchstart'] as const
     const onGesture = () => {
@@ -17,7 +16,6 @@ function onFirstGesture(callback: () => void) {
     events.forEach(e => window.addEventListener(e, onGesture, { passive: true }))
 }
 
-/** Returns a function that plays the sound, throttled per sound. Pitch is random unless a playback rate is given. */
 export function createHitSound(url: string) {
     let buffer: AudioBuffer | null = null
     let lastHit = 0
@@ -33,7 +31,7 @@ export function createHitSound(url: string) {
         }
     })
 
-    return (playbackRate = 1 + Math.random() * 0.5) => {
+    return (playbackRate = 1 + Math.random() * 0.5, volume = 1) => {
         const now = performance.now()
         if (!ctx || !buffer || ctx.state !== 'running' || now - lastHit < THROTTLE_MS) return
         lastHit = now
@@ -41,7 +39,10 @@ export function createHitSound(url: string) {
         const src = ctx.createBufferSource()
         src.buffer = buffer
         src.playbackRate.value = playbackRate
-        src.connect(ctx.destination)
+
+        const gain = ctx.createGain()
+        gain.gain.value = volume
+        src.connect(gain).connect(ctx.destination)
         src.start()
     }
 }

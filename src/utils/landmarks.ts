@@ -28,7 +28,7 @@ export const LANDMARKS = {
     },
     mos_espa:
     {
-        position: [95, 0, -50],
+        position: [80, 0, -60],
         label: 'Mos Espa',
         type: 'poi',
         labelPing: ['get_chip']

@@ -2,7 +2,7 @@ import { useKeyboardControls } from '@react-three/drei'
 import { useGameStore } from '../../store/useGameStore'
 import { useUIStore } from '../../store/useUIStore'
 
-type VehicleControl = 'forward' | 'back' | 'left' | 'right'
+type VehicleControl = 'forward' | 'back' | 'left' | 'right' | 'boost'
 
 const joystickInput = { x: 0, y: 0 }
 
@@ -23,24 +23,27 @@ function useVehicleControls() {
     return () => {
 
         if (!started) {
-            return { throttle: 0, steer: 0 }
+            return { throttle: 0, steer: 0, boost: false }
         }
 
         if (gameMode !== 'explore') {
-            return { throttle: 0, steer: 0 }
+            return { throttle: 0, steer: 0, boost: false }
         }
 
         if (controlsOpen || mapOpen) {
-            return { throttle: 0, steer: 0 }
+            return { throttle: 0, steer: 0, boost: false }
         }
 
         const controls = getControls()
         const keyboardThrottle = Number(controls.forward) - Number(controls.back)
         const keyboardSteer = Number(controls.left) - Number(controls.right)
 
+        const throttle = keyboardThrottle || joystickInput.y
+
         return {
-            throttle: keyboardThrottle || joystickInput.y,
+            throttle,
             steer: keyboardSteer || -joystickInput.x,
+            boost: controls.boost && throttle > 0,
         }
     }
 }

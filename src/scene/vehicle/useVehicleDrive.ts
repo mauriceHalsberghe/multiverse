@@ -8,7 +8,8 @@ import { useUIStore } from '../../store/useUIStore'
 import { playerPosition, playerRotation } from '../../utils/playerPosition'
 import { SPAWN_POSITION, SPAWN_ROTATION } from '../../utils/playerSpawn'
 
-const ACCELERATION = 80
+const ACCELERATION = 70
+const BOOST_ACCELERATION = 120
 const MAX_SPEED = 130
 const TURN_SPEED = 2
 const HORIZONTAL_DAMPING = 1.75
@@ -76,7 +77,7 @@ function useVehicleDrive(
         forward.y = 0
         forward.normalize()
 
-        const { throttle, steer } = getControls()
+        const { throttle, steer, boost } = getControls()
         if (steer !== 0) {
             yawRotation.setFromAxisAngle(up, steer * TURN_SPEED * dt)
             rotation.multiply(yawRotation)
@@ -91,12 +92,13 @@ function useVehicleDrive(
         rb.setAngvel({ x: 0, y: 0, z: 0 }, true)
 
         if (throttle !== 0) {
+            const acceleration = boost ? BOOST_ACCELERATION : ACCELERATION
             rb.wakeUp()
             rb.applyImpulse(
                 {
-                    x: forward.x * throttle * ACCELERATION * rb.mass() * dt,
-                    y: forward.y * throttle * ACCELERATION * rb.mass() * dt,
-                    z: forward.z * throttle * ACCELERATION * rb.mass() * dt,
+                    x: forward.x * throttle * acceleration * rb.mass() * dt,
+                    y: forward.y * throttle * acceleration * rb.mass() * dt,
+                    z: forward.z * throttle * acceleration * rb.mass() * dt,
                 },
                 true
             )

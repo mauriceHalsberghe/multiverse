@@ -7,6 +7,7 @@ import { useFrame } from "@react-three/fiber";
 import { FRAME_CEILING_Y, FRAME_FLOOR_Y, FRAME_INNER_HALF_WIDTH, FRAME_WORLD_POSITION } from "../environment/frameBounds";
 import { usePieceModel } from "./usePieceModel";
 import { createHitSound } from "../../../../utils/createHitSound";
+import useImpactSound from "../../../../utils/useImpactSound";
 
 type JunkPieceProps = {
     id: number;
@@ -30,38 +31,24 @@ const HIT_COOLDOWN_MS = 200
 
 const playHitSound = createHitSound('/audio/jawa/metal.mp3')
 
-function pitchForLevel(level: JunkPieceLevel) {
-    const variation = 1 + (Math.random() * 2 - 1) * PITCH_VARIATION
-    return LEVEL_1_PITCH * PITCH_STEP ** (level - 1) * variation
-}
-
 function JunkPiece({ id, position, level, merged = false, onMerge, onEscape }: JunkPieceProps) {
 
     const { radius } = PIECE_LEVELS[level - 1]
     const bodyRef = useRef<RapierRigidBody>(null)
     const meshRef = useRef<THREE.Mesh>(null)
     const colliderRef = useRef<RapierCollider>(null)
-    const lastVelocity = useRef<{ x: number; y: number } | null>(null)
-    const lastHitTime = useRef(-Infinity)
 
     const startScale = merged ? PIECE_LEVELS[level - 2].radius / radius : 1
     const scale = useRef(startScale)
 
     const model = usePieceModel(level)
 
-    // The sudden change in velocity tells how hard the hit was, so rolling and settling stay silent
-    const playImpact = () => {
-        const velocity = bodyRef.current?.linvel()
-        const before = lastVelocity.current
-        if (!velocity || !before) return
-
-        const impact = Math.hypot(velocity.x - before.x, velocity.y - before.y)
-        const now = performance.now()
-        if (impact < MIN_IMPACT || now - lastHitTime.current < HIT_COOLDOWN_MS) return
-
-        lastHitTime.current = now
-        playHitSound(pitchForLevel(level))
-    }
+    const playImpact = useImpactSound(bodyRef, playHitSound, {
+        minImpact: MIN_IMPACT,
+        cooldownMs: HIT_COOLDOWN_MS,
+        pitch: LEVEL_1_PITCH * PITCH_STEP ** (level - 1),
+        pitchVariation: PITCH_VARIATION,
+    })
 
     useFrame((_, delta) => {
         const body = bodyRef.current
@@ -86,9 +73,6 @@ function JunkPiece({ id, position, level, merged = false, onMerge, onEscape }: J
                 const k = MAX_SPEED / speed
                 body.setLinvel({ x: v.x * k, y: v.y * k, z: 0 }, true)
             }
-
-            const { x: vx, y: vy } = body.linvel()
-            lastVelocity.current = { x: vx, y: vy }
         }
 
         if (scale.current >= 1) return
