@@ -4,6 +4,7 @@ import JawasJunkMergeResult from "./JawasJunkMergeResult"
 
 import logo from '../assets/minigames/jawas_junk_merge.webp'
 import evolution from '../assets/minigames/jawas_junk_merge_evolution.webp'
+import evolutionVertical from '../assets/minigames/jawas_junk_merge_evolution_vertical.webp'
 
 
 function JawasJunkMergeUI() {
@@ -40,7 +41,10 @@ function JawasJunkMergeUI() {
             </section>
 
             <section className="jawas-junk-merge__evo">
-                <img src={evolution} />
+                <picture>
+                    <source media="(max-width: 1400px)" srcSet={evolutionVertical} />
+                    <img src={evolution} />
+                </picture>
                 <span className="jawas-junk-merge__evo-tag"></span>
                 <span className="jawas-junk-merge__evo-tag"><p>Rusty Bolt</p></span>
                 <span className="jawas-junk-merge__evo-tag"><p>O&#8209;ring</p></span>

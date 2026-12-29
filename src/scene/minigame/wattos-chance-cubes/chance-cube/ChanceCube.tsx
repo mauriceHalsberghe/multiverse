@@ -6,11 +6,13 @@ import { configureShadows } from '../../../../utils/configureShadows'
 import { useChanceCubePhysics } from './useChanceCubePhysics'
 import { useChanceCubeInput } from './useChanceCubeInput'
 import { useWattosChanceCubesStore } from '../../../../store/useWattosChanceCubesStore'
-import { playHitSound } from './hitSound'
+import { createHitSound } from '../../../../utils/createHitSound'
 
 const MODEL_PATH = '/models/mos_espa/chance_cube.glb'
 const POSITION: [number, number, number] = [0, 3, 0]
 const ROTATION: [number, number, number] = [0, Math.PI * Math.random() , 0]
+
+const playHitSound = createHitSound('/audio/watto/wood.mp3')
 
 function ChanceCube() {
     const { scene } = useGLTF(MODEL_PATH)
@@ -34,7 +36,7 @@ function ChanceCube() {
             ref={bodyRef}
             canSleep
             restitution={0.2}
-            onCollisionEnter={playHitSound}
+            onCollisionEnter={() => playHitSound()}
             onSleep={() => {
                 if (useWattosChanceCubesStore.getState().phase !== 'rolling') return
                 const face = readFaceUp(scene)

@@ -37,9 +37,7 @@ Gamble with Watto, try to guess the color correct as much times possible
 ### Jawas Junk Merge
 
 Drop and merge different junk items to earn points
-
-!! ADD SOUND !!
-
+ee
 **Levels:**
 1. Bolt
 2. O-ring
