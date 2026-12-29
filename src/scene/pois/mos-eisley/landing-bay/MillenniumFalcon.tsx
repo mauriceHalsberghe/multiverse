@@ -22,7 +22,7 @@ const INTERACT_RADIUS = 30
 const CAMERA_OFFSET = new THREE.Vector3(65, 8, 15)
 
 const FLY_VOLUME = 0.4
-const flySound = new Audio('/audio/falcon_fly.mp3')
+const flySound = new Audio('/audio/effects/falcon_fly.mp3')
 flySound.preload = 'auto'
 flySound.volume = FLY_VOLUME
 

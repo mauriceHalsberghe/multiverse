@@ -11,7 +11,7 @@ import { SPAWN_POSITION, SPAWN_ROTATION } from '../../utils/playerSpawn'
 
 const MODEL_PATH = '/models/landspeeder.glb'
 
-const ENGINE_SOUND = '/audio/hover_engine.wav'
+const ENGINE_SOUND = '/audio/effects/hover_engine.wav'
 
 type LandspeederProps = {
     body: RefObject<RapierRigidBody>

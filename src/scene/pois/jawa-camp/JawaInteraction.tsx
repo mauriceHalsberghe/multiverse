@@ -10,7 +10,7 @@ import { useInteractable } from "../../../utils/useInteractable"
 const INTERACT_ID = "jawa"
 const AUDIO_CLIPS = [
     "jawa1.mp3", "jawa2.mp3", "jawa3.mp3", "jawa4.mp3", "jawa5.mp3", "jawa6.mp3", "jawa7.mp3",
-].map((c) => `../../../audio/jawa/${c}`)
+].map((c) => `/audio/jawa/${c}`)
 
 
 function JawaInteraction() {

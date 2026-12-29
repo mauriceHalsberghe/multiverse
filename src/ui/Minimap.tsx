@@ -3,6 +3,7 @@ import { useUIStore } from "../store/useUIStore"
 import { toPercent, WORLD_HALF_SIZE } from "../utils/mapProjection"
 import { playerPosition, playerRotation } from "../utils/playerPosition"
 import { useMapAvailable } from "../utils/useMapAvailable"
+import MapImage from "./MapImage"
 import MapLandmarks from "./MapLandmarks"
 
 const VIEW_HALF_SIZE = 50
@@ -46,6 +47,7 @@ function Minimap() {
                 className="minimap__world"
                 style={{ width: `${(WORLD_HALF_SIZE / VIEW_HALF_SIZE) * 100}%` }}
             >
+                <MapImage />
                 <MapLandmarks />
             </div>
 

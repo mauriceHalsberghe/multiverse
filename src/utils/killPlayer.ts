@@ -2,7 +2,7 @@ import { useGameStore } from '../store/useGameStore'
 import { useTransitionStore } from '../store/useTransitionStore'
 
 const SCREAM_VOLUME = 0.4
-const scream = new Audio('/audio/wilhelm_scream.mp3')
+const scream = new Audio('/audio/effects/wilhelm_scream.mp3')
 scream.preload = 'auto'
 scream.volume = SCREAM_VOLUME
 

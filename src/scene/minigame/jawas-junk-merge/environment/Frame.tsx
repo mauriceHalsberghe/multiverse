@@ -2,7 +2,7 @@ import {  CuboidCollider, RigidBody,  } from '@react-three/rapier'
 import { useEffect } from 'react'
 import { configureShadows } from '../../../../utils/configureShadows'
 import { useGLTF, useTexture } from '@react-three/drei'
-import symbolImage from "../../../../assets/jedi_logo.webp"
+import symbolImage from "../../../../assets/minigames/jedi_logo.webp"
 import { SRGBColorSpace } from 'three'
 
 const MODEL_PATH = '/models/jawa_tray.glb'

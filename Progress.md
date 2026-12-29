@@ -38,6 +38,8 @@ Gamble with Watto, try to guess the color correct as much times possible
 
 Drop and merge different junk items to earn points
 
+!! ADD SOUND !!
+
 **Levels:**
 1. Bolt
 2. O-ring

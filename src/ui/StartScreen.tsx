@@ -1,6 +1,6 @@
 import { useGameStore } from '../store/useGameStore'
 import * as THREE from 'three'
-import logo from "../assets/tatooine_traveler.svg";
+import logo from "../assets/ui/tatooine_traveler.svg";
 
 function StartScreen({ ready }: { ready: boolean }) {
 

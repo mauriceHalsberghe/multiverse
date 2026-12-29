@@ -1,5 +1,5 @@
 import { useTexture } from '@react-three/drei'
-import logo from '../../../../assets/wattos_chance_cubes.webp'
+import logo from '../../../../assets/minigames/wattos_chance_cubes.webp'
 import { SRGBColorSpace } from 'three'
 import { useUIStore } from '../../../../store/useUIStore'
 

@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import PoiLabel from '../pois/PoiLabel'
 import { configureShadows } from '../../utils/configureShadows'
 import { LANDMARKS } from '../../utils/landmarks'
-import image from '../../assets/footsteps.webp'
+import image from '../../assets/props/footsteps.webp'
 import { SRGBColorSpace } from 'three'
 
 const MODEL_PATH = '/models/escape_pod.glb'

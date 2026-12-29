@@ -43,14 +43,12 @@
     box-sizing: border-box;
 }
 
-.minimap__world::before {
-    content: '';
+.minimap__image {
     position: absolute;
     left: 9.17%;
     top: 9.3%;
     width: 81.32%;
     height: 81.32%;
-    background: url('../assets/map.webp') center / 100% 100% no-repeat;
 }
 
 .minimap__landmark,
@@ -91,7 +89,7 @@
     top: 50%;
     width: 3rem;
     height: 3rem;
-    background: url('../assets/player.svg') center / contain no-repeat;
+    background: url('../assets/map/player.svg') center / contain no-repeat;
     border-radius: 0;
     z-index: 1;
 

@@ -2,8 +2,8 @@ import { useJawasJunkMergeStore } from "../store/useJawasJunkMergeStore"
 import { useIsMobile } from "../utils/useIsMobile"
 import JawasJunkMergeResult from "./JawasJunkMergeResult"
 
-import logo from '../assets/jawas_junk_merge.webp'
-import evolution from '../assets/jawas_junk_merge_evolution.webp'
+import logo from '../assets/minigames/jawas_junk_merge.webp'
+import evolution from '../assets/minigames/jawas_junk_merge_evolution.webp'
 
 
 function JawasJunkMergeUI() {

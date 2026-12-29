@@ -4,8 +4,9 @@ import { DoubleSide, SRGBColorSpace } from 'three'
 import { BallCollider } from '@react-three/rapier';
 import PoiLabel from '../pois/PoiLabel';
 import * as THREE from 'three';
-import GraffitiAudioUrl from '../../audio/spray_paint.mp3';
 import { useInteractable } from '../../utils/useInteractable';
+
+const GraffitiAudioUrl = '/audio/effects/spray_paint.mp3'
 
 type GraffitiProps = {
     position: [number, number, number]

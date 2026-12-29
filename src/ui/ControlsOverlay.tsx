@@ -1,6 +1,6 @@
-import wasdImage from "../assets/controls_wasd.webp";
-import eImage from "../assets/controls_e.webp";
-import mImage from "../assets/controls_m.webp";
+import wasdImage from "../assets/controls/controls_wasd.webp";
+import eImage from "../assets/controls/controls_e.webp";
+import mImage from "../assets/controls/controls_m.webp";
 import { useIsMobile } from "../utils/useIsMobile";
 import { useEffect, useState } from "react";
 import { useSettingsStore } from "../store/useSettingsStore";

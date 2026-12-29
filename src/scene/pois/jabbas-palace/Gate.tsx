@@ -4,7 +4,7 @@ import { configureShadows } from '../../../utils/configureShadows'
 import { useEffect } from 'react'
 
 const MODEL_PATH = '/models/jabbas_palace/jabbas_door.glb'
-const POSITION: [number, number, number] = [33, 0, -6]
+const POSITION: [number, number, number] = [24, 0, -10]
 const ROTATION: [number, number, number] = [0, -0.5, 0]
 
 function Gate() {

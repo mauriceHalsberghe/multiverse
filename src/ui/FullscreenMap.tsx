@@ -3,6 +3,7 @@ import { useUIStore } from "../store/useUIStore"
 import { toPercent } from "../utils/mapProjection"
 import { playerPosition, playerRotation } from "../utils/playerPosition"
 import { useMapAvailable } from "../utils/useMapAvailable"
+import MapImage from "./MapImage"
 import MapLandmarks from "./MapLandmarks"
 
 function MapView({ onClose }: { onClose: () => void }) {
@@ -27,6 +28,7 @@ function MapView({ onClose }: { onClose: () => void }) {
         >
             <div className="fullscreen-map__panel">
                 <div className="minimap__world fullscreen-map__world">
+                    <MapImage />
                     <MapLandmarks />
                     <div ref={playerRef} className="minimap__player" />
                 </div>
