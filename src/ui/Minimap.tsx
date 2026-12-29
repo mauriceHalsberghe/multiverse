@@ -1,6 +1,8 @@
 import { useEffect, useRef } from "react"
+import { useUIStore } from "../store/useUIStore"
 import { toPercent, WORLD_HALF_SIZE } from "../utils/mapProjection"
 import { playerPosition, playerRotation } from "../utils/playerPosition"
+import { useMapAvailable } from "../utils/useMapAvailable"
 import MapLandmarks from "./MapLandmarks"
 
 const VIEW_HALF_SIZE = 50
@@ -8,6 +10,8 @@ const VIEW_HALF_SIZE = 50
 function Minimap() {
     const worldRef = useRef<HTMLDivElement>(null)
     const playerRef = useRef<HTMLDivElement>(null)
+    const setMapOpen = useUIStore((state) => state.setMapOpen)
+    const available = useMapAvailable()
 
     useEffect(() => {
         let frame = 0
@@ -32,7 +36,11 @@ function Minimap() {
     }, [])
 
     return (
-        <div className="minimap" aria-hidden="true">
+        <div
+            className="minimap"
+            aria-hidden="true"
+            onClick={available ? () => setMapOpen(true) : undefined}
+        >
             <div
                 ref={worldRef}
                 className="minimap__world"

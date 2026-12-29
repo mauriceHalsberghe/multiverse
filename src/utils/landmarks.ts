@@ -7,8 +7,8 @@ export type Landmark = {
     minimapPosition?: position
     label: string
     type: 'poi' | 'prop'
-    // Story step from which the name is shown, leave out to always show it
     visibleFrom?: StoryStep
+    labelPing?: StoryStep[]
 }
 
 export const LANDMARKS = {
@@ -16,19 +16,22 @@ export const LANDMARKS = {
     {
         position: [-20, -1.9, 15],
         label: 'Lars Homestead',
-        type: 'poi'
+        type: 'poi',
+        labelPing: ['talk_beru']
     },
     r2:
     {
         position: [-5, 0, -60],
         label: 'R2 Unit',
-        type: 'prop'
+        type: 'prop',
+        labelPing: ['find_r2', 'return_r2']
     },
     mos_espa:
     {
         position: [95, 0, -50],
         label: 'Mos Espa',
-        type: 'poi'
+        type: 'poi',
+        labelPing: ['get_chip']
     },
     jawa_camp:
     {
@@ -36,6 +39,7 @@ export const LANDMARKS = {
         label: 'Jawa Camp',
         type: 'poi',
         minimapPosition: [-30, 0, -115],
+        labelPing: ['get_vent']
     },
     mos_eisley:
     {
@@ -43,12 +47,14 @@ export const LANDMARKS = {
         label: 'Mos Eisley',
         type: 'poi',
         minimapPosition: [-120, -0.1, -25],
+        labelPing: ['find_han', 'return_vent', 'board_falcon']
     },
     sarlacc:
     {
         position: [117, -5.8, 70],
         label: 'Sarlacc Pit',
-        type: 'poi'
+        type: 'poi',
+        labelPing: ['find_cargo']
     },
     escape_pod:
     {
@@ -62,12 +68,14 @@ export const LANDMARKS = {
         label: "Obi-Wan's Hut",
         type: 'poi',
         visibleFrom: 'find_han',
+        labelPing: ['visit_ben']
     },
     jabbas_palace:
     {
         position: [20, 0, 125],
         label: "Jabba's Palace",
-        type: 'poi'
+        type: 'poi',
+        labelPing: ['visit_jabba', 'return_cargo']
     },
     tie_fighter:
     {

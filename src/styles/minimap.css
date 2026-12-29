@@ -3,16 +3,36 @@
     left: 0.5rem;
     top: 0.5rem;
     z-index: 999;
-
     width: 15rem;
     aspect-ratio: 1;
     box-sizing: border-box;
-
     background-color: #C79242;
     border: 4px solid rgb(95, 60, 37);
     border-radius: 1rem;
     overflow: hidden;
-    pointer-events: none;
+    cursor: pointer;
+
+    &::after {
+        content: 'Click to open map';
+        position: absolute;
+        inset: 0;
+        z-index: 1000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(0, 0, 0, 0.4);
+        color: white;
+        text-align: center;
+        font-family: sans-serif;
+        font-size: 1.4rem;
+        opacity: 0;
+        transition: opacity 200ms;
+    }
+
+    &:hover::after {
+        opacity: 1;
+        
+    }
 }
 
 .minimap__world {
@@ -53,6 +73,19 @@
     user-select: none;
 }
 
+.minimap__landmark--ping {
+    display: block;
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: 120px;
+    height: 120px;
+    background-color: rgb(255, 179, 0);
+    border-radius: 50%;
+    transform-origin: center;
+
+    animation: pingPulse 1000ms ease infinite;
+}
+
 .minimap__player {
     left: 50%;
     top: 50%;
@@ -75,7 +108,6 @@
     touch-action: none;
 }
 
-/* As high as the screen, or as wide on a portrait phone */
 .fullscreen-map__panel {
     position: relative;
     width: calc(100vmin - 1rem);
@@ -88,13 +120,11 @@
     box-shadow: var(--shadow-standard);
 }
 
-/* These would stick out from behind the map */
 .fullscreen-map ~ .objective-hud,
 .fullscreen-map ~ .minimap {
     visibility: hidden;
 }
 
-/* The map image covers 81.32% of the world element, so this makes the image fill the panel exactly */
 .fullscreen-map__world {
     width: calc(100% / 0.8132);
     transform: translate(-50%, -50%);
@@ -109,7 +139,6 @@
     }
 }
 
-/* Same look as the close button in the minigames */
 .fullscreen-map__close {
     position: absolute;
     top: 0.75rem;
@@ -167,8 +196,18 @@
     }
 }
 
-/* Keeps the objective from sliding under the map button */
 .map-button ~ .objective-hud {
     box-sizing: border-box;
     padding: 0 4rem 0 0.5rem;
+}
+
+@keyframes pingPulse {
+    from {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0.75;
+    }
+    to {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0;
+    }
 }

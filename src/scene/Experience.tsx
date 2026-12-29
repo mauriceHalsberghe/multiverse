@@ -64,6 +64,7 @@ function Experience({ orbitControlsEnabled, debugEnabled }: ExperienceProps) {
     })
 
     return (
+        <>
         <Suspense fallback={null}>
             <Physics debug={debugEnabled} timeStep='vary'>
 
@@ -105,11 +106,14 @@ function Experience({ orbitControlsEnabled, debugEnabled }: ExperienceProps) {
                 debugEnabled={debugEnabled}
             />
 
-            <Effects />
-
             {gameMode === 'explore' && <AsciiEasterEgg />}
 
         </Suspense>
+
+        {/* Keep outside Suspense: when a minigame suspends to load its models, React runs the
+            layout effect cleanups inside the boundary, which permanently empties the EffectGroup passes */}
+        <Effects />
+        </>
     )
 }
 

@@ -1,10 +1,8 @@
 import { useEffect, useRef } from "react"
-import { useGameStore } from "../store/useGameStore"
-import { useStoryStore } from "../store/useStoryStore"
-import { useTransitionStore } from "../store/useTransitionStore"
 import { useUIStore } from "../store/useUIStore"
 import { toPercent } from "../utils/mapProjection"
 import { playerPosition, playerRotation } from "../utils/playerPosition"
+import { useMapAvailable } from "../utils/useMapAvailable"
 import MapLandmarks from "./MapLandmarks"
 
 function MapView({ onClose }: { onClose: () => void }) {
@@ -21,7 +19,14 @@ function MapView({ onClose }: { onClose: () => void }) {
     }, [])
 
     return (
-        <section className="fullscreen-map" aria-label="Map">
+        <section
+            className="fullscreen-map"
+            aria-label="Map"
+            onClick={(event) => {
+                // Only clicks next to the panel, not on the map itself
+                if (event.target === event.currentTarget) onClose()
+            }}
+        >
             <div className="fullscreen-map__panel">
                 <div className="minimap__world fullscreen-map__world">
                     <MapLandmarks />
@@ -36,19 +41,13 @@ function MapView({ onClose }: { onClose: () => void }) {
     )
 }
 
-// Large map as high as the screen, opened with M or with the button on mobile.
-// Only usable while driving around: not in a minigame, a dialogue, the finale or a transition.
+// Large map as high as the screen, opened with M, by clicking the minimap or with the button on mobile.
 function FullscreenMap() {
     const isMobile = useUIStore((state) => state.isMobile)
     const mapOpen = useUIStore((state) => state.mapOpen)
     const setMapOpen = useUIStore((state) => state.setMapOpen)
 
-    const exploring = useGameStore((state) =>
-        state.started && !state.controlsOpen && state.gameMode === 'explore' && state.playerState === 'alive'
-    )
-    const inStoryScene = useStoryStore((state) => state.activeDialogue !== null || state.finalePlaying)
-    const transitionActive = useTransitionStore((state) => state.active)
-    const available = exploring && !inStoryScene && !transitionActive
+    const available = useMapAvailable()
 
     useEffect(() => {
         if (!available) return
