@@ -21,7 +21,8 @@ export function useInteractKey() {
 
             const { gameMode, started, controlsOpen } = useGameStore.getState()
             if (gameMode !== 'explore' || !started || controlsOpen) return
-            if (useTransitionStore.getState().active || useUIStore.getState().mapOpen) return
+            const { mapOpen, menuOpen } = useUIStore.getState()
+            if (useTransitionStore.getState().active || mapOpen || menuOpen) return
 
             if (useStoryStore.getState().activeDialogue) {
                 if (performance.now() - dialogueOpenedAt >= DIALOGUE_ADVANCE_DELAY_MS) {

@@ -65,8 +65,8 @@ function useVehicleDrive(
         }
 
         const { activeDialogue, finalePlaying } = useStoryStore.getState()
-        const { mapOpen } = useUIStore.getState()
-        if (gameMode !== 'explore' || playerState === 'dead' || activeDialogue || finalePlaying || mapOpen) {
+        const { mapOpen, menuOpen } = useUIStore.getState()
+        if (gameMode !== 'explore' || playerState === 'dead' || activeDialogue || finalePlaying || mapOpen || menuOpen) {
             const v = rb.linvel()
             rb.setLinvel({ x: 0, y: v.y, z: 0 }, true)
             rb.setAngvel({ x: 0, y: 0, z: 0 }, true)

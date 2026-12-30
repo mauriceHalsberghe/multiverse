@@ -13,6 +13,8 @@ type UIStore = {
     setIsMobile: (isMobile: boolean) => void
     mapOpen: boolean
     setMapOpen: (mapOpen: boolean) => void
+    menuOpen: boolean
+    setMenuOpen: (menuOpen: boolean) => void
     requestWattosChanceCubes: () => void
     requestJawasJunkMerge: () => void
 
@@ -30,6 +32,9 @@ export const useUIStore = create<UIStore>((set) => ({
 
     mapOpen: false,
     setMapOpen: (mapOpen) => set({ mapOpen }),
+
+    menuOpen: false,
+    setMenuOpen: (menuOpen) => set({ menuOpen }),
 
     requestWattosChanceCubes: () => {
         if (useGameStore.getState().gameMode !== 'explore') return

@@ -54,8 +54,11 @@ function FullscreenMap() {
         const onKeyDown = (event: KeyboardEvent) => {
             if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return
 
+            const { mapOpen, menuOpen } = useUIStore.getState()
+            if (menuOpen) return
+
             if (event.key.toLowerCase() === 'm') {
-                setMapOpen(!useUIStore.getState().mapOpen)
+                setMapOpen(!mapOpen)
             } else if (event.key === 'Escape') {
                 setMapOpen(false)
             }

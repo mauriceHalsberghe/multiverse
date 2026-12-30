@@ -12,6 +12,7 @@ import DebugUI from './ui/DebugUI'
 import { useStoryStore } from './store/useStoryStore'
 import StartScreen from './ui/screens/StartScreen'
 import ControlsOverlay from './ui/screens/ControlsOverlay'
+import Menu from './ui/screens/Menu'
 import Loader from './ui/screens/Loader'
 import WattosChanceCubesUI from './ui/minigame/WattosChanceCubesUI'
 import JawasJunkMergeUI from './ui/minigame/JawasJunkMergeUI'
@@ -130,6 +131,10 @@ function App() {
 
             {started && gameMode === 'explore' && !finalePlaying &&
                 <FullscreenMap />
+            }
+
+            {started && gameMode === 'explore' && !finalePlaying &&
+                <Menu />
             }
 
             {started && showObjective &&

@@ -18,6 +18,7 @@ function useVehicleControls() {
     const gameMode = useGameStore((state) => state.gameMode)
     const controlsOpen = useGameStore((state) => state.controlsOpen)
     const mapOpen = useUIStore((state) => state.mapOpen)
+    const menuOpen = useUIStore((state) => state.menuOpen)
 
 
     return () => {
@@ -30,7 +31,7 @@ function useVehicleControls() {
             return { throttle: 0, steer: 0, boost: false }
         }
 
-        if (controlsOpen || mapOpen) {
+        if (controlsOpen || mapOpen || menuOpen) {
             return { throttle: 0, steer: 0, boost: false }
         }
 

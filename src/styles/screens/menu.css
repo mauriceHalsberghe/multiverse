@@ -1,0 +1,205 @@
+.menu-button {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    z-index: 999;
+    width: 3rem;
+    height: 3rem;
+    box-sizing: border-box;
+    padding: 0.5rem;
+    border: 3px solid rgb(95, 60, 37);
+    border-radius: 0.75rem;
+    background-color: hsl(39, 77%, 83%);
+    color: rgb(60, 36, 20);
+    box-shadow: var(--shadow-standard);
+    cursor: pointer;
+    touch-action: manipulation;
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: default;
+    }
+
+    svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+    }
+}
+
+.menu {
+    --menu-color: #ffd21f;
+    --menu-color--muted:rgb(219, 195, 100)f;
+    --menu-background: #14110d;
+    --menu-border: 3px;
+
+    position: fixed;
+    inset: 0;
+    z-index: 1001;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.4);
+    color: var(--menu-color);
+    font-family: sans-serif;
+    user-select: none;
+}
+
+.menu__frame {
+    display: flex;
+    flex-direction: column;
+    width: min(50rem, calc(100vw - 1rem));
+    height: min(40rem, calc(100dvh - 1rem));
+    pointer-events: none;
+}
+
+.menu__tabs {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    gap: 1rem;
+    margin-bottom: calc(-1 * var(--menu-border));
+    
+}
+
+.menu__tab {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    flex: 1;
+    min-width: 0;
+    margin-bottom: var(--menu-border);
+    padding: 0.6rem 1rem;
+    border: var(--menu-border) solid var(--menu-color);
+    border-bottom: none;
+    border-radius: 1rem 1rem 0 0;
+    background-color: var(--menu-background);
+    color: inherit;
+    font-family: 'Trajanus';
+    font-size: 1.25rem;
+    text-transform: uppercase;
+    white-space: nowrap;
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+.menu__tab--active {
+    margin-bottom: 0;
+    padding-bottom: calc(0.6rem + var(--menu-border));
+}
+
+.menu__tab-icon {
+    flex-shrink: 0;
+    width: 1.5rem;
+    height: 1.5rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.menu__panel {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    box-sizing: border-box;
+    border: var(--menu-border) solid var(--menu-color);
+    border-radius: 0 0 1rem 1rem;
+    background-color: var(--menu-background);
+    pointer-events: auto;
+}
+
+.menu__content {
+    display: grid;
+    place-content: safe center;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 1rem;
+    overflow-y: auto;
+    font-size: 1.5rem;
+}
+
+.menu__content {
+    .controls__list {
+        width: min(34rem, 80vw);
+    }
+
+    .controls__item {
+        flex-direction: row-reverse;
+        justify-content: space-between;
+        margin: 0;
+        padding: 1.25rem 0;
+        border-bottom: 1px solid #ffd21f33;
+
+        &:last-child {
+            border-bottom: none;
+        }
+    }
+
+    .controls__image {
+        width: 9.5rem;
+    }
+
+    .controls__description {
+        gap: 0.4rem;
+    }
+
+    .controls__item-title {
+        font-family: 'Trajanus';
+        font-size: 1.4rem;
+        font-weight: normal;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+    }
+
+    .controls__item-text {
+        color: #fff3a3;
+        font-size: 1rem;
+    }
+}
+
+.menu__close {
+    position: absolute;
+    z-index: 1;
+    top: 0.75rem;
+    right: 0.75rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: none;
+    border-radius: 0.5rem;
+    background-color: transparent;
+    color: inherit;
+    font-size: 1.5rem;
+    line-height: 0;
+    opacity: 0.7;
+    cursor: pointer;
+
+    &:hover {
+        opacity: 1;
+        background-color: #ffd21f22;
+    }
+}
+
+@media (max-width: 700px) {
+    .menu__tabs {
+        gap: 0.25rem;
+    }
+
+    .menu__tab {
+        gap: 0.25rem;
+        padding-inline: 0.25rem;
+        font-size: 0.85rem;
+    }
+
+    .menu__tab-icon {
+        width: 1.1rem;
+        height: 1.1rem;
+    }
+}
