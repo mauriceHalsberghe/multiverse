@@ -2,6 +2,9 @@ import { useGLTF } from "@react-three/drei"
 import { CuboidCollider, RigidBody } from "@react-three/rapier"
 import { configureShadows } from "../../../utils/configureShadows"
 import { useEffect } from "react"
+import { Hologram } from "../../props/landmarks/Hologram"
+import HologramImage from '../../../assets/props/gts_poster.png'
+
 
 const MODEL_PATH = '/models/mos_espa/cafe.glb'
 const POSITION: [number, number, number] = [-1, -0.1, -44]
@@ -35,6 +38,17 @@ function Cafe() {
             
                 <CuboidCollider args={[11.5, 6, 15]} position={[-36, 6, -9]}/>
                 <CuboidCollider args={[11.5, 6, 19]} position={[-42, 6, -3]} rotation={[0, 0.77, 0]}/>
+
+                <Hologram
+                    imageUrl={HologramImage}
+                    position={[-55.7, 4.75, -16.4]}
+                    imageHeight={10}
+                    target={[0, 0, 0]}
+                    facePlayer={false}
+                    rotationY={-2.35}
+                    showBeam={false}
+                    imageTint="#7fc4ff"
+                />
                 
             </RigidBody>
         </>

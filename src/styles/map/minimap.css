@@ -264,15 +264,16 @@
 @media (max-width: 900px), (max-aspect-ratio: 5/4) {
     .fullscreen-map {
         --map-size: calc(100vmin - 1rem);
+        --map-info-max-height: calc(100dvh - 1rem);
     }
 
     .map-info {
         position: absolute;
         left: 50%;
-        top: calc(50% - var(--map-size) / 2);
+        top: 50%;
         z-index: 3;
         width: var(--map-size);
-        transform: translateX(-50%);
+        transform: translate(-50%, -50%);
     }
 
     .map-info--empty {

@@ -29,6 +29,7 @@ function MosEisley() {
 
 
             <Tower position={[9, 0, 45]} />
+            <Tower position={[55, 0, -65]} />
 
             <Graffiti 
                 id="landing_bay"

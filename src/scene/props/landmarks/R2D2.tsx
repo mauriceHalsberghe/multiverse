@@ -242,16 +242,16 @@ function R2D2() {
                     active={hologram === 'message'}
                     position={HOLOGRAM_EYE}
                     target={HOLOGRAM_FLOOR}
-                    beamRadius={2}
-                    imageHeight={6}
                 />
                 <Hologram
                     imageUrl={leiaBrokenImage}
                     active={hologram === 'broken'}
                     position={HOLOGRAM_EYE}
                     target={HOLOGRAM_FLOOR}
-                    beamRadius={2}
-                    imageHeight={6}
+                    imageOpacity={0.55}
+                    scanLines={25}
+                    scanSpeed={6}
+                    beamOpacity={0.12}
                 />
             </group>
         </>

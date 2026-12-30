@@ -56,9 +56,9 @@ ee
 
 - [ ] Welcome to Tatooine sign
 - [x] Speeder horn (H key)
-- [ ] Blue milk carton
+- [x] Blue milk carton
 - [ ] Greedo / Han blaster burn mark
-- [ ] 404 sign
+- [x] Sarlacc sign
 - [ ] Class inside joke
 - [ ] Initials in the sand
 - [ ] Idle too long: tumbleweed
