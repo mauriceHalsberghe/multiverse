@@ -123,6 +123,34 @@
     padding: 1rem;
     overflow-y: auto;
     font-size: 1.5rem;
+
+    &::-webkit-scrollbar {
+        width: 0.85rem;
+    }
+
+    &::-webkit-scrollbar-track {
+        margin-block: 0.75rem;
+        background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        border: 0.3rem solid transparent;
+        border-radius: 1rem;
+        right: 1rem;
+        background-color: var(--menu-color);
+        background-clip: padding-box;
+    }
+
+    &::-webkit-scrollbar-button {
+        display: none;
+    }
+}
+
+@supports not selector(::-webkit-scrollbar) {
+    .menu__content {
+        scrollbar-width: thin;
+        scrollbar-color: var(--menu-color) transparent;
+    }
 }
 
 .menu__content {

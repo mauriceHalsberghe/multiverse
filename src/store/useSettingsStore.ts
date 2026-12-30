@@ -1,5 +1,6 @@
 import { create } from 'zustand'
-import { persist } from 'zustand/middleware'
+import { createJSONStorage, persist } from 'zustand/middleware'
+import { getSaveStorage } from '../utils/saveStorage'
 
 type SettingsStore = {
     hideControlsOverlay: boolean
@@ -12,6 +13,6 @@ export const useSettingsStore = create<SettingsStore>()(
             hideControlsOverlay: false,
             setHideControlsOverlay: (hide) => set({ hideControlsOverlay: hide }),
         }),
-        { name: 'controls-overlay' }
+        { name: 'controls-overlay', storage: createJSONStorage(getSaveStorage) }
     )
 )

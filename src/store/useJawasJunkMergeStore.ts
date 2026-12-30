@@ -1,10 +1,10 @@
 import { create } from 'zustand'
-import { persist } from 'zustand/middleware'
+import { createJSONStorage, persist } from 'zustand/middleware'
 import { useTransitionStore } from './useTransitionStore'
 import { useStoryStore } from './useStoryStore'
 import { useTrophyStore } from './useTrophyStore'
 import { migrateStorageKey } from '../utils/migrateStorageKey'
-import { expoMode } from '../utils/saveStorage'
+import { expoMode, getSaveStorage } from '../utils/saveStorage'
 import { createHitSound } from '../utils/audio/createHitSound'
 import { PIECE_LEVELS, randomDropLevel, type JunkPieceLevel } from '../scene/minigame/jawas-junk-merge/junk-piece/pieceLevels'
 import type { MergeRequest } from '../scene/minigame/jawas-junk-merge/junk-piece/mergeRules'
@@ -226,6 +226,7 @@ export const useJawasJunkMergeStore = create<JawasJunkMergeStore>()(
         }),
         {
             name: STORAGE_KEY,
+            storage: createJSONStorage(getSaveStorage),
             partialize: (state) => ({ bestScore: state.bestScore }),
         }
     )

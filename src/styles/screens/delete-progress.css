@@ -1,0 +1,68 @@
+.delete-progress {
+    width: min(28rem, calc(100vw - 2rem));
+    box-sizing: border-box;
+    padding: 2rem;
+    border: 3px solid #ffd21f;
+    border-radius: 1rem;
+    background-color: #14110d;
+    color: #ffd21f;
+    font-family: sans-serif;
+    text-align: center;
+    user-select: none;
+
+    &::backdrop {
+        background-color: rgba(0, 0, 0, 0.6);
+    }
+}
+
+.delete-progress__title {
+    margin: 0 0 2rem;
+    font-family: 'Trajanus';
+    font-size: 1.6rem;
+    font-weight: normal;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.delete-progress__text {
+    margin: 0 0 1.5rem;
+    color: #fff3a3;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.delete-progress__actions {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.delete-progress__button {
+    justify-self: center;
+    padding: 0.6rem 1.5rem;
+    border: 2px solid currentColor;
+    border-radius: 0.5rem;
+    background-color: transparent;
+    color: #ffd21f;
+    font-family: 'Trajanus';
+    font-size: 1rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+
+    &:hover {
+        background-color: #ffd21f22;
+    }
+}
+
+.delete-progress__button--danger {
+    color: #ff6b57;
+
+    &:hover {
+        background-color: #ff6b5722;
+    }
+}
+
+.trophies + .delete-progress__button {
+    margin: 2rem 0;
+}

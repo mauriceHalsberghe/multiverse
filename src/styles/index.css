@@ -9,6 +9,7 @@
 @import url("./screens/menu.css");
 @import url("./screens/about.css");
 @import url("./screens/trophies.css");
+@import url("./screens/delete-progress.css");
 @import url("./story.css");
 @import url("./map/minimap.css");
 @import url("./debug.css");

@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react"
 import About from "./About"
 import ControlsList from "./ControlsList"
+import DeleteProgress from "./DeleteProgress"
 import Trophies from "./Trophies"
 import { useUIStore } from "../../store/useUIStore"
 import { useMapAvailable } from "../../utils/map/useMapAvailable"
 import { TROPHY_ICON } from "../../utils/useTrophies"
+import { expoMode } from "../../utils/saveStorage"
 
 const TABS = [
     {
@@ -60,6 +62,7 @@ function MenuView({ onClose }: { onClose: () => void }) {
 
                     <div key={activeTab} className="menu__content">
                         {activeTab === 'trophies' && <Trophies />}
+                        {activeTab === 'trophies' && !expoMode && <DeleteProgress />}
                         {activeTab === 'controls' && <ControlsList />}
                         {activeTab === 'about' && <About />}
                     </div>
@@ -80,6 +83,7 @@ function Menu() {
 
         const onKeyDown = (event: KeyboardEvent) => {
             if (event.key !== 'Escape' || event.repeat) return
+            if (document.querySelector('dialog[open]')) return
 
             const { mapOpen, menuOpen } = useUIStore.getState()
             if (mapOpen) return

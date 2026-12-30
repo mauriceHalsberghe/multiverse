@@ -1,8 +1,8 @@
 import { create } from 'zustand'
-import { persist } from 'zustand/middleware'
+import { createJSONStorage, persist } from 'zustand/middleware'
 import { useTransitionStore } from './useTransitionStore'
 import { migrateStorageKey } from '../utils/migrateStorageKey'
-import { expoMode } from '../utils/saveStorage'
+import { expoMode, getSaveStorage } from '../utils/saveStorage'
 import { useStoryStore } from './useStoryStore'
 
 export type Choice = 'red' | 'blue'
@@ -110,6 +110,7 @@ export const useWattosChanceCubesStore = create<WattosChanceCubesStore>()(
         }),
         {
             name: STORAGE_KEY,
+            storage: createJSONStorage(getSaveStorage),
             partialize: (state) => ({ bestStreak: state.bestStreak }),
         }
     )

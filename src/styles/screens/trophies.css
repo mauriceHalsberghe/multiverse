@@ -5,6 +5,16 @@
     list-style: none;
 }
 
+.trophies__title {
+    margin: 1rem 0;
+    font-family: 'Trajanus';
+    font-size: 1.6rem;
+    font-weight: normal;
+    letter-spacing: 2px;
+    text-align: center;
+    text-transform: uppercase;
+}
+
 .trophy {
     display: flex;
     align-items: center;
