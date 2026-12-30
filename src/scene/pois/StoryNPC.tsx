@@ -1,8 +1,6 @@
 import type { ReactNode } from 'react'
 import { Clone, useGLTF } from '@react-three/drei'
 import { BallCollider, CylinderCollider, RigidBody } from '@react-three/rapier'
-import { useEffect } from 'react'
-import { configureShadows } from '../../utils/configureShadows'
 import { useInteractable } from '../../utils/interaction/useInteractable'
 import { DEFAULT_VOICE_VOLUME, useStoryStore } from '../../store/useStoryStore'
 import PoiLabel from './PoiLabel'
@@ -38,10 +36,6 @@ function StoryNPC({
 }: StoryNPCProps) {
     const { scene } = useGLTF(modelPath)
 
-    useEffect(() => {
-        configureShadows({ scene })
-    }, [scene])
-
     const { prompt, sensorProps } = useInteractable({
         id: `story-npc-${id}`,
         promptDesktop: promptText ?? `Press E to talk to ${name}`,
@@ -70,7 +64,7 @@ function StoryNPC({
                     {prompt && <PoiLabel text={prompt} position={[0, 2, 0]} />}
 
                     <group scale={scale}>
-                        <Clone object={scene} />
+                        <Clone object={scene} castShadow receiveShadow />
                     </group>
 
                     {children}
