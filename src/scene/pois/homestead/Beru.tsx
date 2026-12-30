@@ -49,10 +49,10 @@ function Beru() {
             name="Aunt Beru"
             position={POSITION}
             rotation={ROTATION}
-            scale={0.08}
+            scale={1.2}
             colliderRadius={8}
             voiceVolume={0.5}
-            modelPath="/models/humanoid.glb"
+            modelPath="/models/homestead/beru.glb"
             onInteract={talkToBeru}
         />
     )

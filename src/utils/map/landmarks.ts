@@ -22,7 +22,7 @@ export const LANDMARKS = {
     r2:
     {
         position: [-5, 0, -60],
-        label: 'R2 Unit',
+        label: 'R2-D2',
         type: 'prop',
         labelPing: ['find_r2', 'return_r2']
     },

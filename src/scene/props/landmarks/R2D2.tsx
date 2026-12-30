@@ -13,7 +13,7 @@ import { useInteractable } from '../../../utils/interaction/useInteractable'
 import { Hologram } from './Hologram'
 
 const INTERACT_ID = 'r2d2'
-const MODEL_PATH = '/models/props/r2_unit.glb'
+const MODEL_PATH = '/models/props/r2d2.glb'
 const R2AudioUrl = '/audio/r2d2/r2d2.mp3'
 const R2SparksUrl = '/audio/r2d2/r2d2_sparks.mp3'
 const R2InsertUrl = '/audio/r2d2/r2d2_insert.mp3'
@@ -74,7 +74,7 @@ function interactWithDroid() {
     }
 }
 
-function R2Unit() {
+function R2D2() {
     const { scene, animations } = useGLTF(MODEL_PATH)
     const storyComplete = useStoryStore((s) => s.step === 'epilogue')
 
@@ -260,4 +260,4 @@ function R2Unit() {
 
 useGLTF.preload(MODEL_PATH)
 
-export default R2Unit
+export default R2D2

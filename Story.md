@@ -7,9 +7,9 @@ A droid ran away from the farm overnight, carrying a hidden message. The player 
 ### Act 1: The Runaway
 
 1. **Lars Homestead:** Aunt Beru says the new droid ran off, and that Watto in Mos Espa handles anything broken.
-2. **R2 Unit:** R2 is stuck in the dunes. He plays a broken hologram, because his memory chip is cracked.
+2. **R2-D2:** R2 is stuck in the dunes. He plays a broken hologram, because his memory chip is cracked.
 3. **Watto, Mos Espa:** Guess three colors in a row in Watto's Chance Cubes to win a **memory chip**.
-4. **R2 Unit:** Install the chip. R2 plays Leia's full message and gives the player a **data disc** for Obi-Wan.
+4. **R2-D2:** Install the chip. R2 plays Leia's full message and gives the player a **data disc** for Obi-Wan.
 
 ### Act 2: A Ship and a Pilot
 

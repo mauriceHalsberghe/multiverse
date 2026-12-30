@@ -8,7 +8,7 @@ import Desert from './world/Desert'
 import { Suspense } from 'react'
 import Homestead from './pois/homestead/Homestead'
 import SarlaccPit from './pois/sarlacc-pit/SarlaccPit'
-import R2Unit from './props/landmarks/R2Unit'
+import R2D2 from './props/landmarks/R2D2'
 import EscapePod from './props/landmarks/EscapePod'
 import { useGLTF } from '@react-three/drei'
 import ShrubScatter from './world/ShrubScatter'
@@ -88,7 +88,7 @@ function Experience({ orbitControlsEnabled, debugEnabled }: ExperienceProps) {
                     <JabbasPalace />
 
                     {/* Small landmarks */}
-                    <R2Unit />
+                    <R2D2 />
                     <EscapePod />
                     <TieFighter />
 

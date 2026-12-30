@@ -1,6 +1,22 @@
 import { useEffect } from "react"
 import { DEFAULT_VOICE_VOLUME, useStoryStore } from "../../store/useStoryStore"
 import { useUIStore } from "../../store/useUIStore"
+import beruImage from "../../assets/characters/beru.webp"
+import bibFortunaImage from "../../assets/characters/bib_fortuna.webp"
+import hanSoloImage from "../../assets/characters/han_solo.webp"
+import obiWanImage from "../../assets/characters/obi_wan.webp"
+import r2d2Image from "../../assets/characters/r2d2.webp"
+import wattoImage from "../../assets/characters/watto.webp"
+
+const PORTRAITS: Partial<Record<string, string>> = {
+    'Aunt Beru': beruImage,
+    'Bib Fortuna': bibFortunaImage,
+    'Han Solo': hanSoloImage,
+    'Obi-Wan Kenobi': obiWanImage,
+    'Old Ben': obiWanImage,
+    'R2-D2': r2d2Image,
+    'Watto': wattoImage,
+}
 
 function DialogueCard() {
     const dialogue = useStoryStore((state) => state.activeDialogue)
@@ -38,24 +54,30 @@ function DialogueCard() {
 
     if (!dialogue) return null
 
+    const portrait = PORTRAITS[dialogue.speaker]
+
     return (
         <section className="dialogue-card">
-            <h3 className="dialogue-card__speaker">{dialogue.speaker}</h3>
+            {portrait && <img className="dialogue-card__portrait" src={portrait} alt="" />}
 
-            <div className="dialogue-card__lines">
-                <p>{dialogue.lines[lineIndex]}</p>
+            <div className="dialogue-card__content">
+                <h3 className="dialogue-card__speaker">{dialogue.speaker}</h3>
+
+                <div className="dialogue-card__lines">
+                    <p>{dialogue.lines[lineIndex]}</p>
+                </div>
+
+                <button
+                    className="dialogue-card__continue"
+                    type="button"
+                    onClick={(event) => {
+                        event.stopPropagation()
+                        advanceDialogue()
+                    }}
+                >
+                    {isMobile ? 'Continue' : 'Continue [E]'}
+                </button>
             </div>
-
-            <button
-                className="dialogue-card__continue"
-                type="button"
-                onClick={(event) => {
-                    event.stopPropagation()
-                    advanceDialogue()
-                }}
-            >
-                {isMobile ? 'Continue' : 'Continue [E]'}
-            </button>
         </section>
     )
 }
