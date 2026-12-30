@@ -18,6 +18,7 @@ import WattosChanceCubes from './minigame/wattos-chance-cubes/WattosChanceCubes'
 import { useGameStore } from '../store/useGameStore'
 import { useStoryStore } from '../store/useStoryStore'
 import AsciiEasterEgg from './easter-eggs/AsciiEasterEgg'
+import HornEasterEgg from './easter-eggs/HornEasterEgg'
 import FollowCamera from './camera/FollowCamera'
 import JawasJunkMerge from './minigame/jawas-junk-merge/JawasJunkMerge'
 import { CAMERA_DISTANCE, CAMERA_MIN_FOV, FRAME_OUTER_HALF_WIDTH } from './minigame/jawas-junk-merge/environment/frameBounds'
@@ -108,6 +109,7 @@ function Experience({ orbitControlsEnabled, debugEnabled }: ExperienceProps) {
             />
 
             {gameMode === 'explore' && <AsciiEasterEgg />}
+            {gameMode === 'explore' && <HornEasterEgg />}
 
         </Suspense>
 

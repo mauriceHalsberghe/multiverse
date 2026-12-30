@@ -16,6 +16,7 @@ export function useTrophies() {
     const questsDone = useStoryStore((state) => countQuests(STEP_ORDER.slice(0, STEP_ORDER.indexOf(state.step))))
     const graffitiCount = useTrophyStore((state) => state.graffiti.length)
     const mergedPodracers = useTrophyStore((state) => state.mergedPodracers)
+    const honkedHorn = useTrophyStore((state) => state.honkedHorn)
     const bestStreak = useWattosChanceCubesStore((state) => state.bestStreak)
     const bestScore = useJawasJunkMergeStore((state) => state.bestScore)
 
@@ -24,7 +25,8 @@ export function useTrophies() {
         { title: 'Beginner\'s Luck', text: 'Guess 5 colors in a row at Watto\'s Chance Cubes', progress: bestStreak, goal: 5 },
         { title: 'Junk Dealer', text: 'Score 2500 points in Jawas Junk Merge', progress: bestScore, goal: 2500 },
         { title: 'The Phantom Muralist', text: 'Spray all the graffiti', progress: graffitiCount, goal: GRAFFITI_IDS.length },
-        { title: 'Jedi Mind Tricks', text: 'Guess 10 colors in a row at Watto\'s Chance Cubes', progress: bestStreak, goal: 10 },
+        { title: 'Road Rage', text: 'Use the landspeeder\'s horn', progress: honkedHorn ? 1 : 0, goal: 1 },
         { title: 'Now This Is Podracing!', text: 'Merge two Podracer Engines in Jawas Junk Merge', progress: mergedPodracers ? 1 : 0, goal: 1 },
+        { title: 'Jedi Mind Tricks', text: 'Guess 10 colors in a row at Watto\'s Chance Cubes', progress: bestStreak, goal: 10 },
     ]
 }

@@ -21,6 +21,8 @@ type TrophyStore = {
     sprayGraffiti: (id: GraffitiId) => void
     mergedPodracers: boolean
     setMergedPodracers: () => void
+    honkedHorn: boolean
+    setHonkedHorn: () => void
 }
 
 export const useTrophyStore = create<TrophyStore>()(
@@ -35,6 +37,9 @@ export const useTrophyStore = create<TrophyStore>()(
 
             mergedPodracers: false,
             setMergedPodracers: () => set({ mergedPodracers: true }),
+
+            honkedHorn: false,
+            setHonkedHorn: () => set({ honkedHorn: true }),
         }),
         {
             name: 'trophies',

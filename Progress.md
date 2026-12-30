@@ -11,8 +11,8 @@
 - [x] Effects
 - [ ] Dust trail
 - [x] Minimap
-- [ ] Settings
-- [ ] Achievements
+- [x] Settings
+- [x] Achievements
 
 ## Landmarks
 
@@ -55,7 +55,7 @@ ee
 ## Easter eggs ideas
 
 - [ ] Welcome to Tatooine sign
-- [ ] Speeder horn (H key)
+- [x] Speeder horn (H key)
 - [ ] Blue milk carton
 - [ ] Greedo / Han blaster burn mark
 - [ ] 404 sign
