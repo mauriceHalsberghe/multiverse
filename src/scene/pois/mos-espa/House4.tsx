@@ -31,7 +31,7 @@ function House4() {
                 <CuboidCollider args={[5, 10, 13]} position={[-24, 10, -1]}/>
                 <CuboidCollider args={[8, 10, 15]} position={[-37, 10, -13]}/>
 
-                <Graffiti position={[0, 12, -13]} scale={[9.3, 13.8]} colliderScale={17} image={graffitiImage} />
+                <Graffiti id="mos_espa_house_4" position={[0, 12, -13]} scale={[9.3, 13.8]} colliderScale={17} image={graffitiImage} />
 
             </RigidBody>
         </>

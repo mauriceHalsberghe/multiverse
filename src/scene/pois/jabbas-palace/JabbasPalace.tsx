@@ -15,7 +15,7 @@ function JabbasPalace() {
             <Palace />
             <Gate />
 
-            <Graffiti position={[48, 6, 3.5]} rotateY={2.51} image={graffitiImage} scale={[12, 9]}/>
+            <Graffiti id="jabbas_palace" position={[48, 6, 3.5]} rotateY={2.51} image={graffitiImage} scale={[12, 9]}/>
 
             <BibFortuna />
         </group>

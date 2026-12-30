@@ -1,5 +1,6 @@
 import { create } from 'zustand'
-import { createJSONStorage, persist, type StateStorage } from 'zustand/middleware'
+import { createJSONStorage, persist } from 'zustand/middleware'
+import { expoMode, getSaveStorage } from '../utils/saveStorage'
 import memoryChipImage from '../assets/inventory/memory_chip.webp'
 import dataDiscImage from '../assets/inventory/data_disc.webp'
 import intakeVentImage from '../assets/inventory/intake_vent.webp'
@@ -95,14 +96,6 @@ const initialState: StoryState = {
     itemToast: null,
     finalePlaying: false,
     showStoryComplete: false,
-}
-
-const expoMode = import.meta.env.VITE_EXPO === 'true'
-
-const noopStorage: StateStorage = {
-    getItem: () => null,
-    setItem: () => {},
-    removeItem: () => {},
 }
 
 export const isStepAtLeast = (current: StoryStep, step: StoryStep) =>
@@ -233,7 +226,7 @@ export const useStoryStore = create<StoryStore>()(
         {
             name: 'story',
             version: STORY_VERSION,
-            storage: createJSONStorage(() => (expoMode ? noopStorage : localStorage)),
+            storage: createJSONStorage(getSaveStorage),
             migrate: (persisted) => {
                 const old = (persisted ?? {}) as Partial<StoryState>
                 const keep = { hasSpeederBoost: old.hasSpeederBoost ?? false }

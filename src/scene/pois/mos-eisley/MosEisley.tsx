@@ -31,6 +31,7 @@ function MosEisley() {
             <Tower position={[9, 0, 45]} />
 
             <Graffiti 
+                id="landing_bay"
                 position={[38.91, 4, -15.5]}
                 scale={[3, 4]} 
                 colliderScale={7}

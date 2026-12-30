@@ -5,7 +5,7 @@ import Frame from "./environment/Frame";
 import { CAMERA_DISTANCE, FRAME_WORLD_POSITION, SPAWN_Y } from "./environment/frameBounds";
 import JunkPiece from "./junk-piece/JunkPiece";
 import useJawasJunkMergeInput from "./useJawasJunkMergeInput";
-import { useJawasJunkMergeStore } from "../../../store/useJawasJunkMergeStore";
+import { selectTutorialOpen, useJawasJunkMergeStore } from "../../../store/useJawasJunkMergeStore";
 import { useGameStore } from "../../../store/useGameStore";
 import useMinigameCamera from "../../camera/useMinigameCamera";
 import JunkPiecePreview from "./junk-piece/JunkPiecePreview";
@@ -51,8 +51,11 @@ function JawasJunkMerge({ orbitControlsEnabled, debugEnabled }: { orbitControlsE
 
     const previewVisible = useJawasJunkMergeStore((s) => s.previewVisible)
 
-    useJawasJunkMergeInput(gameMode === 'jawas-junk-merge', dropPiece, (direction) => moveDrop(direction))
-    useJawasJunkMergePointer(gameMode === 'jawas-junk-merge', moveDrop, dropPiece)
+    const tutorialOpen = useJawasJunkMergeStore(selectTutorialOpen)
+    const inputEnabled = gameMode === 'jawas-junk-merge' && !tutorialOpen
+
+    useJawasJunkMergeInput(inputEnabled, dropPiece, (direction) => moveDrop(direction))
+    useJawasJunkMergePointer(inputEnabled, moveDrop, dropPiece)
 
     const handleClosed = useCallback(() => {
         setClosing(false)

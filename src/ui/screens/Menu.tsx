@@ -1,14 +1,16 @@
 import { useEffect, useState } from "react"
 import About from "./About"
 import ControlsList from "./ControlsList"
+import Trophies from "./Trophies"
 import { useUIStore } from "../../store/useUIStore"
 import { useMapAvailable } from "../../utils/map/useMapAvailable"
+import { TROPHY_ICON } from "../../utils/useTrophies"
 
 const TABS = [
     {
         id: 'trophies',
         label: 'Trophies',
-        icon: 'M7 4h10v6a5 5 0 0 1-10 0V4zM7 6H3v1a4 4 0 0 0 4 4M17 6h4v1a4 4 0 0 1-4 4M12 15v5M8 20h8',
+        icon: TROPHY_ICON,
     },
     {
         id: 'controls',
@@ -57,6 +59,7 @@ function MenuView({ onClose }: { onClose: () => void }) {
                     </button>
 
                     <div key={activeTab} className="menu__content">
+                        {activeTab === 'trophies' && <Trophies />}
                         {activeTab === 'controls' && <ControlsList />}
                         {activeTab === 'about' && <About />}
                     </div>

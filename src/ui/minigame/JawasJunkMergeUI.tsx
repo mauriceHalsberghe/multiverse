@@ -1,9 +1,10 @@
 
 import JawasJunkMergeResult from "./JawasJunkMergeResult"
+import JawasJunkMergeTutorial from "./JawasJunkMergeTutorial"
 import logo from '../../assets/minigames/jawas_junk_merge.webp'
 import evolution from '../../assets/minigames/jawas_junk_merge_evolution.webp'
 import evolutionVertical from '../../assets/minigames/jawas_junk_merge_evolution_vertical.webp'
-import { useJawasJunkMergeStore } from "../../store/useJawasJunkMergeStore"
+import { selectTutorialOpen, useJawasJunkMergeStore } from "../../store/useJawasJunkMergeStore"
 import { useIsMobile } from "../../utils/useIsMobile"
 
 
@@ -12,6 +13,8 @@ function JawasJunkMergeUI() {
     const score = useJawasJunkMergeStore((state) => state.score)
     const bestScore = useJawasJunkMergeStore((state) => state.bestScore)
     const gameOver = useJawasJunkMergeStore((s) => s.phase === 'gameOver')
+    const tutorialOpen = useJawasJunkMergeStore(selectTutorialOpen)
+    const setShowTutorial = useJawasJunkMergeStore((state) => state.setShowTutorial)
 
     const isMobile = useIsMobile()
 
@@ -22,6 +25,15 @@ function JawasJunkMergeUI() {
         <main className="jawas-junk-merge">
 
             <button className="button jawas-junk-merge__close" onClick={requestClose}>✖</button>
+
+            <button
+                className="button jawas-junk-merge__close jawas-junk-merge__help"
+                type="button"
+                aria-label="How to play"
+                onClick={() => setShowTutorial(true)}
+            >
+                ?
+            </button>
 
             <header className="jawas-junk-merge__header">
                 <h1>Jawas Junk Merge</h1>
@@ -58,6 +70,10 @@ function JawasJunkMergeUI() {
                 <span className="jawas-junk-merge__evo-tag"><p>Engine Cylinder</p></span>
                 <span className="jawas-junk-merge__evo-tag"><p>Podracer Engine</p></span>
             </section>
+
+            {tutorialOpen &&
+                <JawasJunkMergeTutorial />
+            }
 
             {gameOver && 
                 <JawasJunkMergeResult />

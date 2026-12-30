@@ -2,6 +2,7 @@ import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { useTransitionStore } from './useTransitionStore'
 import { migrateStorageKey } from '../utils/migrateStorageKey'
+import { expoMode } from '../utils/saveStorage'
 import { useStoryStore } from './useStoryStore'
 
 export type Choice = 'red' | 'blue'
@@ -24,18 +25,23 @@ type WattosChanceCubesStore = {
     lastWonChip: boolean
 
     closing: boolean
+    showTutorial: boolean | null
 
     showResult: boolean
     lostStreak: number
 
     roll: (choice: Choice) => void
     finishRoll: (face: FaceResult) => void
+    setShowTutorial: (showTutorial: boolean) => void
     setClosing: (closing: boolean) => void
 
     requestClose: () => void
     dismissResult: () => void
 
 }
+
+export const selectTutorialOpen = (state: WattosChanceCubesStore) =>
+    state.showTutorial ?? (expoMode || state.bestStreak === 0)
 
 const STORAGE_KEY = 'wattos-chance-cubes'
 migrateStorageKey('watto-chance-cube', STORAGE_KEY)
@@ -55,6 +61,7 @@ export const useWattosChanceCubesStore = create<WattosChanceCubesStore>()(
             lastWonChip: false,
 
             closing: false,
+            showTutorial: null,
 
             showResult: false,
             lostStreak: 0,
@@ -91,6 +98,7 @@ export const useWattosChanceCubesStore = create<WattosChanceCubesStore>()(
                 })
             },
 
+            setShowTutorial: (showTutorial) => set({ showTutorial }),
             setClosing: (closing) => set({ closing }),
 
             requestClose: () => {

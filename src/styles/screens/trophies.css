@@ -1,0 +1,139 @@
+.trophies {
+    width: min(38rem, 80vw);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.trophy {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid #ffd21f33;
+
+    &:last-child {
+        border-bottom: none;
+    }
+}
+
+.trophy__icon {
+    flex-shrink: 0;
+    width: 3rem;
+    height: 3rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0.3;
+}
+
+.trophy--unlocked .trophy__icon {
+    fill: #ffd21f55;
+    opacity: 1;
+}
+
+.trophy__info {
+    flex: 1;
+}
+
+.trophy__title {
+    margin: 0 0 0.25rem;
+    font-family: 'Trajanus';
+    font-size: 1.2rem;
+    font-weight: normal;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.trophy__text {
+    margin: 0;
+    color: #fff3a3;
+    font-size: 1rem;
+}
+
+.trophy__progress {
+    font-size: 1rem;
+}
+
+.trophy:not(.trophy--unlocked) .trophy__info,
+.trophy:not(.trophy--unlocked) .trophy__progress {
+    opacity: 0.6;
+}
+
+.trophy-popup {
+    position: fixed;
+    top: 5rem;
+    right: 0.5rem;
+    z-index: 1002;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.5rem 1rem 1rem;
+    border: 3px solid #ffd21f;
+    border-radius: 1rem;
+    background-color: #14110d;
+    color: #ffd21f;
+    font-family: sans-serif;
+    box-shadow: var(--shadow-standard);
+    pointer-events: none;
+    user-select: none;
+    animation:
+        trophy-popup-in 400ms ease-out,
+        trophy-popup-out 400ms ease-in 5.6s forwards;
+
+    .trophy__icon {
+        fill: #ffd21f55;
+        opacity: 1;
+    }
+
+    .trophy__title {
+        margin: 0;
+    }
+
+    .trophy__text {
+        margin-bottom: 0.25rem;
+        font-size: 0.9rem;
+    }
+}
+
+@keyframes trophy-popup-in {
+    from {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+}
+
+@keyframes trophy-popup-out {
+    to {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+}
+
+@media (max-width: 700px) {
+    .trophy-popup {
+        top: 8rem;
+        left: 0.5rem;
+    }
+
+    .trophy {
+        gap: 0.75rem;
+    }
+
+    .trophy__icon {
+        width: 2rem;
+        height: 2rem;
+    }
+
+    .trophy__title {
+        font-size: 1rem;
+        letter-spacing: 1px;
+    }
+
+    .trophy__text,
+    .trophy__progress {
+        font-size: 0.85rem;
+    }
+}

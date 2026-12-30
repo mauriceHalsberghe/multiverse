@@ -36,7 +36,7 @@ function TieFighter() {
 
             <SandPile position={[-1,-3,0]} scale={0.6} rotation={[0.4, 3, 0.25]}/>
 
-            <Graffiti colliderScale={4} colliderPosition={[4, -2, 0]} image={GraffitiImage} scale={[5, 5]} position={[3.05, 0, 0]} rotateY={Math.PI/2}/>
+            <Graffiti id="tie_fighter" colliderScale={4} colliderPosition={[4, -2, 0]} image={GraffitiImage} scale={[5, 5]} position={[3.05, 0, 0]} rotateY={Math.PI/2}/>
             
         </RigidBody>
     )

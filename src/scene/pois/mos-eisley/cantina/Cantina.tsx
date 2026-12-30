@@ -78,6 +78,7 @@ function Cantina() {
             <PoiLabel text="Cantina" position={[0, 25, 0]} />
 
             <Graffiti 
+                id="cantina"
                 position={[-5, 8, -27]}
                 scale={[7.2, 10.5]} 
                 colliderScale={15}

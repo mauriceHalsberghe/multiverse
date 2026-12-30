@@ -2,7 +2,9 @@ import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { useTransitionStore } from './useTransitionStore'
 import { useStoryStore } from './useStoryStore'
+import { useTrophyStore } from './useTrophyStore'
 import { migrateStorageKey } from '../utils/migrateStorageKey'
+import { expoMode } from '../utils/saveStorage'
 import { createHitSound } from '../utils/audio/createHitSound'
 import { PIECE_LEVELS, randomDropLevel, type JunkPieceLevel } from '../scene/minigame/jawas-junk-merge/junk-piece/pieceLevels'
 import type { MergeRequest } from '../scene/minigame/jawas-junk-merge/junk-piece/mergeRules'
@@ -46,6 +48,7 @@ type JawasJunkMergeStore = {
     dropX: number
 
     closing: boolean
+    showTutorial: boolean | null
 
     removePiece: (id: number) => void
     removeScorePopup: (id: number) => void
@@ -56,6 +59,7 @@ type JawasJunkMergeStore = {
     endGame: () => void
     restart: () => void
 
+    setShowTutorial: (showTutorial: boolean) => void
     setClosing: (closing: boolean) => void
     requestClose: () => void
 }
@@ -66,6 +70,9 @@ function clampDropX(x: number, level: JunkPieceLevel) {
     const limit = FRAME_INNER_HALF_WIDTH - PIECE_LEVELS[level - 1].radius
     return Math.max(-limit, Math.min(limit, x))
 }
+
+export const selectTutorialOpen = (state: JawasJunkMergeStore) =>
+    state.showTutorial ?? (expoMode || state.bestScore === 0)
 
 const STORAGE_KEY = 'jawas-junk-merge'
 migrateStorageKey('engine-suika', STORAGE_KEY)
@@ -91,6 +98,7 @@ export const useJawasJunkMergeStore = create<JawasJunkMergeStore>()(
             dropX: 0,
 
             closing: false,
+            showTutorial: null,
 
             removePiece: (id) => set((s) => ({ pieces: s.pieces.filter((p) => p.id !== id) })),
             removeScorePopup: (id) => set((s) => ({ scorePopups: s.scorePopups.filter((popup) => popup.id !== id) })),
@@ -158,6 +166,7 @@ export const useJawasJunkMergeStore = create<JawasJunkMergeStore>()(
                         scorePopups: [...scorePopups, popup],
                         nextScorePopupId: nextScorePopupId + 1,
                     })
+                    useTrophyStore.getState().setMergedPodracers()
                     return
                 }
 
@@ -207,6 +216,7 @@ export const useJawasJunkMergeStore = create<JawasJunkMergeStore>()(
                 })
             },
 
+            setShowTutorial: (showTutorial) => set({ showTutorial }),
             setClosing: (closing) => set({ closing }),
 
             requestClose: () => {

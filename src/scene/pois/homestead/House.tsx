@@ -31,6 +31,7 @@ function House() {
             <primitive object={scene} />
 
              <Graffiti 
+                id="homestead"
                 position={[14.5, 7.5, 0]} 
                 scale={[7, 7]} 
                 colliderScale={11} 

@@ -33,9 +33,9 @@ function House1() {
                 <CuboidCollider args={[15, 10, 16]} position={[-26, 10, 10]}/>
                 <CylinderCollider args={[5, 14]} position={[-26, 5, -10]}/>
 
-                <Graffiti image={GraffitiImage1} position={[20, 10, -3]} scale={[8,12]} rotateY={Math.PI} colliderPosition={[20,3,-3]}/>
+                <Graffiti id="mos_espa_house_1_back" image={GraffitiImage1} position={[20, 10, -3]} scale={[8,12]} rotateY={Math.PI} colliderPosition={[20,3,-3]}/>
 
-                <Graffiti image={GraffitiImage2} position={[42, 10, 27]} scale={[12.5, 15]} colliderScale={12} colliderPosition={[42, 2, 25]} />
+                <Graffiti id="mos_espa_house_1_front" image={GraffitiImage2} position={[42, 10, 27]} scale={[12.5, 15]} colliderScale={12} colliderPosition={[42, 2, 25]} />
 
                 
             </RigidBody>

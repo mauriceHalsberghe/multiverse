@@ -1,6 +1,7 @@
-import { useWattosChanceCubesStore } from "../../store/useWattosChanceCubesStore"
+import { selectTutorialOpen, useWattosChanceCubesStore } from "../../store/useWattosChanceCubesStore"
 import { useIsMobile } from "../../utils/useIsMobile"
 import WattosChanceCubesResult from "./WattosChanceCubesResult"
+import WattosChanceCubesTutorial from "./WattosChanceCubesTutorial"
 
 function WattosChanceCubesUI() {
     const roll = useWattosChanceCubesStore((state) => state.roll)
@@ -8,6 +9,8 @@ function WattosChanceCubesUI() {
     const history = useWattosChanceCubesStore((state) => state.history)
     const streak = useWattosChanceCubesStore((state) => state.streak)
     const bestStreak = useWattosChanceCubesStore((state) => state.bestStreak)
+    const tutorialOpen = useWattosChanceCubesStore(selectTutorialOpen)
+    const setShowTutorial = useWattosChanceCubesStore((state) => state.setShowTutorial)
 
     const isMobile = useIsMobile();
 
@@ -18,6 +21,16 @@ function WattosChanceCubesUI() {
         <main className="wattos-chance-cubes">
 
             <button className="button wattos-chance-cubes__close" onClick={requestClose}>✖</button>
+
+            <button
+                className="button wattos-chance-cubes__close wattos-chance-cubes__help"
+                type="button"
+                aria-label="How to play"
+                onClick={() => setShowTutorial(true)}
+                disabled={phase !== 'idle'}
+            >
+                ?
+            </button>
 
             <header className="wattos-chance-cubes__header">
                 <h1>Watto's Chance Cubes</h1>
@@ -53,6 +66,10 @@ function WattosChanceCubesUI() {
                 </button>
             </section>
             
+            {tutorialOpen &&
+                <WattosChanceCubesTutorial />
+            }
+
             <WattosChanceCubesResult />
         </main>
     );

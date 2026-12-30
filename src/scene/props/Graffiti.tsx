@@ -1,14 +1,16 @@
 import { PositionalAudio, useTexture } from '@react-three/drei'
-import { Suspense, useRef, useState } from 'react';
+import { Suspense, useRef } from 'react';
 import { DoubleSide, SRGBColorSpace } from 'three'
 import { BallCollider } from '@react-three/rapier';
 import PoiLabel from '../pois/PoiLabel';
 import * as THREE from 'three';
 import { useInteractable } from '../../utils/interaction/useInteractable';
+import { useTrophyStore, type GraffitiId } from '../../store/useTrophyStore';
 
 const GraffitiAudioUrl = '/audio/effects/spray_paint.mp3'
 
 type GraffitiProps = {
+    id: GraffitiId
     position: [number, number, number]
     scale: [number, number];
     colliderScale?: number;
@@ -38,18 +40,19 @@ function GraffitiImage({ image, position, rotateY, scale }: GraffitiImageProps) 
     )
 }
 
-function Graffiti({position, scale, colliderPosition = position, colliderScale = 15, rotateY = 0, image}: GraffitiProps) {
-    const [showGraffiti, setShowGraffiti] = useState(false);
+function Graffiti({id, position, scale, colliderPosition = position, colliderScale = 15, rotateY = 0, image}: GraffitiProps) {
+    const showGraffiti = useTrophyStore((state) => state.graffiti.includes(id))
+    const sprayGraffiti = useTrophyStore((state) => state.sprayGraffiti)
     const sound = useRef<THREE.PositionalAudio>(null)
 
     const { prompt, sensorProps } = useInteractable({
-        id: `graffiti-${image}-${position.join(',')}`,
+        id: `graffiti-${id}`,
         promptDesktop: 'Press E to spray graffiti',
         promptMobile: 'Press Spray to spray graffiti',
         buttonLabel: 'Spray',
         enabled: !showGraffiti,
         onInteract: () => {
-            setShowGraffiti(true)
+            sprayGraffiti(id)
             if (sound.current && !sound.current.isPlaying) {
                 sound.current.play()
             }

@@ -13,6 +13,7 @@ import { useStoryStore } from './store/useStoryStore'
 import StartScreen from './ui/screens/StartScreen'
 import ControlsOverlay from './ui/screens/ControlsOverlay'
 import Menu from './ui/screens/Menu'
+import TrophyPopup from './ui/screens/TrophyPopup'
 import Loader from './ui/screens/Loader'
 import WattosChanceCubesUI from './ui/minigame/WattosChanceCubesUI'
 import JawasJunkMergeUI from './ui/minigame/JawasJunkMergeUI'
@@ -146,6 +147,10 @@ function App() {
 
             {started &&
                 <ItemToast />
+            }
+
+            {started &&
+                <TrophyPopup />
             }
 
             {started && gameMode === 'explore' && !finalePlaying && !isMobile &&

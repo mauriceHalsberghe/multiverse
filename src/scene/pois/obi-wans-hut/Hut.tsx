@@ -31,6 +31,7 @@ function Hut() {
 
 
                 <Graffiti 
+                    id="obi_wans_hut"
                     position={[10.5, 4, 0]} 
                     scale={[4, 8]} 
                     colliderScale={8} 
