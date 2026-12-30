@@ -1,7 +1,7 @@
 import { isStepAtLeast, useStoryStore } from "../../../store/useStoryStore"
 import { LANDMARKS } from "../../../utils/map/landmarks"
 import Barrel from "../../props/Barrel"
-import Tower from "../homestead/Tower"
+import Vaporizer from "../homestead/Vaporizer"
 import PoiLabel from "../PoiLabel"
 import Hut from "./Hut"
 import ObiWan from "./ObiWan"
@@ -18,7 +18,7 @@ function ObiWansHut() {
             {found && <PoiLabel text={LABEL} position={[0, 18, 0]} />}
 
             <Hut />
-            <Tower position={[-42, 0, -12]} />
+            <Vaporizer position={[-42, 0, -12]} />
 
             <ObiWan />
 

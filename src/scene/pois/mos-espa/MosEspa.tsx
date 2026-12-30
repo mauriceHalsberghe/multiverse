@@ -1,7 +1,7 @@
 import { LANDMARKS } from "../../../utils/map/landmarks"
 import Barrel from "../../props/Barrel"
 import Crate from "../../props/Crate"
-import Tower from "../homestead/Tower"
+import Vaporizer from "../homestead/Vaporizer"
 import PoiLabel from "../PoiLabel"
 import Cafe from "./Cafe"
 import House1 from "./House1"
@@ -39,8 +39,8 @@ function MosEspa() {
 
             <Crate position={[-40, 2, -24]} rotation={[0, 0, 0]}/>
 
-            <Tower position={[90, 0.2, -30]} />
-            <Tower position={[105, 0.2, -15]} />
+            <Vaporizer position={[90, 0.2, -30]} />
+            <Vaporizer position={[105, 0.2, -15]} />
         </group>
     )
 }

@@ -5,13 +5,13 @@ import * as THREE from 'three'
 
 const MODEL_PATH = '/models/homestead/vaporizer.glb'
 
-type TowerProps = {
+type VaporizerProps = {
     position: [number, number, number]
 }
 
-function Tower({ position }: TowerProps) {
+function Vaporizer({ position }: VaporizerProps) {
     const { scene } = useGLTF(MODEL_PATH)
-    const tower = useMemo(() => {
+    const vaporizer = useMemo(() => {
         const clone = scene.clone(true)
         clone.traverse((object) => {
             if ((object as THREE.Mesh).isMesh) {
@@ -30,11 +30,11 @@ function Tower({ position }: TowerProps) {
             scale={0.9}
         >   
             <CylinderCollider args={[8, 2.5]} position={[0, 8, 0]} />
-            <primitive object={tower} />
+            <primitive object={vaporizer} />
         </RigidBody>
     )
 }
 
 useGLTF.preload(MODEL_PATH)
 
-export default Tower
+export default Vaporizer

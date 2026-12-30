@@ -1,6 +1,6 @@
 import { LANDMARKS } from "../../../utils/map/landmarks"
 import Graffiti from "../../props/Graffiti"
-import Tower from "../homestead/Tower"
+import Vaporizer from "../homestead/Vaporizer"
 import House2 from "../mos-espa/House2"
 import House3 from "../mos-espa/House3"
 import PoiLabel from "../PoiLabel"
@@ -28,8 +28,8 @@ function MosEisley() {
             <LandingBay />
 
 
-            <Tower position={[9, 0, 45]} />
-            <Tower position={[55, 0, -65]} />
+            <Vaporizer position={[9, 0, 45]} />
+            <Vaporizer position={[55, 0, -65]} />
 
             <Graffiti 
                 id="landing_bay"

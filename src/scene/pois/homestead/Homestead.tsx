@@ -4,7 +4,7 @@ import Crate from "../../props/Crate";
 import PoiLabel from "../PoiLabel";
 import Beru from "./Beru";
 import House from "./House";
-import Tower from "./Tower";
+import Vaporizer from "./Vaporizer";
 
 const POSITION = LANDMARKS.homestead.position
 
@@ -15,11 +15,11 @@ function Homestead() {
             <PoiLabel text="Lars Homestead" position={[10, 19.9, -30]} />
 
             <House />
-            <Tower position={[-20, 2.1, -30]} />
-            <Tower position={[45, 2.1, -32]} />
-            <Tower position={[30, 2.1, 0]} />
-            <Tower position={[60, 2.1, 10]} />
-            <Tower position={[-15, 2.1, 30]} />
+            <Vaporizer position={[-20, 2.1, -30]} />
+            <Vaporizer position={[45, 2.1, -32]} />
+            <Vaporizer position={[30, 2.1, 0]} />
+            <Vaporizer position={[60, 2.1, 10]} />
+            <Vaporizer position={[-15, 2.1, 30]} />
 
             <Barrel position={[-6, 4.9, -14]} />
             <Barrel position={[-5, 4.9, -17]} />
