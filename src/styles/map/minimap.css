@@ -80,6 +80,7 @@
     background-color: rgb(255, 179, 0);
     border-radius: 50%;
     transform-origin: center;
+    pointer-events: none;
 
     animation: pingPulse 1000ms ease infinite;
 }
@@ -92,23 +93,56 @@
     background: url('../../assets/map/player.svg') center / contain no-repeat;
     border-radius: 0;
     z-index: 1;
+    pointer-events: none;
+}
 
+.minimap__landmark--button {
+    border: none;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background-color 150ms, color 150ms;
+
+    /* Larger tap area than the visible label */
+    &::before {
+        content: '';
+        position: absolute;
+        inset: -0.6rem -0.3rem;
+    }
+
+    &:hover,
+    &:focus-visible {
+        background: rgb(95, 60, 37);
+        color: white;
+    }
+
+    &[aria-pressed='true'] {
+        background: hsl(39, 77%, 83%);
+        color: rgb(60, 36, 20);
+    }
 }
 
 .fullscreen-map {
+    --map-info-width: 20rem;
+    --map-size: min(100dvh - 1rem, 100vw - var(--map-info-width) - 1.5rem);
+    /* From the top of the map to the bottom of the screen */
+    --map-info-max-height: calc(50dvh + var(--map-size) / 2 - 0.5rem);
+
     position: fixed;
     inset: 0;
     z-index: 1000;
     display: flex;
     align-items: center;
     justify-content: center;
+    gap: 0.5rem;
+    background-color: rgba(0, 0, 0, 0.4);
     user-select: none;
     touch-action: none;
 }
 
 .fullscreen-map__panel {
     position: relative;
-    width: calc(100vmin - 1rem);
+    flex-shrink: 0;
+    width: var(--map-size);
     aspect-ratio: 1;
     box-sizing: border-box;
     background-color: #C79242;
@@ -160,6 +194,120 @@
         height: 2.75rem;
         border-width: 4px;
         font-size: 1.5rem;
+    }
+}
+
+.map-info {
+    width: var(--map-info-width);
+    max-height: var(--map-info-max-height);
+    box-sizing: border-box;
+    overflow: hidden;
+    background-color: hsl(39, 77%, 83%);
+    border: 4px solid rgb(95, 60, 37);
+    border-radius: 1rem;
+    color: rgb(60, 36, 20);
+    box-shadow: var(--shadow-standard);
+}
+
+.map-info__content {
+    max-height: calc(var(--map-info-max-height) - 8px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgb(95, 60, 37) transparent;
+    touch-action: pan-y;
+}
+
+.map-info__image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2;
+    box-sizing: border-box;
+    object-fit: cover;
+    border-bottom: 4px solid rgb(95, 60, 37);
+}
+
+.map-info__body {
+    padding: 1.5rem;
+}
+
+.map-info--empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+}
+
+.map-info__title {
+    margin: 0 0 0.75rem;
+    font-family: 'Trajanus';
+    font-size: 1.5rem;
+    text-transform: uppercase;
+}
+
+.map-info__text,
+.map-info__hint {
+    margin: 0;
+    font-family: sans-serif;
+    font-size: 1.05rem;
+    line-height: 1.5;
+}
+
+.map-info__hint {
+    text-align: center;
+}
+
+.map-info__close {
+    display: none;
+}
+
+/* No room next to the map: show the info on top of it */
+@media (max-width: 900px), (max-aspect-ratio: 5/4) {
+    .fullscreen-map {
+        --map-size: calc(100vmin - 1rem);
+    }
+
+    .map-info {
+        position: absolute;
+        left: 50%;
+        top: calc(50% - var(--map-size) / 2);
+        z-index: 3;
+        width: var(--map-size);
+        transform: translateX(-50%);
+    }
+
+    .map-info--empty {
+        top: calc(50% + var(--map-size) / 2 - 0.75rem);
+        width: max-content;
+        max-width: calc(var(--map-size) - 1rem);
+        padding: 0.3rem 0.9rem;
+        border-width: 2px;
+        border-radius: 5rem;
+        transform: translate(-50%, -100%);
+        pointer-events: none;
+    }
+
+    /* Without an image the title sits next to the close button */
+    .map-info__body:first-child .map-info__title {
+        padding-right: 2.5rem;
+    }
+
+    .map-info__hint {
+        font-size: 0.8rem;
+    }
+
+    .map-info__close {
+        display: block;
+        position: absolute;
+        top: 0.5rem;
+        right: 0.5rem;
+        width: 2.75rem;
+        height: 2.75rem;
+        padding: 0;
+        border: var(--color-brown-dark) 4px solid;
+        background-color: var(--color-brown);
+        font-family: sans-serif;
+        font-size: 1.5rem;
+        line-height: 0;
     }
 }
 

@@ -68,7 +68,7 @@ function App() {
     const closing = useWattosChanceCubesStore((state) => state.closing)
     const jawasClosing = useJawasJunkMergeStore((state) => state.closing)
     const finalePlaying = useStoryStore((state) => state.finalePlaying)
-    const showObjective = (gameMode === 'explore' && !finalePlaying)
+    const showStoryHUD = (gameMode === 'explore' && !finalePlaying)
         || (gameMode === 'wattos-chance-cubes' && !closing)
         || (gameMode === 'jawas-junk-merge' && !jawasClosing)
     const orbitTarget: [number, number, number] = gameMode === 'jawas-junk-merge'
@@ -138,10 +138,10 @@ function App() {
                 <Menu />
             }
 
-            {started && showObjective &&
+            {started && showStoryHUD &&
                 <ObjectiveHUD />
             }
-            {started && !finalePlaying && (gameMode === 'explore' || (gameMode === 'jawas-junk-merge' && !jawasClosing)) &&
+            {started && showStoryHUD &&
                 <InventoryHUD />
             }
 

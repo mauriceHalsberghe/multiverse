@@ -1,6 +1,8 @@
-import { useEffect, useRef } from "react"
+import { useEffect, useRef, useState } from "react"
 import MapImage from "./MapImage"
+import MapInfo from "./MapInfo"
 import MapLandmarks from "./MapLandmarks"
+import type { LandmarkId } from "../../utils/map/landmarks"
 import { toPercent } from "../../utils/map/mapProjection"
 import { playerPosition, playerRotation } from "../../utils/player/playerPosition"
 import { useUIStore } from "../../store/useUIStore"
@@ -8,6 +10,7 @@ import { useMapAvailable } from "../../utils/map/useMapAvailable"
 
 function MapView({ onClose }: { onClose: () => void }) {
     const playerRef = useRef<HTMLDivElement>(null)
+    const [selectedId, setSelectedId] = useState<LandmarkId | null>(null)
 
     useEffect(() => {
         const arrow = playerRef.current
@@ -29,7 +32,7 @@ function MapView({ onClose }: { onClose: () => void }) {
             <div className="fullscreen-map__panel">
                 <div className="minimap__world fullscreen-map__world">
                     <MapImage />
-                    <MapLandmarks />
+                    <MapLandmarks selectedId={selectedId} onSelect={setSelectedId} />
                     <div ref={playerRef} className="minimap__player" />
                 </div>
 
@@ -37,6 +40,8 @@ function MapView({ onClose }: { onClose: () => void }) {
                     ✖
                 </button>
             </div>
+
+            <MapInfo landmarkId={selectedId} onClose={() => setSelectedId(null)} />
         </section>
     )
 }

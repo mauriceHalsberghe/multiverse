@@ -287,7 +287,36 @@
     }
 }
 
+@media (max-width: 1100px) {
+    .wattos-chance-cubes ~ .inventory-hud {
+        left: 0.5rem;
+        bottom: 0.5rem;
+
+        h2, span {
+            display: none;
+        }
+
+        img {
+            margin: 0;
+        }
+    }
+
+    .wattos-chance-cubes ~ .inventory-hud .inventory-hud__item {
+        min-width: auto;
+    }
+}
+
 @media (max-width: 700px) {
+
+    .wattos-chance-cubes ~ .inventory-hud {
+        top: 0.5rem;
+        bottom: auto;
+
+        ul {
+            display: flex;
+            gap: 0.75rem;
+        }
+    }
 
     .wattos-chance-cubes__close {
         left: auto;
